@@ -199,7 +199,7 @@ Redis 在本專案只保存短暫的登入失敗計數，不保存網站內容�
 ```bash
 sudo -iu deploy
 
-git clone https://github.com/ianli0623/bakerydemo.git \
+git clone https://github.com/ianli0623/semi-e187.git \
   /srv/semi-e187/app
 
 cd /srv/semi-e187/app
@@ -435,7 +435,7 @@ sudo -u postgres psql -d semie187 -c "\dt account_security_passkey*"
 
 ```bash
 sudo -iu deploy
-cd /srv/semi-e187/app/nuxt-bakery-demo
+cd /srv/semi-e187/app/semi-e187-frontend
 
 export NVM_DIR="$HOME/.nvm"
 source "$NVM_DIR/nvm.sh"
@@ -509,7 +509,7 @@ Requires=semi-e187-backend.service
 Type=simple
 User=deploy
 Group=deploy
-WorkingDirectory=/srv/semi-e187/app/nuxt-bakery-demo
+WorkingDirectory=/srv/semi-e187/app/semi-e187-frontend
 Environment=HOME=/home/deploy
 EnvironmentFile=/etc/semi-e187/frontend.env
 ExecStart=/bin/bash -lc 'source /home/deploy/.nvm/nvm.sh && nvm use 24 >/dev/null && exec node .output/server/index.mjs'
@@ -696,7 +696,7 @@ New-Item -ItemType Directory -Force D:\semi-e187-backup
 
 ```powershell
 tar.exe -czf D:\semi-e187-backup\semi-e187-media.tar.gz `
-  -C D:\Ian\github\bakerydemo\bakerydemo media
+  -C D:\Ian\github\semi-e187\bakerydemo media
 ```
 
 PostgreSQL 只保存媒體路徑，實際圖片與文件位於 `bakerydemo/media`，因此資料庫與媒體目錄都必須搬移。
@@ -964,7 +964,7 @@ python manage.py showmigrations account_security
 python manage.py check --deploy \
   --settings=bakerydemo.settings.production
 
-cd nuxt-bakery-demo
+cd semi-e187-frontend
 export NVM_DIR="$HOME/.nvm"
 source "$NVM_DIR/nvm.sh"
 nvm use 24

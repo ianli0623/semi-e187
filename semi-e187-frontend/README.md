@@ -31,7 +31,7 @@ Wagtail（內容、網站設定、圖片）
 第一次安裝後端套件：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements\development.txt
 ```
@@ -39,7 +39,7 @@ py -m venv .venv
 第一次安裝前端套件：
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 npm ci
 Copy-Item .env.example .env
 ```
@@ -57,7 +57,7 @@ NUXT_BAKERY_BASE_URL=http://127.0.0.1:8000
 開啟第一個 PowerShell 啟動 Wagtail：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py runserver 8000
 ```
@@ -72,7 +72,7 @@ cd D:\Ian\github\bakerydemo
 開啟第二個 PowerShell 啟動 Nuxt：
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 npm run dev
 ```
 
@@ -87,14 +87,14 @@ npm run dev
 先確認 Wagtail 已在 port 8000 執行，再開啟一個 PowerShell 啟動 Mock：
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 npm run mock:esign
 ```
 
 另開一個 PowerShell，以 `.env.mock` 啟動 Nuxt：
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 npm run dev:mock
 ```
 
@@ -195,7 +195,7 @@ HomePage 與 StandardPage 的 Page body 支援：
 先執行不寫入資料庫的預演：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 .\.venv\Scripts\python.exe manage.py import_semi_e187 `
   --html-dir 'C:\Users\eerr0\Downloads' `
   --asset-dir 'C:\Users\eerr0\Downloads\SEMI_E187_SITE_0723\SEMI E187 SITE 0723' `
@@ -220,7 +220,7 @@ cd D:\Ian\github\bakerydemo
 正式匯入前應停止 Wagtail，並為目前 SQLite 檔建立新的時間戳備份：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 $semiTimestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $semiBackup = Join-Path (Get-Location) "bakerydemodb.before-semi-e187-$semiTimestamp"
 Copy-Item -LiteralPath '.\bakerydemodb' -Destination $semiBackup
@@ -231,7 +231,7 @@ Get-Item -LiteralPath '.\bakerydemodb', $semiBackup | Select-Object FullName, Le
 時間戳備份複製回去：
 
 ```powershell
-$restoreSource = 'D:\Ian\github\bakerydemo\bakerydemodb.before-semi-e187-YYYYMMDD-HHMMSS'
+$restoreSource = 'D:\Ian\github\semi-e187\bakerydemodb.before-semi-e187-YYYYMMDD-HHMMSS'
 Copy-Item -LiteralPath '.\bakerydemodb' -Destination '.\bakerydemodb.before-restore' -Force
 Copy-Item -LiteralPath $restoreSource -Destination '.\bakerydemodb' -Force
 ```
@@ -243,7 +243,7 @@ Copy-Item -LiteralPath $restoreSource -Destination '.\bakerydemodb' -Force
 ## 測試與正式建置
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 npm test
 npm run typecheck
 npm run build
@@ -268,7 +268,7 @@ npm run test:dev
 後端檢查：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 $env:DJANGO_SETTINGS_MODULE = 'bakerydemo.settings.test'
 .\.venv\Scripts\python.exe manage.py test
 Remove-Item Env:DJANGO_SETTINGS_MODULE

@@ -111,7 +111,7 @@ nginx -v
 openssl version
 ```
 
-本專案 `nuxt-bakery-demo/package.json` 要求 Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`。建議使用 `.nvmrc` 指定的 24.22.2；僅檢查主版本為 22 或 24 並不足夠。若 Ubuntu 套件版本不符，先由系統管理者確認 Node.js 來源；不要自行執行網路上的安裝腳本。
+本專案 `semi-e187-frontend/package.json` 要求 Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`。建議使用 `.nvmrc` 指定的 24.22.2；僅檢查主版本為 22 或 24 並不足夠。若 Ubuntu 套件版本不符，先由系統管理者確認 Node.js 來源；不要自行執行網路上的安裝腳本。
 
 可用下列指令確認與本次驗證版本一致（此階段尚未下載專案）：
 
@@ -377,10 +377,10 @@ Requires=semi-e187-backend.service
 Type=simple
 User=deploy
 Group=deploy
-WorkingDirectory=/srv/semi-e187/app/nuxt-bakery-demo
+WorkingDirectory=/srv/semi-e187/app/semi-e187-frontend
 EnvironmentFile=/etc/semi-e187/frontend.env
 Environment=NODE_ENV=production
-ExecStart=/usr/bin/node /srv/semi-e187/app/nuxt-bakery-demo/.output/server/index.mjs
+ExecStart=/usr/bin/node /srv/semi-e187/app/semi-e187-frontend/.output/server/index.mjs
 Restart=on-failure
 RestartSec=5
 TimeoutStartSec=60
@@ -581,7 +581,7 @@ sudo ss -lntp
 ```bash
 test -f "$release/DEPLOYED_COMMIT"
 test -x "$release/.venv/bin/python"
-test -f "$release/nuxt-bakery-demo/.output/server/index.mjs"
+test -f "$release/semi-e187-frontend/.output/server/index.mjs"
 test -L "$release/bakerydemo/media"
 ```
 

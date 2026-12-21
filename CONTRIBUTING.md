@@ -48,7 +48,7 @@ The Bakery demonstration fixture and its reset commands have been retired. On an
 
 This does not create example users or load media. Use migrations for schema changes and keep the historical migration-only apps installed for existing upgrades. Before applying destructive migrations, take a complete database backup and confirm that any existing content has been migrated to supported page types. Do not commit database dumps containing website data, credentials, or account security records.
 
-Make a pull request to https://github.com/wagtail/bakerydemo
+Make a pull request to https://github.com/ianli0623/semi-e187
 
 ### Testing Content-Security-Policy compliance in Wagtail
 

@@ -1,6 +1,8 @@
 # AGENTS Instructions
 
-Additional guidance for AI coding agents working on `bakerydemo`.
+Additional guidance for AI coding agents working on `semi-e187`.
+
+The checkout is named `semi-e187`; the internal Python package remains `bakerydemo`.
 
 ## Project overview
 

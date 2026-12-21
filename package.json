@@ -1,7 +1,7 @@
 {
-  "name": "bakerydemo",
+  "name": "semi-e187",
   "version": "1.0.0",
-  "repository": "https://github.com/wagtail/bakerydemo",
+  "repository": "https://github.com/ianli0623/semi-e187",
   "private": true,
   "devEngines": {
     "packageManager": {

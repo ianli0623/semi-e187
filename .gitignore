@@ -29,7 +29,7 @@ venv
 .codex-tmp/
 .vs/
 artifacts/
-nuxt-bakery-demo/dist/
+semi-e187-frontend/dist/
 __pycache__
 .vagrant/
 /.vagrant/

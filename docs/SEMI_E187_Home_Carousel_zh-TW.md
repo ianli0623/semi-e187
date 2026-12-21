@@ -50,13 +50,13 @@ cd C:\Users\eerr0\.codex\worktrees\lularm-strict-csp\bakerydemo
 $env:PYTHONPATH = "$PWD\.codex-tmp\home-carousel-20261201"
 $env:DJANGO_SETTINGS_MODULE = "preview_settings"
 $env:PYTHONUTF8 = "1"
-& D:\Ian\github\bakerydemo\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001 --noreload
+& D:\Ian\github\semi-e187\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001 --noreload
 ```
 
 前台啟動方式（已完成 build）：
 
 ```powershell
-cd C:\Users\eerr0\.codex\worktrees\lularm-strict-csp\bakerydemo\nuxt-bakery-demo
+cd C:\Users\eerr0\.codex\worktrees\lularm-strict-csp\bakerydemo\semi-e187-frontend
 $env:NUXT_BAKERY_BASE_URL = "http://localhost:8001"
 $env:NITRO_HOST = "127.0.0.1"
 $env:NITRO_PORT = "3101"

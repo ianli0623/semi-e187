@@ -2,6 +2,8 @@
 
 This site uses [Wagtail CMS](https://github.com/wagtail/wagtail) and was adapted from Bakerydemo for SEMI E187.
 
+The repository and checkout directory are named `semi-e187`. The internal Python package remains `bakerydemo`, including `bakerydemo.settings.*` and `bakerydemo.wsgi:application`. See the [repository rename guide](docs/SEMI_E187_Repository_Rename_zh-TW.md) for existing checkouts and linked worktrees.
+
 The active site uses `HomePage`, `StandardPage`, shared navigation, localized content, news, media, and account security. Bakery demonstration models and their tables have been retired. Their historical migrations remain solely to support upgrades of existing installations.
 
 `load_initial_data` creates only the empty SEMI E187 Chinese and English page structure. It leaves existing home pages unchanged and creates no example accounts or media. See [the retirement record](docs/SEMI_E187_Demo_Module_Retirement_zh-TW.md) for scope, backup requirements, and validation.
@@ -35,8 +37,8 @@ If you're new to Python and/or Django, we suggest you run this project on a virt
 Once you've installed the necessary dependencies, run the following commands:
 
 ```bash
-git clone https://github.com/wagtail/bakerydemo.git
-cd bakerydemo
+git clone https://github.com/ianli0623/semi-e187.git
+cd semi-e187
 vagrant up
 vagrant ssh
 # then, within the SSH session:
@@ -62,8 +64,8 @@ Use `Ctrl+c` to stop the local server. To stop the Vagrant environment, run `exi
 Run the following commands:
 
 ```bash
-git clone https://github.com/wagtail/bakerydemo.git --config core.autocrlf=input
-cd bakerydemo
+git clone https://github.com/ianli0623/semi-e187.git --config core.autocrlf=input
+cd semi-e187
 docker compose up --build -d
 ```
 
@@ -85,6 +87,8 @@ interface at [http://localhost:8000/admin/](http://localhost:8000/admin/).
 Create your own administrator with `docker compose exec app /venv/bin/python manage.py createsuperuser`, then use that account to log in. No default demo credentials are installed.
 
 **Important:** This `docker-compose.yml` is configured for local testing only, and is _not_ intended for production use.
+
+Its Compose project name stays `bakerydemo` so renaming the checkout does not select a new set of local containers. If an existing environment used a custom `COMPOSE_PROJECT_NAME` or `-p`, keep using the same override. Do not remove existing database containers or volumes as part of a directory rename.
 
 ### Debugging
 
@@ -130,11 +134,11 @@ On Windows, activate the virtual environment using the appropriate command for y
 > - allow scripts in PowerShell for your user account:
 >   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
-Now we're ready to set up the bakerydemo project itself:
+Now we're ready to set up the SEMI E187 project itself:
 ```bash
 cd ~/dev [or your preferred dev directory]
-git clone https://github.com/wagtail/bakerydemo.git
-cd bakerydemo
+git clone https://github.com/ianli0623/semi-e187.git
+cd semi-e187
 # Using pip:
 pip install -r requirements/development.txt
 # Or using uv:

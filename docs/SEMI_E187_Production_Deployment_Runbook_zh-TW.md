@@ -33,7 +33,7 @@
 部署前先比較正式環境 commit 與預計發布 commit：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 
 $deployedCommit = "<正式環境 DEPLOYED_COMMIT>"
 $releaseCommit = git rev-parse HEAD
@@ -44,7 +44,7 @@ git diff --name-status "${deployedCommit}..${releaseCommit}"
 
 | 變更範圍 | 流程 | 資料庫備份 |
 | --- | --- | --- |
-| 只有 `nuxt-bakery-demo/` 與文件 | 第 8 節「前台限定部署」 | 不需要 |
+| 只有 `semi-e187-frontend/` 與文件 | 第 8 節「前台限定部署」 | 不需要 |
 | Django、Python 套件、migration、Wagtail model 或後台程式 | 第 9 節「完整部署」 | 必須 |
 | `/etc/semi-e187/*.env`、Nginx、systemd、網域或憑證 | 另列變更計畫並先備份設定檔 | 視變更內容決定 |
 
@@ -57,7 +57,7 @@ git diff --name-status "${deployedCommit}..${releaseCommit}"
 ### 4.1 同步並確認 main
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 
 git fetch origin
 git switch main
@@ -77,7 +77,7 @@ git rev-parse origin/main
 ### 4.2 執行後端檢查
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 
 .\.venv\Scripts\python.exe manage.py check `
   --settings=bakerydemo.settings.test
@@ -86,7 +86,7 @@ cd D:\Ian\github\bakerydemo
 完整後端測試使用專案內暫存目錄，避免 Windows 暫存目錄權限問題：
 
 ```powershell
-$testTemp = "D:\Ian\github\bakerydemo\.codex-tmp\test-temp"
+$testTemp = "D:\Ian\github\semi-e187\.codex-tmp\test-temp"
 New-Item -ItemType Directory -Force -Path $testTemp | Out-Null
 
 $oldDatabaseUrl = $env:DATABASE_URL
@@ -113,12 +113,12 @@ try {
 ### 4.3 執行格式與靜態檢查
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 
 $env:PYTHONUTF8 = "1"
-$env:PREK_HOME = "D:\Ian\github\bakerydemo\.codex-tmp\prek-home"
-$env:UV_CACHE_DIR = "D:\Ian\github\bakerydemo\.codex-tmp\uv-cache"
-$env:UV_TOOL_DIR = "D:\Ian\github\bakerydemo\.codex-tmp\uv-tools"
+$env:PREK_HOME = "D:\Ian\github\semi-e187\.codex-tmp\prek-home"
+$env:UV_CACHE_DIR = "D:\Ian\github\semi-e187\.codex-tmp\uv-cache"
+$env:UV_TOOL_DIR = "D:\Ian\github\semi-e187\.codex-tmp\uv-tools"
 
 uvx prek run --all-files
 ```
@@ -126,7 +126,7 @@ uvx prek run --all-files
 ### 4.4 執行前台測試與建置
 
 ```powershell
-cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
+cd D:\Ian\github\semi-e187\semi-e187-frontend
 
 npm ci
 npm test
@@ -137,7 +137,7 @@ npm run build
 所有檢查通過後，記錄完整 commit：
 
 ```powershell
-cd D:\Ian\github\bakerydemo
+cd D:\Ian\github\semi-e187
 git rev-parse HEAD
 ```
 
@@ -180,7 +180,7 @@ release="/srv/semi-e187/releases/${release_id}"
 
 curl -fL --retry 3 --connect-timeout 15 \
   -o "$archive" \
-  "https://github.com/ianli0623/bakerydemo/archive/${commit}.tar.gz"
+  "https://github.com/ianli0623/semi-e187/archive/${commit}.tar.gz"
 
 test -s "$archive"
 sudo install -d -o deploy -g deploy "$release"
@@ -224,7 +224,7 @@ sudo -u deploy "$release/.venv/bin/pip" install \
 
 ```bash
 sudo -u deploy bash -lc \
-  "cd '$release/nuxt-bakery-demo' && npm ci && npm run build"
+  "cd '$release/semi-e187-frontend' && npm ci && npm run build"
 ```
 
 不得用 `npm install` 取代 `npm ci`。若 `package-lock.json` 與 `package.json` 不一致，停止部署並回到本機修正。

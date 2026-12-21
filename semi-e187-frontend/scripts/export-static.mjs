@@ -54,7 +54,7 @@ function readConfiguredBaseUrl() {
 
   const envPath = resolve(projectRoot, '.env');
   if (!existsSync(envPath)) {
-    throw new Error('找不到 nuxt-bakery-demo/.env。');
+    throw new Error('找不到 semi-e187-frontend/.env。');
   }
 
   const match = readFileSync(envPath, 'utf8').match(

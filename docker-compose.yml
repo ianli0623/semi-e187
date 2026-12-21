@@ -1,3 +1,6 @@
+# Preserve the local Compose identity when the checkout directory is renamed.
+name: bakerydemo
+
 services:
   db:
     environment:

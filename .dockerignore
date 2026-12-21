@@ -29,5 +29,5 @@ bakerydemodb*
 bakerydemo/settings/local.py
 bakerydemo/media
 bakerydemo/collect_static
-nuxt-bakery-demo
+semi-e187-frontend
 tmp

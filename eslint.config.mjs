@@ -11,7 +11,7 @@ export default [
       'artifacts',
       '**/.nuxt',
       '**/.output',
-      'nuxt-bakery-demo/dist',
+      'semi-e187-frontend/dist',
     ],
   },
   {
