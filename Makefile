@@ -8,7 +8,7 @@ lint-server:
 	ruff format --check .
 	ruff check .
 	curlylint --parse-only bakerydemo
-	git ls-files '*.html' | xargs djhtml --check
+	git ls-files -z '*.html' | xargs -0 djhtml --check
 
 lint-client:
 	npm run lint:css --silent
@@ -20,7 +20,7 @@ lint: lint-server lint-client
 format-server:
 	ruff format .
 	ruff check . --fix
-	git ls-files '*.html' | xargs djhtml
+	git ls-files -z '*.html' | xargs -0 djhtml
 
 format-client:
 	npm run format
