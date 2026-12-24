@@ -1,0 +1,261 @@
+{
+  "environment": "staging",
+  "host": "semi-test",
+  "publicUrl": "https://lularm.com",
+  "sourceCommit": "e9877fe6a837e20e29ccad0f81b418b51962344b",
+  "release": "/srv/semi-e187/releases/20261224-062133-submenu-e9877fe",
+  "previousRelease": "/srv/semi-e187/releases/20261224-034030-features-b3f371e",
+  "deployedAt": "2026-12-24T06:28:06.204498+00:00",
+  "completedAt": "2026-12-24T06:28:33.327279+00:00",
+  "features": {
+    "singleSubmenu": {
+      "field": "hide_ecosystem_cases_submenu",
+      "label": "隱藏此子選單",
+      "location": "案例與生態 → 推薦 → 設備廠商導入應用案例",
+      "defaultUnchecked": true,
+      "publishRequired": true,
+      "localeSpecific": true,
+      "parentAndSolutionsKept": true,
+      "contentAndDirectUrlsKept": true,
+      "sitemapCaseEntryAlsoHidden": true
+    },
+    "wholePageVisibility": {
+      "removed": true,
+      "field": "hide_from_navigation",
+      "historicalRevisionFlagIgnored": true
+    },
+    "localContentSynced": false
+  },
+  "migrations": [
+    "0053_ecosystem_cases_submenu_visibility",
+    "0054_remove_whole_page_navigation_visibility"
+  ],
+  "localValidation": {
+    "backendTests": 558,
+    "backendSkipped": 11,
+    "skipReason": "Windows cannot run Linux Nginx integration tests; all 558 passed without skips on staging Linux",
+    "frontendTests": 175,
+    "frontendIntegrationTests": 9,
+    "typecheck": true,
+    "build": true,
+    "allFilesPrek": true
+  },
+  "stagingValidation": {
+    "backendTests": 558,
+    "backendSkipped": 0,
+    "frontendTests": 175,
+    "frontendIntegrationTests": 9,
+    "adminPagesChecked": 85,
+    "featuresAudit": {
+      "passed": true,
+      "database": "semi_submenu_audit_20261224062133_e9877fe",
+      "isolation": "temporary staging database and media copy",
+      "checks": {
+        "optionalCardDate": {
+          "passed": true,
+          "draftAndPublishValidation": true
+        },
+        "wholePageCheckboxRemovedAndOnlyEcosystemHasSubmenuCheckbox": {
+          "passed": true,
+          "pageIds": [60, 94, 93]
+        },
+        "singleSubmenuPublicationAndRestore": {
+          "passed": true,
+          "parentKept": true,
+          "otherLocaleUnchanged": true,
+          "directContentUnchanged": true,
+          "oldRevisionFlagIgnored": true
+        },
+        "withdrawnNavigationKeepsHomeAvailable": {
+          "passed": true
+        },
+        "documentChooserAndFileServing": {
+          "passed": true,
+          "statusAndSummaryPreserved": true,
+          "multipleDestinationsRejected": true
+        }
+      }
+    },
+    "readonly": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "pageFooterOnlyBack": true,
+      "imageAddLinksAbsent": true,
+      "nativeMutationRejected": true,
+      "completeNativeEditor": true,
+      "nativeImageGalleryAndList": true
+    },
+    "documents": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "nativeDocumentListAndResults": 3,
+      "nativeTitleAndFileLinks": true,
+      "noAddEntry": true,
+      "readonlyDetailsAndBack": true,
+      "nativeMutationsRejected": true
+    },
+    "reports": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "individualReportAccessChecks": 16,
+      "nativeResultsAndExports": true,
+      "windowsHelloReadOnly": true,
+      "nativeMutationRejected": true,
+      "reportPermissions": 4
+    },
+    "schemaRollbackRehearsal": {
+      "passed": true,
+      "oldVisibilityRestored": true,
+      "newSubmenuPreferenceRetained": true,
+      "previousVersionCanCreatePage": true,
+      "originalDataPreserved": true
+    },
+    "candidateSubmenuHttpChecks": [
+      {
+        "tab": "cases",
+        "status": 200,
+        "caseEntryHidden": true,
+        "solutionsAndParentKept": true,
+        "mainContentIdentical": true
+      },
+      {
+        "tab": "solutions",
+        "status": 200,
+        "caseEntryHidden": true,
+        "solutionsAndParentKept": true,
+        "mainContentIdentical": true
+      },
+      {
+        "page": "sitemap",
+        "status": 200,
+        "onlyCaseEntryHidden": true
+      }
+    ],
+    "publicStatic": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261224-062133-submenu-e9877fe",
+      "staticFiles": 1025,
+      "staticDirectories": 57,
+      "httpChecked": 266,
+      "reader": "www-data",
+      "failures": []
+    },
+    "serviceErrorCountSinceDeployment": 0
+  },
+  "publicValidation": {
+    "passed": true,
+    "pagesVerified": 60,
+    "frontendAssetsVerified": 22,
+    "adminAssetsVerified": 14,
+    "publishedLists": {
+      "zh-tw": [
+        {
+          "heading": "最新消息",
+          "items": 6
+        },
+        {
+          "heading": "公告資訊",
+          "items": 1
+        }
+      ],
+      "en": [
+        {
+          "heading": "Latest News",
+          "items": 2
+        }
+      ]
+    },
+    "apiChecks": [
+      {
+        "path": "/api/bakery/site-settings?locale=zh-tw",
+        "passed": true,
+        "wholePageVisibilityRemoved": true,
+        "parentNavigationPresent": true,
+        "newSubmenuDefaultUnchecked": true
+      },
+      {
+        "path": "/api/bakery/site-settings?locale=en",
+        "passed": true,
+        "wholePageVisibilityRemoved": true,
+        "parentNavigationPresent": true,
+        "newSubmenuDefaultUnchecked": true
+      },
+      {
+        "path": "/api/bakery/home?locale=zh-tw",
+        "passed": true,
+        "sections": [
+          {
+            "heading": "最新消息",
+            "items": 6
+          },
+          {
+            "heading": "公告資訊",
+            "items": 1
+          }
+        ]
+      },
+      {
+        "path": "/api/bakery/home?locale=en",
+        "passed": true,
+        "sections": [
+          {
+            "heading": "Latest News",
+            "items": 2
+          }
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "browserVerification": {
+    "builtInBrowser": true,
+    "caseDirectUrlAndContent": true,
+    "parentAndBothSubmenusVisibleWhileUnchecked": true,
+    "solutionsLinkSwitchesContent": true,
+    "consoleErrorsOrWarnings": 0,
+    "livePreferencesChanged": false
+  },
+  "githubCI": {
+    "run": "https://github.com/ianli0623/semi-e187/actions/runs/51525704352",
+    "jobs": [
+      {
+        "name": "lint-server",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "lint-client",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "test-server",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "preservation": {
+    "protectedTablesVerified": 70,
+    "mediaFilesPreserved": 93,
+    "newMediaFiles": 0,
+    "configurationFilesPreserved": 16,
+    "isolatedDatabaseRemoved": true
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "backupDirectory": "/srv/semi-e187/backups/20261224-062133-submenu-e9877fe",
+  "rollback": {
+    "rehearsedOnIsolatedCopy": true,
+    "restoreWholePageColumnsAndSavedValues": true,
+    "retainNewSubmenuValues": true,
+    "databaseDefaultFalseForOldCodeInserts": true,
+    "restorePreviousCodeAndFrontendOverride": true,
+    "fullDatabaseOrMediaOverwrite": false
+  },
+  "productionUpdated": false
+}
