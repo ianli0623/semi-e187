@@ -229,7 +229,8 @@ LANGUAGE_CODE = "zh-hant"
 
 LOCALE_PATHS = [os.path.join(BASE_DIR, "locale")]
 
-TIME_ZONE = "UTC"
+# Display dates in Taiwan time; keep timezone-aware UTC storage.
+TIME_ZONE = "Asia/Taipei"
 
 USE_I18N = True
 
