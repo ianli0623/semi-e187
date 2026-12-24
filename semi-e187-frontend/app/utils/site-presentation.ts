@@ -287,15 +287,11 @@ export function getNavigationChildLinks(
 export function getVisibleNavigationChildLinks(
   slug: string,
   labels: NavigationChildLabels,
-  hiddenPaths: string[] = [],
+  hiddenChildIds: string[] = [],
 ): NavigationChildLink[] {
-  const hidden = new Set(
-    hiddenPaths.map((path) =>
-      normalizePath(path.replace(/^\/(?:en|zh-tw)(?=\/|$)/, '')),
-    ),
-  );
+  const hiddenChildren = new Set(hiddenChildIds);
   return getNavigationChildLinks(slug, labels).filter(
-    (child) => !hidden.has(normalizePath(child.path)),
+    (child) => !hiddenChildren.has(child.id),
   );
 }
 

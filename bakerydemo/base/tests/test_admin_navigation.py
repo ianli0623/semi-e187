@@ -72,7 +72,6 @@ class AdminPagePanelTests(SimpleTestCase):
             "slug",
             "seo_title",
             "search_description",
-            "hide_from_navigation",
         ]
 
         for page_model in (HomePage, StandardPage):
@@ -82,7 +81,15 @@ class AdminPagePanelTests(SimpleTestCase):
                     for group in page_model.promote_panels
                     for panel in group.children
                 ]
-                self.assertEqual(field_names, expected_field_names)
+                self.assertEqual(
+                    field_names,
+                    expected_field_names
+                    + (
+                        ["hide_ecosystem_cases_submenu"]
+                        if page_model is StandardPage
+                        else []
+                    ),
+                )
 
 
 class AdminNavigationTests(TestCase):
@@ -334,7 +341,7 @@ class AdminNavigationTests(TestCase):
         self.assertContains(response, 'name="seo_title"')
         self.assertContains(response, 'name="search_description"')
 
-    def test_each_page_type_has_an_optional_hide_checkbox_in_the_editor(self):
+    def test_whole_page_hide_checkbox_is_removed_from_each_page_type(self):
         home = Site.objects.get(is_default_site=True).root_page.add_child(
             instance=HomePage(title="Home visibility", slug="home-visibility")
         )
@@ -345,12 +352,38 @@ class AdminNavigationTests(TestCase):
                 )
                 self.assertEqual(response.status_code, 200)
                 soup = BeautifulSoup(response.content, "html.parser")
-                checkbox = soup.select_one('input[name="hide_from_navigation"]')
-                self.assertIsNotNone(checkbox)
-                self.assertEqual(checkbox["type"], "checkbox")
-                self.assertFalse(checkbox.has_attr("required"))
-                self.assertFalse(checkbox.has_attr("checked"))
-                self.assertIn("隱藏頁面", soup.get_text())
+                self.assertIsNone(soup.select_one('input[name="hide_from_navigation"]'))
+                self.assertNotIn("隱藏頁面", soup.get_text())
+
+    def test_case_submenu_checkbox_only_appears_on_ecosystem_page(self):
+        ecosystem = self.page.get_parent().add_child(
+            instance=StandardPage(title="案例與生態", slug="ecosystem")
+        )
+        ecosystem.save_revision().publish()
+        for page, expected in [(self.page, False), (ecosystem, True)]:
+            with self.subTest(slug=page.slug):
+                response = self.client.get(
+                    reverse("wagtailadmin_pages:edit", args=[page.pk])
+                )
+                self.assertEqual(response.status_code, 200)
+                soup = BeautifulSoup(response.content, "html.parser")
+                checkboxes = soup.select('input[name="hide_ecosystem_cases_submenu"]')
+                self.assertEqual(len(checkboxes), int(expected))
+                if expected:
+                    self.assertEqual(checkboxes[0]["type"], "checkbox")
+                    self.assertFalse(checkboxes[0].has_attr("required"))
+                    self.assertFalse(checkboxes[0].has_attr("checked"))
+                    self.assertIn("隱藏此子選單", soup.get_text())
+                    self.assertIn("設備廠商導入應用案例", soup.get_text())
+        ecosystem.hide_ecosystem_cases_submenu = True
+        ecosystem.save_revision()
+        response = self.client.get(
+            reverse("wagtailadmin_pages:edit", args=[ecosystem.pk])
+        )
+        checkbox = BeautifulSoup(response.content, "html.parser").select_one(
+            'input[name="hide_ecosystem_cases_submenu"]'
+        )
+        self.assertTrue(checkbox.has_attr("checked"))
 
     def test_page_listing_hides_view_live_action(self):
         response = self.client.get(

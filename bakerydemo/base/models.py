@@ -27,6 +27,7 @@ from wagtail.models import (
 
 from .blocks import BaseStreamBlock, HeroSlideBlock, StandardPageStreamBlock
 from .news_models import BilingualNews  # noqa: F401
+from .panels import EcosystemSubmenuPanel
 
 # Allow filtering by collection
 Image.api_fields = [APIField("collection")]
@@ -39,7 +40,6 @@ def _search_engine_promote_panels():
                 FieldPanel("slug"),
                 FieldPanel("seo_title"),
                 FieldPanel("search_description"),
-                FieldPanel("hide_from_navigation"),
             ],
             heading=_("For search engines"),
         )
@@ -101,10 +101,10 @@ class StandardPage(Page):
     image, introduction and body field
     """
 
-    hide_from_navigation = models.BooleanField(
-        "隱藏頁面",
+    hide_ecosystem_cases_submenu = models.BooleanField(
+        "隱藏此子選單",
         default=False,
-        help_text="勾選後發布，將隱藏本語系頁面的前台導覽入口；頁面網址與內容仍可開啟。取消勾選並重新發布即可恢復顯示。",
+        help_text="勾選後發布，只隱藏本語系的「設備廠商導入應用案例」子選單；主選單、另一個子選單、原頁面內容與網址仍保留。取消勾選並重新發布即可恢復。",
     )
 
     introduction = models.TextField(help_text="Text to describe the page", blank=True)
@@ -155,7 +155,12 @@ class StandardPage(Page):
         FieldPanel("body"),
         FieldPanel("image"),
     ]
-    promote_panels = _search_engine_promote_panels()
+    promote_panels = _search_engine_promote_panels() + [
+        EcosystemSubmenuPanel(
+            [FieldPanel("hide_ecosystem_cases_submenu")],
+            heading="設備廠商導入應用案例",
+        ),
+    ]
 
     api_fields = [
         APIField("introduction"),
@@ -183,12 +188,6 @@ class HomePage(Page):
     - A promotional area
     - Moveable featured site sections
     """
-
-    hide_from_navigation = models.BooleanField(
-        "隱藏頁面",
-        default=False,
-        help_text="勾選後發布，將隱藏本語系頁面的前台導覽入口；頁面網址與內容仍可開啟。取消勾選並重新發布即可恢復顯示。",
-    )
 
     # Hero section of HomePage
     hero_slides = StreamField(

@@ -6,7 +6,7 @@ import test from 'node:test';
 
 test('ecosystem renders one submenu destination and leaves secondary card grids in the fallback untouched', async () => {
   let fallback = false;
-  let hidden = false;
+  let hideCases = false;
   const grid = (id: string, titles: string[]) => ({
     id,
     type: 'card_grid',
@@ -49,16 +49,13 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
           organisation_text: '',
           footer_logo: null,
           navigation: [
-            ...(!hidden
-              ? [
-                  {
-                    id: 5,
-                    title: 'Ecosystem',
-                    slug: 'ecosystem',
-                    path: '/en/ecosystem/',
-                  },
-                ]
-              : []),
+            {
+              id: 5,
+              title: 'Ecosystem',
+              slug: 'ecosystem',
+              path: '/en/ecosystem/',
+              hidden_child_ids: hideCases ? ['ecosystem-cases'] : [],
+            },
             {
               id: 6,
               title: 'About',
@@ -66,9 +63,6 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
               path: '/en/about/',
             },
           ],
-          hidden_navigation_paths: hidden
-            ? ['/en/ecosystem/', '/en/certification-scheme/']
-            : [],
           contact: {
             heading: '',
             name: '',
@@ -198,9 +192,13 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
       assert.equal((html.match(/<main\b/g) || []).length, 1);
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
     }
-    hidden = true;
-    for (const path of ['/en/ecosystem?tab=cases', '/en/sitemap']) {
-      const response = await fetch(`${origin}${path}`, {
+    hideCases = true;
+    for (const path of [
+      '/en/ecosystem?tab=cases',
+      '/en/ecosystem?tab=solutions',
+      '/en/sitemap',
+    ]) {
+      const response = await fetch(origin + path, {
         signal: AbortSignal.timeout(5_000),
       });
       assert.equal(response.status, 200);
@@ -208,18 +206,28 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
         /<script\b[^>]*>[\s\S]*?<\/script>/g,
         '',
       );
-      assert.doesNotMatch(html, /nav-item--ecosystem/);
-      assert.doesNotMatch(html, /href="\/en\/certification-scheme\/?"/);
-      assert.match(html, /href="\/en\/about\/?\?section=domains"/);
-      if (path.startsWith('/en/ecosystem')) {
-        assert.match(html, /Equipment cases summary/);
-        const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
-        assert.doesNotMatch(footer, /href="\/en\/ecosystem\/?"/);
-      } else {
-        assert.doesNotMatch(html, /href="\/en\/ecosystem\/?\?tab=/);
+      assert.match(html, /nav-item--ecosystem/);
+      assert.match(html, /href="\/en\/ecosystem\/?"/);
+      const menu = html.match(
+        /<ul\b[^>]*id="navigation-submenu-5"[^>]*>[\s\S]*?<\/ul>/,
+      )?.[0];
+      assert(menu);
+      assert.doesNotMatch(menu, /href="\/en\/ecosystem\/?\?tab=cases"/);
+      assert.match(menu, /href="\/en\/ecosystem\/?\?tab=solutions"/);
+      if (path.includes('sitemap')) {
+        const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+        assert(main);
+        assert.doesNotMatch(main, /href="\/en\/ecosystem\/?\?tab=cases"/);
+        assert.match(main, /href="\/en\/ecosystem\/?\?tab=solutions"/);
       }
+      if (path.includes('tab=cases'))
+        assert.match(html, /Equipment cases summary/);
+      if (path.includes('tab=solutions'))
+        assert.match(html, /Solution providers summary/);
     }
-    hidden = false;
+    hideCases = false;
+    const restored = await fetch(origin + '/en/ecosystem?tab=cases');
+    assert.match(await restored.text(), /href="\/en\/ecosystem\/?\?tab=cases"/);
     fallback = true;
     const response = await fetch(`${origin}/en/ecosystem`, {
       signal: AbortSignal.timeout(5_000),

@@ -175,7 +175,6 @@ class SiteSettingsApiTests(TestCase):
                 ),
                 "footer_introduction": "歡迎聯絡推動辦公室。",
                 "footer_logo": None,
-                "hidden_navigation_paths": [],
                 "navigation": [
                     {
                         "id": self.home.pk,
@@ -199,25 +198,24 @@ class SiteSettingsApiTests(TestCase):
             },
         )
 
-    def test_navigation_visibility_follows_publication_and_can_be_restored(self):
-        self.about.hide_from_navigation = True
-        hidden_revision = self.about.save_revision()
-        self.assertIn(
-            self.about.pk,
-            [item["id"] for item in self.get_settings().json()["navigation"]],
-        )
-        hidden_revision.publish()
+    def test_settings_no_longer_expose_whole_page_hide_paths(self):
+        self.assertNotIn("hidden_navigation_paths", self.get_settings().json())
+        self.assertNotIn("hidden_navigation_paths", self.get_settings("en").json())
+        for model in [HomePage, StandardPage]:
+            self.assertNotIn(
+                "hide_from_navigation", {field.name for field in model._meta.fields}
+            )
 
-        zh = self.get_settings()
-        self.assertEqual(zh.status_code, 200)
+    def test_old_revision_hide_flag_does_not_hide_configured_navigation(self):
+        revision = self.about.save_revision()
+        revision.content["hide_from_navigation"] = True
+        revision.save(update_fields=["content"])
+        revision.publish()
+        response = self.get_settings()
+        self.assertEqual(response.status_code, 200)
         self.assertEqual(
-            [item["id"] for item in zh.json()["navigation"]],
-            [self.home.pk, self.resources.pk],
-        )
-        self.assertEqual(zh.json()["hidden_navigation_paths"], ["/zh-tw/about/"])
-        self.assertIn(
-            self.en_about.pk,
-            [item["id"] for item in self.get_settings("en").json()["navigation"]],
+            [item["id"] for item in response.json()["navigation"]],
+            [self.home.pk, self.resources.pk, self.about.pk],
         )
         self.assertEqual(
             self.client.get(
@@ -225,62 +223,85 @@ class SiteSettingsApiTests(TestCase):
             ).status_code,
             200,
         )
-        self.about.refresh_from_db()
-        self.assertTrue(self.about.live)
-        self.about.hide_from_navigation = False
-        restored_revision = self.about.save_revision()
-        self.assertNotIn(
-            self.about.pk,
-            [item["id"] for item in self.get_settings().json()["navigation"]],
-        )
-        restored_revision.publish()
-        self.assertIn(
-            self.about.pk,
-            [item["id"] for item in self.get_settings().json()["navigation"]],
-        )
-        self.assertEqual(self.get_settings().json()["hidden_navigation_paths"], [])
 
-    def test_hidden_home_keeps_home_content_and_other_navigation_available(self):
-        self.home.hide_from_navigation = True
-        self.home.save_revision().publish()
-        response = self.get_settings()
+    def make_ecosystem_pages(self):
+        zh = self.home.add_child(
+            instance=StandardPage(
+                title="案例與生態",
+                slug="ecosystem",
+                locale=self.zh_locale,
+                introduction="Original ecosystem introduction",
+                body=[("paragraph_block", "<p>Original case content</p>")],
+            )
+        )
+        zh.save_revision().publish()
+        en = self.en_home.add_child(
+            instance=StandardPage(
+                title="Ecosystem",
+                slug="ecosystem",
+                locale=self.en_locale,
+                translation_key=zh.translation_key,
+            )
+        )
+        en.save_revision().publish()
+        self.settings.primary_navigation = [
+            ("page", self.home),
+            ("page", zh),
+            ("page", self.about),
+        ]
+        self.settings.save()
+        return zh, en
+
+    def test_single_submenu_visibility_follows_publication_and_restores(self):
+        zh, en = self.make_ecosystem_pages()
+
+        def navigation(locale="zh-hant"):
+            response = self.get_settings(locale)
+            self.assertEqual(response.status_code, 200)
+            return response.json()["navigation"]
+
+        initial = navigation()
+        content_path = f"/api/v2/pages/{zh.pk}/?fields=body,introduction"
+        original = self.client.get(content_path, HTTP_HOST="localhost").json()
+        zh.hide_ecosystem_cases_submenu = True
+        revision = zh.save_revision()
+        self.assertEqual(navigation(), initial)
+        revision.publish()
+        self.assertEqual(
+            navigation(),
+            [
+                initial[0],
+                {**initial[1], "hidden_child_ids": ["ecosystem-cases"]},
+                initial[2],
+            ],
+        )
+        self.assertNotIn("hidden_child_ids", navigation("en")[1])
+        self.assertNotIn("hidden_navigation_paths", self.get_settings().json())
+        response = self.client.get(content_path, HTTP_HOST="localhost")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["home_page_id"], self.home.pk)
-        self.assertEqual(
-            [item["id"] for item in response.json()["navigation"]],
-            [self.resources.pk, self.about.pk],
-        )
-        self.assertEqual(response.json()["hidden_navigation_paths"], ["/zh-tw/"])
-        self.assertEqual(
-            self.client.get(
-                f"/api/v2/pages/{self.home.pk}/", HTTP_HOST="localhost"
-            ).status_code,
-            200,
-        )
+        for key in ["id", "title", "body", "introduction"]:
+            self.assertEqual(response.json()[key], original[key])
+        zh.refresh_from_db()
+        self.assertTrue(zh.live)
+        zh.hide_ecosystem_cases_submenu = False
+        revision = zh.save_revision()
+        self.assertEqual(navigation()[1]["hidden_child_ids"], ["ecosystem-cases"])
+        revision.publish()
+        self.assertEqual(navigation(), initial)
+        en.hide_ecosystem_cases_submenu = True
+        en.save_revision().publish()
+        self.assertEqual(navigation(), initial)
+        self.assertEqual(navigation("en")[1]["hidden_child_ids"], ["ecosystem-cases"])
 
-    def test_hidden_page_outside_primary_navigation_controls_its_submenu(self):
-        scheme = StandardPage(
-            title="驗證制度說明",
-            slug="certification-scheme",
-            locale=self.zh_locale,
-            hide_from_navigation=True,
+    def test_case_submenu_setting_does_not_affect_unrelated_page(self):
+        self.about.hide_ecosystem_cases_submenu = True
+        self.about.save_revision().publish()
+        self.assertTrue(
+            all(
+                "hidden_child_ids" not in item
+                for item in self.get_settings().json()["navigation"]
+            )
         )
-        self.home.add_child(instance=scheme)
-        scheme.save_revision().publish()
-        en_scheme = StandardPage(
-            title="Certification scheme",
-            slug="certification-scheme",
-            locale=self.en_locale,
-            translation_key=scheme.translation_key,
-        )
-        self.en_home.add_child(instance=en_scheme)
-        en_scheme.save_revision().publish()
-        self.assertEqual(
-            self.get_settings().json()["hidden_navigation_paths"],
-            ["/zh-tw/certification-scheme/"],
-        )
-        self.assertEqual(self.get_settings("en").json()["hidden_navigation_paths"], [])
-        self.assertEqual(len(self.get_settings().json()["navigation"]), 3)
 
     def test_endpoint_does_not_create_a_missing_settings_row(self):
         self.settings.delete()

@@ -268,6 +268,7 @@ export interface BakeryNavigationItem {
   title: string;
   slug: string;
   path: string;
+  hidden_child_ids?: string[];
 }
 
 export interface BakerySiteSettings {
@@ -290,7 +291,6 @@ export interface BakerySiteSettings {
   organisation_text: string;
   footer_logo: BakeryImage | null;
   navigation: BakeryNavigationItem[];
-  hidden_navigation_paths?: string[];
 }
 
 export interface BakeryFeaturedSection {

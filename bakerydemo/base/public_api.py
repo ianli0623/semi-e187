@@ -28,12 +28,15 @@ def serialize_navigation_page(
     page = page.specific
     slug = "" if page.pk == home_page_id else page.slug
 
-    return {
+    result = {
         "id": page.pk,
         "title": page.title,
         "slug": slug,
         "path": localized_path(locale_code, slug),
     }
+    if slug == "ecosystem" and getattr(page, "hide_ecosystem_cases_submenu", False):
+        result["hidden_child_ids"] = ["ecosystem-cases"]
+    return result
 
 
 def serialize_public_settings(
@@ -42,7 +45,6 @@ def serialize_public_settings(
     locale_code: str,
     home_page: Page,
     navigation: list[dict[str, object]],
-    hidden_navigation_paths: list[str],
 ) -> dict[str, object]:
     try:
         phone_href = phone_to_href(localized_content.contact_phone)
@@ -77,7 +79,6 @@ def serialize_public_settings(
         "organisation_text": localized_content.organisation_text,
         "footer_logo": footer_logo,
         "navigation": navigation,
-        "hidden_navigation_paths": hidden_navigation_paths,
     }
 
 
@@ -119,17 +120,12 @@ def public_site_settings(request):
         except TranslationUnavailable:
             # A withdrawn or unavailable menu item must not hide the public homepage.
             continue
-    hidden_navigation_paths = [
-        localized_path(locale_code, "" if page.pk == home_page.pk else page.slug)
-        for page in public_pages.values()
-        if page.hide_from_navigation
-    ]
     navigation = []
     for child in settings.primary_navigation:
         if child.block_type != "page" or not child.value:
             continue
         page = public_pages.get(child.value.pk)
-        if page is None or page.hide_from_navigation:
+        if page is None:
             continue
         navigation.append(serialize_navigation_page(page, locale_code, home_page.pk))
 
@@ -140,6 +136,5 @@ def public_site_settings(request):
             locale_code,
             home_page,
             navigation,
-            hidden_navigation_paths,
         )
     )

@@ -116,7 +116,6 @@ const footerLogo = computed(() =>
             v-for="item in settings?.navigation || []"
             :key="item.id"
             :item="item"
-            :hidden-paths="settings?.hidden_navigation_paths"
             @navigate="closeNavigation('route')"
           />
           <a

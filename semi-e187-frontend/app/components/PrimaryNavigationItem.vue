@@ -11,7 +11,6 @@ import {
 
 const props = defineProps<{
   item: BakeryNavigationItem;
-  hiddenPaths?: string[];
 }>();
 const emit = defineEmits<{ navigate: [] }>();
 const route = useRoute();
@@ -32,7 +31,7 @@ const children = computed(() =>
   getVisibleNavigationChildLinks(
     props.item.slug,
     getNavigationLabels(t),
-    props.hiddenPaths,
+    props.item.hidden_child_ids,
   ),
 );
 const active = computed(

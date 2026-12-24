@@ -47,29 +47,6 @@ test('parseBakerySiteSettings accepts the exact public settings contract', () =>
   assert.deepEqual(parseBakerySiteSettings(settings), settings);
 });
 
-test('settings accept optional localized hidden-page paths and reject malformed paths', () => {
-  const settings = makeSiteSettings({
-    hidden_navigation_paths: ['/zh-tw/', '/zh-tw/ecosystem/'],
-  });
-  assert.deepEqual(parseBakerySiteSettings(settings), settings);
-  assert.equal(isBakerySiteSettings(makeSiteSettings()), true);
-  for (const hidden_navigation_paths of [
-    null,
-    false,
-    '/zh-tw/about/',
-    [123],
-    ['https://example.com/about/'],
-    ['//example.com/about/'],
-    ['/en/about/'],
-    ['/zh-tw/about/?tab=cases'],
-  ]) {
-    assert.equal(
-      isBakerySiteSettings({ ...settings, hidden_navigation_paths }),
-      false,
-    );
-  }
-});
-
 test('settings validation rejects malformed nested values and routes', () => {
   assert.equal(
     isBakerySiteSettings({
@@ -140,4 +117,39 @@ test('toBakerySiteSettings maps invalid upstream payloads to 502', () => {
     () => toBakerySiteSettings({ site_name: 'Incomplete' }),
     (error: { statusCode?: number }) => error.statusCode === 502,
   );
+});
+
+test('navigation accepts optional hidden child IDs and rejects malformed values', () => {
+  const item = {
+    id: 5,
+    title: 'Ecosystem',
+    slug: 'ecosystem',
+    path: '/zh-tw/ecosystem/',
+  };
+  for (const hidden_child_ids of [undefined, [], ['ecosystem-cases']]) {
+    const settings = makeSiteSettings({
+      navigation: [{ ...item, hidden_child_ids }],
+    });
+    assert.deepEqual(parseBakerySiteSettings(settings), settings);
+    assert.deepEqual(
+      toNavigationItems(settings)[0]?.hidden_child_ids,
+      hidden_child_ids,
+    );
+  }
+  for (const hidden_child_ids of [
+    null,
+    false,
+    'ecosystem-cases',
+    [123],
+    [{}],
+  ]) {
+    assert.equal(
+      isBakerySiteSettings(
+        makeSiteSettings({
+          navigation: [{ ...item, hidden_child_ids } as never],
+        }),
+      ),
+      false,
+    );
+  }
 });

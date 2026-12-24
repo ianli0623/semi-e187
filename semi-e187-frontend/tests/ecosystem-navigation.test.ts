@@ -38,33 +38,6 @@ test('ecosystem navigation exposes both submenu destinations and localized label
   );
 });
 
-test('hidden pages are omitted from every matching submenu without changing other links', () => {
-  const all = getNavigationChildLinks('ecosystem', labels);
-  assert.deepEqual(getVisibleNavigationChildLinks('ecosystem', labels), all);
-  for (const locale of ['en', 'zh-tw']) {
-    assert.deepEqual(
-      getVisibleNavigationChildLinks('ecosystem', labels, [
-        `/${locale}/ecosystem/`,
-      ]),
-      [],
-    );
-    const about = getVisibleNavigationChildLinks('about', labels, [
-      `/${locale}/certification-scheme/`,
-    ]);
-    assert.deepEqual(
-      about.map(({ path }) => path),
-      ['/about/?section=domains'],
-    );
-    assert.deepEqual(
-      getVisibleNavigationChildLinks('ecosystem', labels, [
-        `/${locale}/about/`,
-      ]),
-      all,
-    );
-  }
-  assert.equal(getNavigationChildLinks('ecosystem', labels).length, 2);
-});
-
 test('ecosystem submenu identifies exactly one current destination for queries and legacy anchors', () => {
   for (const [suffix, selected] of [
     ['', 'cases'],
@@ -116,5 +89,44 @@ test('site map shares the ecosystem submenu hierarchy', () => {
   assert.deepEqual(
     items[0].children?.map(({ path }) => path),
     ['/ecosystem/?tab=cases', '/ecosystem/?tab=solutions'],
+  );
+});
+
+test('single hidden child leaves the ecosystem parent and solutions destination intact', () => {
+  const all = getNavigationChildLinks('ecosystem', labels);
+  const remaining = getVisibleNavigationChildLinks('ecosystem', labels, [
+    'ecosystem-cases',
+  ]);
+  assert.deepEqual(remaining, [all[1]]);
+  assert.deepEqual(getVisibleNavigationChildLinks('ecosystem', labels), all);
+  assert.deepEqual(
+    getVisibleNavigationChildLinks('ecosystem', labels, []),
+    all,
+  );
+  assert.deepEqual(
+    getVisibleNavigationChildLinks('ecosystem', labels, ['unrelated-child']),
+    all,
+  );
+  const items = getSiteMapItems(
+    [
+      {
+        id: 5,
+        title: '案例與生態',
+        slug: 'ecosystem',
+        path: '/zh-tw/ecosystem/',
+      },
+    ],
+    '首頁',
+    '聯絡我們',
+    '',
+    null,
+    undefined,
+    [],
+    { ecosystem: remaining },
+  );
+  assert.equal(items[0].path, '/ecosystem/');
+  assert.deepEqual(
+    items[0].children?.map(({ path }) => path),
+    ['/ecosystem/?tab=solutions'],
   );
 });

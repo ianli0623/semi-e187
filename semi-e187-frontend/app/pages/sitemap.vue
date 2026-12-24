@@ -34,26 +34,21 @@ const siteMapItems = computed(() =>
         },
         (label, destination) =>
           t(`siteMap.linkDescriptions.${destination}`, { label }),
-        getVisibleNavigationChildLinks(
-          'about',
-          getNavigationLabels(t),
-          settings.value.hidden_navigation_paths,
-        ),
+        getVisibleNavigationChildLinks('about', getNavigationLabels(t)),
         {
           resources: getVisibleNavigationChildLinks(
             'resources',
             getNavigationLabels(t),
-            settings.value.hidden_navigation_paths,
           ),
           certification: getVisibleNavigationChildLinks(
             'certification',
             getNavigationLabels(t),
-            settings.value.hidden_navigation_paths,
           ),
           ecosystem: getVisibleNavigationChildLinks(
             'ecosystem',
             getNavigationLabels(t),
-            settings.value.hidden_navigation_paths,
+            settings.value.navigation.find((item) => item.slug === 'ecosystem')
+              ?.hidden_child_ids,
           ),
         },
       )
