@@ -19,7 +19,7 @@
                     <td>{{ row.summary }}</td>
                     <td>{{ row.status|default:"—" }}</td>
                     <td>
-                        {% if row.link.kind == "internal" or row.link.kind == "external" %}
+                        {% if row.link.kind == "internal" or row.link.kind == "external" or row.link.kind == "document" %}
                             <a href="{{ row.link.href }}"{% if row.link.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="查看文件：{{ row.title }}{% if row.link.new_tab %}（另開新分頁）{% endif %}">查看文件{% if row.link.new_tab %} <span aria-hidden="true">↗</span>{% endif %}</a>
                         {% else %}
                             <span>—</span>

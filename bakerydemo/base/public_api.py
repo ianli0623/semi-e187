@@ -42,6 +42,7 @@ def serialize_public_settings(
     locale_code: str,
     home_page: Page,
     navigation: list[dict[str, object]],
+    hidden_navigation_paths: list[str],
 ) -> dict[str, object]:
     try:
         phone_href = phone_to_href(localized_content.contact_phone)
@@ -76,6 +77,7 @@ def serialize_public_settings(
         "organisation_text": localized_content.organisation_text,
         "footer_logo": footer_logo,
         "navigation": navigation,
+        "hidden_navigation_paths": hidden_navigation_paths,
     }
 
 
@@ -106,29 +108,30 @@ def public_site_settings(request):
     if settings is None:
         settings = SiteSettings(site=site)
 
-    canonical_navigation_ids = set(
-        Page.objects.descendant_of(site.root_page, inclusive=True)
-        .filter(
-            content_type__app_label="base",
-            content_type__model__in=("homepage", "standardpage"),
-        )
-        .values_list("pk", flat=True)
+    canonical_pages = Page.objects.descendant_of(site.root_page, inclusive=True).filter(
+        content_type__app_label="base",
+        content_type__model__in=("homepage", "standardpage"),
     )
+    public_pages = {}
+    for canonical_page in canonical_pages.specific():
+        try:
+            public_pages[canonical_page.pk] = translated_page(canonical_page, locale)
+        except TranslationUnavailable:
+            # A withdrawn or unavailable menu item must not hide the public homepage.
+            continue
+    hidden_navigation_paths = [
+        localized_path(locale_code, "" if page.pk == home_page.pk else page.slug)
+        for page in public_pages.values()
+        if page.hide_from_navigation
+    ]
     navigation = []
-    try:
-        for child in settings.primary_navigation:
-            if (
-                child.block_type != "page"
-                or not child.value
-                or child.value.pk not in canonical_navigation_ids
-            ):
-                continue
-            page = translated_page(child.value.specific, locale)
-            navigation.append(
-                serialize_navigation_page(page, locale_code, home_page.pk)
-            )
-    except TranslationUnavailable as error:
-        raise Http404 from error
+    for child in settings.primary_navigation:
+        if child.block_type != "page" or not child.value:
+            continue
+        page = public_pages.get(child.value.pk)
+        if page is None or page.hide_from_navigation:
+            continue
+        navigation.append(serialize_navigation_page(page, locale_code, home_page.pk))
 
     return JsonResponse(
         serialize_public_settings(
@@ -137,5 +140,6 @@ def public_site_settings(request):
             locale_code,
             home_page,
             navigation,
+            hidden_navigation_paths,
         )
     )

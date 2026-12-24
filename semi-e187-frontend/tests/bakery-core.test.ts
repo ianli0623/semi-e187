@@ -196,3 +196,47 @@ test('fetchBakery reports invalid config as 500 and upstream failures as 502', a
     (error: { statusCode?: number }) => error.statusCode === 502,
   );
 });
+
+test('document links resolve against the CMS instead of the frontend or locale route', () => {
+  const payload = {
+    link: {
+      kind: 'document',
+      href: '/documents/42/standard.pdf',
+      label: 'View',
+      new_tab: true,
+    },
+    old: { kind: 'internal', href: '/resources/#documents-table' },
+  };
+  for (const staticExport of [false, true]) {
+    const result = resolvePayloadMediaUrls(
+      payload,
+      'http://127.0.0.1:8001',
+      staticExport,
+    ) as typeof payload;
+    assert.equal(
+      result.link.href,
+      'http://127.0.0.1:8001/documents/42/standard.pdf',
+    );
+    assert.equal(result.old.href, payload.old.href);
+  }
+  const absolute = resolvePayloadMediaUrls(
+    { kind: 'document', href: 'https://files.example.com/standard.pdf' },
+    'https://cms.example.com',
+  ) as { href: string };
+  assert.equal(absolute.href, 'https://files.example.com/standard.pdf');
+});
+
+test('malformed document destinations do not become navigable file links', () => {
+  for (const href of [
+    'javascript:alert(1)',
+    '//example.com/file.pdf',
+    'mailto:a@example.com',
+    'file:///tmp/a.pdf',
+  ]) {
+    const result = resolvePayloadMediaUrls(
+      { kind: 'document', href },
+      'https://cms.example.com',
+    ) as { href: string | null };
+    assert.equal(result.href, null);
+  }
+});

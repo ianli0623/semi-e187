@@ -50,6 +50,16 @@ export function resolvePayloadMediaUrls(
     ]),
   );
 
+  if (source.kind === 'document' && typeof source.href === 'string') {
+    const href = source.href;
+    const safe =
+      /^https?:\/\//i.test(href) ||
+      (href.startsWith('/') && !href.startsWith('//') && !href.includes('\\'));
+    // Wagtail's document-serving endpoint retains its access checks and does
+    // not belong to the Nuxt locale routes, including in a static export.
+    normalized.href = safe ? resolveMediaUrl(baseUrl, href) : null;
+  }
+
   const renditionUrl = normalized.url;
   const isRendition =
     typeof renditionUrl === 'string' &&

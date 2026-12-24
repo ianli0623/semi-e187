@@ -39,6 +39,19 @@ class NewsApiTests(NewsFixtureMixin, TestCase):
         item = self.get_news().json()["items"][0]
         self.assertEqual(item["date"], "2026-12-14")
 
+    def test_card_with_a_cleared_date_publishes_and_serializes_without_a_date(self):
+        card = {**legacy_card(number="2026-03-23"), "date": None}
+        self.home.body = legacy_block([card])
+        self.home.save_revision().publish()
+        self.home.refresh_from_db()
+        self.assertIsNone(self.home.body[0].value["cards"][0]["date"])
+        response = self.client.get(f"/api/v2/pages/{self.home.pk}/", {"fields": "*"})
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()["body"][0]["value"]["cards"][0]
+        self.assertIsNone(payload["date"])
+        self.assertEqual(payload["number"], "2026-03-23")
+        self.assertEqual(self.get_news().json()["items"][0]["date"], "")
+
     def enable_unified(self):
         self.news_settings.unified_news_enabled = True
         self.news_settings.save()

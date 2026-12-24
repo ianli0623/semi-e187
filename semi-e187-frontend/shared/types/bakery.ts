@@ -39,7 +39,7 @@ export interface BakeryImage {
 
 export interface BakeryContentLink {
   label: string;
-  kind: 'internal' | 'external' | 'disabled';
+  kind: 'internal' | 'external' | 'document' | 'disabled';
   href: string | null;
   new_tab: boolean;
 }
@@ -290,6 +290,7 @@ export interface BakerySiteSettings {
   organisation_text: string;
   footer_logo: BakeryImage | null;
   navigation: BakeryNavigationItem[];
+  hidden_navigation_paths?: string[];
 }
 
 export interface BakeryFeaturedSection {

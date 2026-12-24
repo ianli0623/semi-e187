@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   getNavigationChildLinks,
+  getVisibleNavigationChildLinks,
   getNavigationLabels,
   getSiteMapItems,
   isNavigationChildActive,
@@ -35,6 +36,33 @@ test('ecosystem navigation exposes both submenu destinations and localized label
       'translated:ecosystem.sectionTitles.solutions',
     ],
   );
+});
+
+test('hidden pages are omitted from every matching submenu without changing other links', () => {
+  const all = getNavigationChildLinks('ecosystem', labels);
+  assert.deepEqual(getVisibleNavigationChildLinks('ecosystem', labels), all);
+  for (const locale of ['en', 'zh-tw']) {
+    assert.deepEqual(
+      getVisibleNavigationChildLinks('ecosystem', labels, [
+        `/${locale}/ecosystem/`,
+      ]),
+      [],
+    );
+    const about = getVisibleNavigationChildLinks('about', labels, [
+      `/${locale}/certification-scheme/`,
+    ]);
+    assert.deepEqual(
+      about.map(({ path }) => path),
+      ['/about/?section=domains'],
+    );
+    assert.deepEqual(
+      getVisibleNavigationChildLinks('ecosystem', labels, [
+        `/${locale}/about/`,
+      ]),
+      all,
+    );
+  }
+  assert.equal(getNavigationChildLinks('ecosystem', labels).length, 2);
 });
 
 test('ecosystem submenu identifies exactly one current destination for queries and legacy anchors', () => {

@@ -6,6 +6,7 @@ import test from 'node:test';
 
 test('ecosystem renders one submenu destination and leaves secondary card grids in the fallback untouched', async () => {
   let fallback = false;
+  let hidden = false;
   const grid = (id: string, titles: string[]) => ({
     id,
     type: 'card_grid',
@@ -48,13 +49,26 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
           organisation_text: '',
           footer_logo: null,
           navigation: [
+            ...(!hidden
+              ? [
+                  {
+                    id: 5,
+                    title: 'Ecosystem',
+                    slug: 'ecosystem',
+                    path: '/en/ecosystem/',
+                  },
+                ]
+              : []),
             {
-              id: 5,
-              title: 'Ecosystem',
-              slug: 'ecosystem',
-              path: '/en/ecosystem/',
+              id: 6,
+              title: 'About',
+              slug: 'about',
+              path: '/en/about/',
             },
           ],
+          hidden_navigation_paths: hidden
+            ? ['/en/ecosystem/', '/en/certification-scheme/']
+            : [],
           contact: {
             heading: '',
             name: '',
@@ -184,6 +198,28 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
       assert.equal((html.match(/<main\b/g) || []).length, 1);
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
     }
+    hidden = true;
+    for (const path of ['/en/ecosystem?tab=cases', '/en/sitemap']) {
+      const response = await fetch(`${origin}${path}`, {
+        signal: AbortSignal.timeout(5_000),
+      });
+      assert.equal(response.status, 200);
+      const html = (await response.text()).replace(
+        /<script\b[^>]*>[\s\S]*?<\/script>/g,
+        '',
+      );
+      assert.doesNotMatch(html, /nav-item--ecosystem/);
+      assert.doesNotMatch(html, /href="\/en\/certification-scheme\/?"/);
+      assert.match(html, /href="\/en\/about\/?\?section=domains"/);
+      if (path.startsWith('/en/ecosystem')) {
+        assert.match(html, /Equipment cases summary/);
+        const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+        assert.doesNotMatch(footer, /href="\/en\/ecosystem\/?"/);
+      } else {
+        assert.doesNotMatch(html, /href="\/en\/ecosystem\/?\?tab=/);
+      }
+    }
+    hidden = false;
     fallback = true;
     const response = await fetch(`${origin}/en/ecosystem`, {
       signal: AbortSignal.timeout(5_000),

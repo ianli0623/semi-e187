@@ -5,7 +5,6 @@ from datetime import date
 from django.core.serializers.json import DjangoJSONEncoder
 from django.test import SimpleTestCase
 from wagtail.admin.widgets import AdminDateInput
-from wagtail.blocks import StructBlockValidationError
 
 from bakerydemo.base.blocks import CardBlock, CardGridBlock
 
@@ -19,11 +18,11 @@ class CardDateTests(SimpleTestCase):
             **changes,
         }
 
-    def test_date_uses_a_required_calendar_and_number_is_optional(self):
+    def test_date_uses_an_optional_calendar_and_number_is_optional(self):
         fields = CardBlock().child_blocks
         self.assertEqual(fields["number"].label, "編號")
         self.assertFalse(fields["number"].required)
-        self.assertTrue(fields["date"].required)
+        self.assertFalse(fields["date"].required)
         self.assertIsInstance(fields["date"].field.widget, AdminDateInput)
 
     def test_legacy_dates_are_split_for_single_and_bulk_reads_without_mutating_input(
@@ -52,20 +51,20 @@ class CardDateTests(SimpleTestCase):
             self.assertEqual(cleaned["number"], "20260323")
             self.assertEqual(cleaned["date"], date(2026, 12, 14))
 
-    def test_cleared_date_is_required_and_not_recovered_from_number(self):
+    def test_cleared_date_can_be_saved_without_recovering_from_number(self):
         block = CardBlock()
-        value = block.to_python(self.card(number="2026-03-23", date=None))
-        self.assertIsNone(value["date"])
-        with self.assertRaises(StructBlockValidationError) as error:
-            block.clean(value)
-        self.assertIn("date", error.exception.block_errors)
+        for raw_date in (None, ""):
+            with self.subTest(raw_date=raw_date):
+                value = block.to_python(self.card(number="2026-03-23", date=raw_date))
+                cleaned = block.clean(value)
+                self.assertIsNone(cleaned["date"])
+                self.assertEqual(cleaned["number"], "2026-03-23")
 
-    def test_date_is_required_even_when_saving_a_draft(self):
+    def test_date_can_be_blank_when_saving_a_draft(self):
         block = CardBlock()
         value = block.to_python(self.card(date=None))
-        with self.assertRaises(StructBlockValidationError) as error:
-            block.clean_deferred(value)
-        self.assertIn("date", error.exception.block_errors)
+        block.clean_deferred(value)
+        self.assertIsNone(value["date"])
 
     def test_identifiers_and_impossible_dates_do_not_become_dates(self):
         block = CardBlock()

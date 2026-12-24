@@ -67,8 +67,13 @@ class AdminMessageTemplateTests(SimpleTestCase):
 
 
 class AdminPagePanelTests(SimpleTestCase):
-    def test_semi_page_types_only_expose_search_engine_promote_fields(self):
-        expected_field_names = ["slug", "seo_title", "search_description"]
+    def test_semi_page_types_expose_search_fields_and_navigation_visibility(self):
+        expected_field_names = [
+            "slug",
+            "seo_title",
+            "search_description",
+            "hide_from_navigation",
+        ]
 
         for page_model in (HomePage, StandardPage):
             with self.subTest(page_model=page_model.__name__):
@@ -328,6 +333,24 @@ class AdminNavigationTests(TestCase):
         self.assertContains(response, 'name="slug"')
         self.assertContains(response, 'name="seo_title"')
         self.assertContains(response, 'name="search_description"')
+
+    def test_each_page_type_has_an_optional_hide_checkbox_in_the_editor(self):
+        home = Site.objects.get(is_default_site=True).root_page.add_child(
+            instance=HomePage(title="Home visibility", slug="home-visibility")
+        )
+        for page in [self.page, home]:
+            with self.subTest(page_type=type(page).__name__):
+                response = self.client.get(
+                    reverse("wagtailadmin_pages:edit", args=[page.pk])
+                )
+                self.assertEqual(response.status_code, 200)
+                soup = BeautifulSoup(response.content, "html.parser")
+                checkbox = soup.select_one('input[name="hide_from_navigation"]')
+                self.assertIsNotNone(checkbox)
+                self.assertEqual(checkbox["type"], "checkbox")
+                self.assertFalse(checkbox.has_attr("required"))
+                self.assertFalse(checkbox.has_attr("checked"))
+                self.assertIn("隱藏頁面", soup.get_text())
 
     def test_page_listing_hides_view_live_action(self):
         response = self.client.get(

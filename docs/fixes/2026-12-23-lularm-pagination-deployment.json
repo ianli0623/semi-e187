@@ -1,0 +1,568 @@
+{
+  "status": "complete",
+  "deployed": true,
+  "previous": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+  "candidate": "/srv/semi-e187/releases/20261223-010052-pagination-7432575f",
+  "unitTestsPassed": 163,
+  "integrationTestsPassed": 9,
+  "candidateChecks": [
+    {
+      "path": "/zh-tw/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/news/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/about/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/resources/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/certification/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/ecosystem/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/sitemap/",
+      "status": 200
+    },
+    {
+      "path": "/en/",
+      "status": 200
+    },
+    {
+      "path": "/en/news/",
+      "status": 200
+    },
+    {
+      "path": "/en/about/",
+      "status": 200
+    },
+    {
+      "path": "/en/resources/",
+      "status": 200
+    },
+    {
+      "path": "/en/certification/",
+      "status": 200
+    },
+    {
+      "path": "/en/ecosystem/",
+      "status": 200
+    },
+    {
+      "path": "/en/sitemap/",
+      "status": 200
+    },
+    {
+      "path": "/api/bakery/home?locale=zh-tw",
+      "status": 200
+    },
+    {
+      "path": "/api/esign/certificates",
+      "status": 200
+    }
+  ],
+  "originChecks": [
+    {
+      "path": "/zh-tw/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/news/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/about/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/resources/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/certification/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/ecosystem/",
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/sitemap/",
+      "status": 200
+    },
+    {
+      "path": "/en/",
+      "status": 200
+    },
+    {
+      "path": "/en/news/",
+      "status": 200
+    },
+    {
+      "path": "/en/about/",
+      "status": 200
+    },
+    {
+      "path": "/en/resources/",
+      "status": 200
+    },
+    {
+      "path": "/en/certification/",
+      "status": 200
+    },
+    {
+      "path": "/en/ecosystem/",
+      "status": 200
+    },
+    {
+      "path": "/en/sitemap/",
+      "status": 200
+    },
+    {
+      "path": "/api/bakery/home?locale=zh-tw",
+      "status": 200
+    },
+    {
+      "path": "/api/esign/certificates",
+      "status": 200
+    }
+  ],
+  "deployedAt": "2026-12-23T01:05:37.906609+00:00",
+  "protectedTablesVerified": 70,
+  "existingMediaFilesPreserved": 93,
+  "configurationFilesPreserved": 16,
+  "backendProcessUnchanged": true,
+  "mockProcessUnchanged": true,
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "backendStaticVerification": {
+    "passed": true,
+    "release": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+    "staticFiles": 1025,
+    "staticDirectories": 57,
+    "httpChecked": 266,
+    "reader": "www-data",
+    "failures": []
+  },
+  "completedAt": "2026-12-23T01:06:06.482814+00:00",
+  "finalAuditPassed": true,
+  "finalAuditAt": "2026-12-23T01:08:02.222546+00:00",
+  "existingDataUnchanged": true,
+  "existingMediaUnchanged": true,
+  "existingConfigurationUnchanged": true,
+  "backendRelease": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+  "frontendRelease": "/srv/semi-e187/releases/20261223-010052-pagination-7432575f",
+  "sourceFilesVerified": 109,
+  "baseCommit": "6d04602c7ae60272ff8370fa6f3e389a9b18235f",
+  "snapshotSha256": "7432575f4e2b3270b1bb11dfb60035ed4502439b43e3dad518fd24ecd2ab8999",
+  "changedFrontendFiles": 17,
+  "frontendOverride": "/etc/systemd/system/semi-e187-frontend.service.d/99-news-integration-20261222.conf",
+  "backupDirectory": "/srv/semi-e187/backups/20261223-010052-pagination-7432575f",
+  "backupFiles": {
+    "before-update.dump": {
+      "bytes": 525453,
+      "sha256": "733c1a2db16ee1bc725e3d61fbb2fbd570a3ad7fd30a6eab74ce8fd01eff6142",
+      "rootPrivate": true
+    },
+    "media-before.tar.gz": {
+      "bytes": 16296898,
+      "sha256": "dfa31d2cf82cef777cf37b8dcd0b8020b30fc1525491d58837d00c1e62c27855",
+      "rootPrivate": true
+    }
+  },
+  "journalErrorsSinceCutover": 0,
+  "temporaryGitRemoved": true,
+  "productionUpdated": false,
+  "publicVerification": {
+    "passed": true,
+    "snapshotSha256": "7432575f4e2b3270b1bb11dfb60035ed4502439b43e3dad518fd24ecd2ab8999",
+    "release": "/srv/semi-e187/releases/20261223-010052-pagination-7432575f",
+    "frontendAssetsVerified": 22,
+    "pagesVerified": 19,
+    "adminAssetsVerified": 14,
+    "publishedNewsCounts": {
+      "zh-tw": 6,
+      "en": 2
+    },
+    "assets": [
+      {
+        "path": "/_nuxt/BR0hMkdr.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DTwe9Da6.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/error-500.CmR4p1fc.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/DsBKwnpb.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/error-404.DpKY_dMl.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/DdDMGyD8.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/Cjg-Kj9X.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DOOHmRAs.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DOLcqFan.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/CMABTPdF.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BcM_vMAK.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/B2JOjuqY.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/CR19scPm.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BDNMzG2s.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/Bqboa387.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/yz4aBqJ-.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/Bl3ndD4k.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/D32tAAsA.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/entry.CpX74F5e.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/CbCvhNS5.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/builds/latest.json",
+        "passed": true,
+        "mime": "application/json"
+      },
+      {
+        "path": "/_nuxt/builds/meta/59480f0e-2267-496a-8d32-88ce56716f7c.json",
+        "passed": true,
+        "mime": "application/json"
+      }
+    ],
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 5
+      },
+      {
+        "path": "/zh-tw/news/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 6
+      },
+      {
+        "path": "/zh-tw/about/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/zh-tw/certification/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/zh-tw/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/zh-tw/sitemap/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/en/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 2
+      },
+      {
+        "path": "/en/news/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 2
+      },
+      {
+        "path": "/en/about/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/en/resources/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/en/certification/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/en/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/en/sitemap/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/zh-tw/news/?page=2",
+        "passed": true,
+        "status": 200,
+        "newsRows": 6
+      },
+      {
+        "path": "/en/news/?page=2",
+        "passed": true,
+        "status": 200,
+        "newsRows": 2
+      },
+      {
+        "path": "/admin/login/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/account/security/windows-hello/enrol/",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      },
+      {
+        "path": "/api/esign/certificates",
+        "passed": true,
+        "status": 200,
+        "newsRows": 0
+      }
+    ],
+    "adminAssets": [
+      {
+        "path": "/static/wagtailadmin/css/core.e41f0a50929d.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/static/wagtailadmin/js/core.83202c8036ac.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/icons.1d4ddd7657c1.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/modal-workflow.c7d85612e1aa.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/privacy-switch.86a4fd1e9a6b.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/sidebar.640209f118df.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor.873a11e5d7c4.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-modal.07c3a78dcb1a.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-transition.80c77f2f36ae.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-3.6.0.min.b99e3172f9b5.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-ui-1.13.2.min.c31c158b9d0c.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery.datetimepicker.695e601ad562.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/tag-it.0fff4fb55e10.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/wagtailadmin.7208545294ef.js",
+        "passed": true,
+        "mime": "application/javascript"
+      }
+    ],
+    "apiChecks": [
+      {
+        "path": "/api/bakery/home?locale=zh-tw",
+        "passed": true,
+        "items": 6
+      },
+      {
+        "path": "/api/bakery/home?locale=en",
+        "passed": true,
+        "items": 2
+      }
+    ],
+    "productionUpdated": false
+  },
+  "browserVerification": {
+    "method": "Codex in-app browser",
+    "local": {
+      "verified": true,
+      "fixtureRecords": 167,
+      "fixturePages": 12,
+      "pagesTested": [1, 2, 10, 11, 12],
+      "firstPageDisabledPrevious": true,
+      "lastPageDisabledNext": true,
+      "oneCurrentPageOnly": true,
+      "crossingTenPageGroups": true,
+      "nextAndPrevious": true,
+      "keyboardEnter": true,
+      "englishPageTwoToThree": true,
+      "mobileHorizontalOverflow": false,
+      "singlePageDisabledBothArrows": true,
+      "referenceStyleVisuallyConfirmed": true,
+      "consoleWarningsOrErrors": []
+    },
+    "temporaryViewportReset": true,
+    "staging": {
+      "verified": true,
+      "url": "https://lularm.com/zh-tw/news/",
+      "publishedNewsCounts": {
+        "zh-tw": 6,
+        "en": 2
+      },
+      "currentPageHighlighted": true,
+      "singlePageBothArrowsDisabled": true,
+      "homeRows": 5,
+      "homePagination": false,
+      "moreOpensAllNews": true,
+      "categoryBadgesHidden": true,
+      "languageSwitch": true,
+      "pageOneLink": true,
+      "mobileHorizontalOverflow": false,
+      "currentPageBackground": "rgb(199, 232, 255)",
+      "consoleWarningsOrErrors": [],
+      "multiPageSwitchVerifiedWithLocalIsolatedFixture": true
+    }
+  },
+  "changedSincePreviousFrontend": [
+    "semi-e187-frontend/app/assets/css/main.css",
+    "semi-e187-frontend/app/components/NewsList.vue",
+    "semi-e187-frontend/app/utils/news.ts",
+    "semi-e187-frontend/tests/integration/message-lists.test.ts",
+    "semi-e187-frontend/tests/news.test.ts"
+  ],
+  "previousFrontend": "/srv/semi-e187/releases/20261222-083320-news-55f3155f",
+  "typecheckPassed": true,
+  "buildPassed": true,
+  "gitCommittedOrPushed": false,
+  "deploymentScope": "Only five pagination-related frontend source files differ from the previous staging frontend; no production, backend, database, media, Nginx or environment changes."
+}

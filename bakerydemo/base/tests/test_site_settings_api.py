@@ -175,6 +175,7 @@ class SiteSettingsApiTests(TestCase):
                 ),
                 "footer_introduction": "歡迎聯絡推動辦公室。",
                 "footer_logo": None,
+                "hidden_navigation_paths": [],
                 "navigation": [
                     {
                         "id": self.home.pk,
@@ -197,6 +198,89 @@ class SiteSettingsApiTests(TestCase):
                 ],
             },
         )
+
+    def test_navigation_visibility_follows_publication_and_can_be_restored(self):
+        self.about.hide_from_navigation = True
+        hidden_revision = self.about.save_revision()
+        self.assertIn(
+            self.about.pk,
+            [item["id"] for item in self.get_settings().json()["navigation"]],
+        )
+        hidden_revision.publish()
+
+        zh = self.get_settings()
+        self.assertEqual(zh.status_code, 200)
+        self.assertEqual(
+            [item["id"] for item in zh.json()["navigation"]],
+            [self.home.pk, self.resources.pk],
+        )
+        self.assertEqual(zh.json()["hidden_navigation_paths"], ["/zh-tw/about/"])
+        self.assertIn(
+            self.en_about.pk,
+            [item["id"] for item in self.get_settings("en").json()["navigation"]],
+        )
+        self.assertEqual(
+            self.client.get(
+                f"/api/v2/pages/{self.about.pk}/", HTTP_HOST="localhost"
+            ).status_code,
+            200,
+        )
+        self.about.refresh_from_db()
+        self.assertTrue(self.about.live)
+        self.about.hide_from_navigation = False
+        restored_revision = self.about.save_revision()
+        self.assertNotIn(
+            self.about.pk,
+            [item["id"] for item in self.get_settings().json()["navigation"]],
+        )
+        restored_revision.publish()
+        self.assertIn(
+            self.about.pk,
+            [item["id"] for item in self.get_settings().json()["navigation"]],
+        )
+        self.assertEqual(self.get_settings().json()["hidden_navigation_paths"], [])
+
+    def test_hidden_home_keeps_home_content_and_other_navigation_available(self):
+        self.home.hide_from_navigation = True
+        self.home.save_revision().publish()
+        response = self.get_settings()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["home_page_id"], self.home.pk)
+        self.assertEqual(
+            [item["id"] for item in response.json()["navigation"]],
+            [self.resources.pk, self.about.pk],
+        )
+        self.assertEqual(response.json()["hidden_navigation_paths"], ["/zh-tw/"])
+        self.assertEqual(
+            self.client.get(
+                f"/api/v2/pages/{self.home.pk}/", HTTP_HOST="localhost"
+            ).status_code,
+            200,
+        )
+
+    def test_hidden_page_outside_primary_navigation_controls_its_submenu(self):
+        scheme = StandardPage(
+            title="驗證制度說明",
+            slug="certification-scheme",
+            locale=self.zh_locale,
+            hide_from_navigation=True,
+        )
+        self.home.add_child(instance=scheme)
+        scheme.save_revision().publish()
+        en_scheme = StandardPage(
+            title="Certification scheme",
+            slug="certification-scheme",
+            locale=self.en_locale,
+            translation_key=scheme.translation_key,
+        )
+        self.en_home.add_child(instance=en_scheme)
+        en_scheme.save_revision().publish()
+        self.assertEqual(
+            self.get_settings().json()["hidden_navigation_paths"],
+            ["/zh-tw/certification-scheme/"],
+        )
+        self.assertEqual(self.get_settings("en").json()["hidden_navigation_paths"], [])
+        self.assertEqual(len(self.get_settings().json()["navigation"]), 3)
 
     def test_endpoint_does_not_create_a_missing_settings_row(self):
         self.settings.delete()
@@ -287,15 +371,57 @@ class SiteSettingsApiTests(TestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_missing_or_unpublished_page_translation_does_not_fall_back(self):
+    def test_unpublished_navigation_translation_is_omitted_without_breaking_settings(
+        self,
+    ):
         self.en_about.live = False
         self.en_about.save()
 
         response = self.get_settings("en")
 
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["home_page_id"], self.en_home.pk)
+        self.assertEqual(
+            [item["id"] for item in payload["navigation"]],
+            [self.en_home.pk, self.en_resources.pk],
+        )
+        self.assertEqual(payload["contact"]["name"], "Mr. Lee")
 
-    def test_restricted_translated_navigation_page_returns_not_found(self):
+    def test_missing_navigation_translation_does_not_expose_the_other_language(self):
+        self.en_about.delete()
+
+        response = self.get_settings("en")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            [item["path"] for item in response.json()["navigation"]],
+            ["/en/", "/en/resources/"],
+        )
+
+    def test_navigation_checks_the_requested_language_publication_state(self):
+        self.about.live = False
+        self.about.save()
+
+        zh = self.get_settings()
+        en = self.get_settings("en")
+
+        self.assertEqual(zh.status_code, 200)
+        self.assertEqual(en.status_code, 200)
+        self.assertEqual(
+            [item["id"] for item in zh.json()["navigation"]],
+            [self.home.pk, self.resources.pk],
+        )
+        self.assertEqual(
+            [item["id"] for item in en.json()["navigation"]],
+            [self.en_home.pk, self.en_resources.pk, self.en_about.pk],
+        )
+        self.about.refresh_from_db()
+        self.assertFalse(self.about.live)
+
+    def test_restricted_navigation_translation_is_omitted_without_breaking_settings(
+        self,
+    ):
         PageViewRestriction.objects.create(
             page=self.en_resources,
             restriction_type=PageViewRestriction.PASSWORD,
@@ -304,7 +430,26 @@ class SiteSettingsApiTests(TestCase):
 
         response = self.get_settings("en")
 
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            [item["id"] for item in response.json()["navigation"]],
+            [self.en_home.pk, self.en_about.pk],
+        )
+
+    def test_unpublished_homepage_still_returns_not_found(self):
+        self.en_home.live = False
+        self.en_home.save()
+
+        self.assertEqual(self.get_settings("en").status_code, 404)
+
+    def test_restricted_homepage_still_returns_not_found(self):
+        PageViewRestriction.objects.create(
+            page=self.home,
+            restriction_type=PageViewRestriction.PASSWORD,
+            password="secret",
+        )
+
+        self.assertEqual(self.get_settings().status_code, 404)
 
     def test_invalid_editor_contact_values_do_not_break_the_endpoint(self):
         self.zh_content.contact_phone = "請來信洽詢"

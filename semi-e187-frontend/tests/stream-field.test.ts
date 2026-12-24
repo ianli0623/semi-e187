@@ -314,3 +314,40 @@ test('getEmbedPresentation falls back to a safe link for other providers', () =>
   assert.equal(getEmbedPresentation('javascript:alert(1)'), null);
   assert.equal(getEmbedPresentation('not a URL'), null);
 });
+
+test('document downloads use anchors without being localized as frontend pages', () => {
+  assert.deepEqual(
+    getLinkPresentation(
+      {
+        kind: 'document',
+        label: 'View document',
+        href: 'https://cms.example.com/documents/42/standard.pdf',
+        new_tab: true,
+      },
+      () => {
+        throw new Error('A document must not be localized as a page');
+      },
+    ),
+    {
+      kind: 'external',
+      label: 'View document',
+      href: 'https://cms.example.com/documents/42/standard.pdf',
+      newTab: true,
+    },
+  );
+  for (const href of [
+    'javascript:alert(1)',
+    '/documents/42/standard.pdf',
+    'mailto:a@example.com',
+  ]) {
+    assert.equal(
+      getLinkPresentation({
+        kind: 'document',
+        label: 'Invalid file',
+        href,
+        new_tab: true,
+      }).kind,
+      'disabled',
+    );
+  }
+});

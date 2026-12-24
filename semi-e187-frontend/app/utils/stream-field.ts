@@ -119,7 +119,11 @@ export function getLinkPresentation(
     return { kind: 'internal', to: resolvePath(href), label: link.label };
   }
 
-  if (link.kind === 'external' && isSafeExternalHref(href)) {
+  if (
+    (link.kind === 'external' ||
+      (link.kind === 'document' && /^https?:\/\//i.test(href))) &&
+    isSafeExternalHref(href)
+  ) {
     return {
       kind: 'external',
       href,

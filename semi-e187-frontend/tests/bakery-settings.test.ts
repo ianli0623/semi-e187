@@ -47,6 +47,29 @@ test('parseBakerySiteSettings accepts the exact public settings contract', () =>
   assert.deepEqual(parseBakerySiteSettings(settings), settings);
 });
 
+test('settings accept optional localized hidden-page paths and reject malformed paths', () => {
+  const settings = makeSiteSettings({
+    hidden_navigation_paths: ['/zh-tw/', '/zh-tw/ecosystem/'],
+  });
+  assert.deepEqual(parseBakerySiteSettings(settings), settings);
+  assert.equal(isBakerySiteSettings(makeSiteSettings()), true);
+  for (const hidden_navigation_paths of [
+    null,
+    false,
+    '/zh-tw/about/',
+    [123],
+    ['https://example.com/about/'],
+    ['//example.com/about/'],
+    ['/en/about/'],
+    ['/zh-tw/about/?tab=cases'],
+  ]) {
+    assert.equal(
+      isBakerySiteSettings({ ...settings, hidden_navigation_paths }),
+      false,
+    );
+  }
+});
+
 test('settings validation rejects malformed nested values and routes', () => {
   assert.equal(
     isBakerySiteSettings({

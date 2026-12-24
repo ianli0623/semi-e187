@@ -16,6 +16,7 @@ from wagtail.blocks import (
     StructBlockValidationError,
     TextBlock,
 )
+from wagtail.documents.blocks import DocumentChooserBlock
 from wagtail.embeds.blocks import EmbedBlock
 from wagtail.images.blocks import ImageChooserBlock
 
@@ -178,9 +179,7 @@ class ContentLinkBlock(StructBlock):
 
 class CardBlock(StructBlock):
     number = CharBlock(label="編號", required=False)
-    date = DateBlock(
-        label="日期", required=True, required_on_save=True, format="%Y-%m-%d"
-    )
+    date = DateBlock(label="日期", required=False, format="%Y-%m-%d")
     # Retain stored categories while hiding their editor and public display.
     eyebrow = CharBlock(label="分類標示", required=False)
     title = CharBlock(label="標題", required=True)
@@ -314,12 +313,64 @@ class StandardPageCardGridBlock(CardGridBlock):
     )
 
 
+class DocumentLinkBlock(ContentLinkBlock):
+    document = DocumentChooserBlock(
+        label="文件",
+        required=False,
+        help_text="從後台文件庫選擇或上傳檔案；文件、站內頁面與外部網址只能擇一設定。",
+    )
+    internal_page = PageChooserBlock(
+        label="站內頁面",
+        required=False,
+        help_text="若要連到站內頁面，請清除已選文件與外部網址。",
+    )
+    external_url = CharBlock(
+        label="外部網址",
+        required=False,
+        help_text="若要連到外部網址，請清除已選文件、站內頁面與頁面錨點。",
+    )
+
+    class Meta:
+        label = "連結"
+        form_layout = ["label", "document", "internal_page", "external_url", "fragment"]
+
+    def clean(self, value):
+        cleaned = super().clean(value)
+        if not cleaned or not cleaned.get("document"):
+            return cleaned
+        errors = {}
+        if not cleaned["label"].strip():
+            errors["label"] = ValidationError("設定連結目標時必須填寫連結文字。")
+        other_destinations = [
+            name for name in ["internal_page", "external_url"] if cleaned.get(name)
+        ]
+        if other_destinations:
+            message = ValidationError("文件、站內頁面與外部網址只能擇一設定。")
+            errors["document"] = message
+            for name in other_destinations:
+                errors[name] = message
+        if errors:
+            raise StructBlockValidationError(block_errors=errors)
+        return cleaned
+
+    def get_api_representation(self, value, context=None):
+        document = value.get("document") if value else None
+        if document and value.get("label"):
+            return {
+                "label": value["label"],
+                "kind": "document",
+                "href": document.url,
+                "new_tab": True,
+            }
+        return super().get_api_representation(value, context=context)
+
+
 class DocumentRowBlock(StructBlock):
     number = CharBlock(label="編號", required=True)
     title = CharBlock(label="文件名稱", required=True)
     summary = TextBlock(label="規範重點", required=True)
     status = CharBlock(label="文件狀態", required=True)
-    link = ContentLinkBlock(required=False)
+    link = DocumentLinkBlock(required=False)
 
     class Meta:
         label = "文件資料列"

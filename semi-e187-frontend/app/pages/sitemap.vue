@@ -3,7 +3,7 @@ import type { BakerySiteSettings } from '#shared/types/bakery';
 import { normalizeBakeryLocale } from '#shared/utils/locale';
 import { getLocalizedSeoLinks } from '#shared/utils/localized-seo';
 import {
-  getNavigationChildLinks,
+  getVisibleNavigationChildLinks,
   getNavigationLabels,
   getSiteMapItems,
 } from '~/utils/site-presentation';
@@ -34,19 +34,26 @@ const siteMapItems = computed(() =>
         },
         (label, destination) =>
           t(`siteMap.linkDescriptions.${destination}`, { label }),
-        getNavigationChildLinks('about', getNavigationLabels(t)),
+        getVisibleNavigationChildLinks(
+          'about',
+          getNavigationLabels(t),
+          settings.value.hidden_navigation_paths,
+        ),
         {
-          resources: getNavigationChildLinks(
+          resources: getVisibleNavigationChildLinks(
             'resources',
             getNavigationLabels(t),
+            settings.value.hidden_navigation_paths,
           ),
-          certification: getNavigationChildLinks(
+          certification: getVisibleNavigationChildLinks(
             'certification',
             getNavigationLabels(t),
+            settings.value.hidden_navigation_paths,
           ),
-          ecosystem: getNavigationChildLinks(
+          ecosystem: getVisibleNavigationChildLinks(
             'ecosystem',
             getNavigationLabels(t),
+            settings.value.hidden_navigation_paths,
           ),
         },
       )

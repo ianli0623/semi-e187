@@ -39,6 +39,7 @@ def _search_engine_promote_panels():
                 FieldPanel("slug"),
                 FieldPanel("seo_title"),
                 FieldPanel("search_description"),
+                FieldPanel("hide_from_navigation"),
             ],
             heading=_("For search engines"),
         )
@@ -99,6 +100,12 @@ class StandardPage(Page):
     it could be used for any type of page content that only needs a title,
     image, introduction and body field
     """
+
+    hide_from_navigation = models.BooleanField(
+        "隱藏頁面",
+        default=False,
+        help_text="勾選後發布，將隱藏本語系頁面的前台導覽入口；頁面網址與內容仍可開啟。取消勾選並重新發布即可恢復顯示。",
+    )
 
     introduction = models.TextField(help_text="Text to describe the page", blank=True)
     section_kicker = models.CharField(max_length=100, blank=True, default="")
@@ -176,6 +183,12 @@ class HomePage(Page):
     - A promotional area
     - Moveable featured site sections
     """
+
+    hide_from_navigation = models.BooleanField(
+        "隱藏頁面",
+        default=False,
+        help_text="勾選後發布，將隱藏本語系頁面的前台導覽入口；頁面網址與內容仍可開啟。取消勾選並重新發布即可恢復顯示。",
+    )
 
     # Hero section of HomePage
     hero_slides = StreamField(

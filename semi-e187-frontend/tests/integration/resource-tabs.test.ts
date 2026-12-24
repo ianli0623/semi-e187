@@ -92,7 +92,27 @@ test('resource tabs render only their own process and never fetch certification 
                   heading: 'Document list',
                   caption: '',
                   anchor_id: 'documents-table',
-                  rows: [],
+                  rows: [
+                    {
+                      number: '02',
+                      title: 'Test document file',
+                      summary: 'Testing methods, inspection items and criteria',
+                      status: 'Published',
+                      link: {
+                        label: 'View file',
+                        kind: 'document',
+                        href: '/documents/42/standard.pdf',
+                        new_tab: true,
+                      },
+                    },
+                    {
+                      number: '05',
+                      title: 'Pending document',
+                      summary: 'Publication pending',
+                      status: 'Pending',
+                      link: null,
+                    },
+                  ],
                 },
               },
               {
@@ -241,6 +261,24 @@ test('resource tabs render only their own process and never fetch certification 
         markup.includes('Scheme Participation and Application Guide'),
         tab === 'technical',
       );
+      if (tab === 'documents') {
+        const row =
+          markup.match(/<tr\b[^>]*id="doc-02"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? '';
+        assert.match(row, /Testing methods, inspection items and criteria/);
+        assert.match(row, /Published/);
+        assert.match(
+          row,
+          new RegExp(
+            `href="http://127\\.0\\.0\\.1:${cmsAddress.port}/documents/42/standard\\.pdf"`,
+          ),
+        );
+        assert.match(row, /target="_blank"/);
+        assert.doesNotMatch(row, /\/en\/documents\//);
+        const pending =
+          markup.match(/<tr\b[^>]*id="doc-05"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? '';
+        assert.match(pending, /Pending/);
+        assert.doesNotMatch(pending, /<a\b/);
+      }
       if (tab === 'technical') {
         assert(
           markup.indexOf('Scheme Participation and Application Guide') <

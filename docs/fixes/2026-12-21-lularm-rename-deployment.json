@@ -1,0 +1,352 @@
+{
+  "status": "complete",
+  "previous": "/srv/semi-e187/releases/20261217-password-policy-f05d3dbdc2",
+  "candidate": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+  "commit": "6d04602c7ae60272ff8370fa6f3e389a9b18235f",
+  "backendSourceUnchanged": true,
+  "backendTests": 540,
+  "backendSkipped": 0,
+  "frontendTests": 159,
+  "frontendIntegrationTests": 9,
+  "adminPagesChecked": 85,
+  "deployed": true,
+  "deployedAt": "2026-12-21T08:13:36.384717+00:00",
+  "protectedTablesVerified": 70,
+  "mediaFilesPreserved": 93,
+  "configurationFilesPreserved": 14,
+  "isolatedDatabaseRemoved": true,
+  "completedAt": "2026-12-21T08:14:54.024511+00:00",
+  "finalAuditPassed": true,
+  "finalAuditAt": "2026-12-21T08:21:51.623908+00:00",
+  "host": "lularm.com",
+  "sourceFilesVerified": 556,
+  "protectedLiveDataUnchanged": true,
+  "existingMediaUnchanged": true,
+  "existingConfigurationUnchanged": true,
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "runtimeVersions": {
+    "python": "3.14.4",
+    "gunicorn": "27.0.1",
+    "uwsgiInstalled": false
+  },
+  "pythonDependenciesUnchanged": true,
+  "temporaryValidationArtifactsRemoved": true,
+  "journalErrorsSinceCutover": 0,
+  "backupDirectory": "/srv/semi-e187/backups/20261221-080131-rename-6d04602",
+  "backupFiles": {
+    "before-cutover.dump": {
+      "bytes": 523922,
+      "sha256": "ab8ed5d1eac89bd75869dd8d7443624a5719ed88b9f6206d863e2753d87ad272",
+      "rootPrivate": true
+    },
+    "media-before.tar.gz": {
+      "bytes": 16296898,
+      "sha256": "dfa31d2cf82cef777cf37b8dcd0b8020b30fc1525491d58837d00c1e62c27855",
+      "rootPrivate": true
+    }
+  },
+  "staticVerification": {
+    "passed": true,
+    "release": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+    "staticFiles": 1025,
+    "staticDirectories": 57,
+    "httpChecked": 266,
+    "reader": "www-data",
+    "failures": []
+  },
+  "productionUpdated": false,
+  "publicVerification": {
+    "passed": true,
+    "commit": "6d04602c7ae60272ff8370fa6f3e389a9b18235f",
+    "release": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+    "frontendAssetsVerified": 20,
+    "pagesVerified": 15,
+    "adminAssetsVerified": 14,
+    "assets": [
+      {
+        "path": "/_nuxt/CajCICwx.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BSmd_FUc.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BR0hMkdr.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/B4cjiEEK.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/C4tR1OKZ.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/error-500.CmR4p1fc.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/entry.DMl1xNba.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/error-404.DpKY_dMl.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/7pmZDXhM.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/C8Mf_6iN.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BlmbGlDj.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/FZTRFqmj.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/ZWEJdQiB.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/CI2ZC4wi.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/C37dwdg_.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BDNMzG2s.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/yz4aBqJ-.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/CbCvhNS5.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/builds/latest.json",
+        "passed": true,
+        "mime": "application/json"
+      },
+      {
+        "path": "/_nuxt/builds/meta/348ed22b-9b59-46c3-9e53-ea305d14920a.json",
+        "passed": true,
+        "mime": "application/json"
+      }
+    ],
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/zh-tw/about/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/zh-tw/certification/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/zh-tw/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/zh-tw/sitemap/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/about/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/resources/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/certification/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/en/sitemap/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/admin/login/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/account/security/windows-hello/enrol/",
+        "passed": true,
+        "status": 200,
+        "mime": "text/html"
+      },
+      {
+        "path": "/api/esign/certificates",
+        "passed": true,
+        "status": 200,
+        "mime": "application/json"
+      }
+    ],
+    "adminAssets": [
+      {
+        "path": "/static/wagtailadmin/css/core.e41f0a50929d.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/static/wagtailadmin/js/core.83202c8036ac.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/icons.1d4ddd7657c1.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/modal-workflow.c7d85612e1aa.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/privacy-switch.86a4fd1e9a6b.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/sidebar.640209f118df.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor.873a11e5d7c4.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-modal.07c3a78dcb1a.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-transition.80c77f2f36ae.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-3.6.0.min.b99e3172f9b5.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-ui-1.13.2.min.c31c158b9d0c.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery.datetimepicker.695e601ad562.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/tag-it.0fff4fb55e10.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/wagtailadmin.7208545294ef.js",
+        "passed": true,
+        "mime": "application/javascript"
+      }
+    ],
+    "productionUpdated": false
+  },
+  "browserVerification": {
+    "method": "Codex in-app browser",
+    "homepageChineseAndEnglish": true,
+    "carouselChangedSlideAndImageLoaded": true,
+    "navigationSubmenu": true,
+    "faqScheduleSelectedByLink": true,
+    "languageSwitchPreservedTabAndAnchor": true,
+    "backendLoginStyledAndWindowsHelloLinksVisible": true,
+    "consoleWarningsOrErrorsObserved": [],
+    "authenticatedAdminAudit": "85 pages checked against an isolated staging database clone; no live account mutations",
+    "liveBrowserLoginPerformed": false,
+    "physicalWindowsHelloCeremonyPerformed": false
+  },
+  "date": "2026-12-21"
+}

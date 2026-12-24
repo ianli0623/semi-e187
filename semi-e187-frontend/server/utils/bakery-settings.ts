@@ -83,6 +83,15 @@ function isNavigationItem(
   }
 }
 
+function isNavigationPath(
+  value: unknown,
+  locale: BakeryLocale,
+): value is string {
+  if (!isLocalPath(value)) return false;
+  const url = new URL(value, 'http://bakery.local');
+  return value.startsWith(localizedPagePath(locale)) && url.pathname === value;
+}
+
 function getPayloadLocale(input: Record<string, unknown>): BakeryLocale | null {
   try {
     return normalizeBakeryLocale(input.locale);
@@ -128,6 +137,11 @@ export function isBakerySiteSettings(
     isString(input.footer_introduction) &&
     isString(input.organisation_text) &&
     (input.footer_logo === null || isBakeryImage(input.footer_logo)) &&
+    (input.hidden_navigation_paths === undefined ||
+      (Array.isArray(input.hidden_navigation_paths) &&
+        input.hidden_navigation_paths.every((path) =>
+          isNavigationPath(path, locale),
+        ))) &&
     Array.isArray(input.navigation) &&
     input.navigation.every((item) => isNavigationItem(item, locale))
   );

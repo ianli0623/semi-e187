@@ -284,6 +284,21 @@ export function getNavigationChildLinks(
   ];
 }
 
+export function getVisibleNavigationChildLinks(
+  slug: string,
+  labels: NavigationChildLabels,
+  hiddenPaths: string[] = [],
+): NavigationChildLink[] {
+  const hidden = new Set(
+    hiddenPaths.map((path) =>
+      normalizePath(path.replace(/^\/(?:en|zh-tw)(?=\/|$)/, '')),
+    ),
+  );
+  return getNavigationChildLinks(slug, labels).filter(
+    (child) => !hidden.has(normalizePath(child.path)),
+  );
+}
+
 export function isNavigationChildActive(
   path: string,
   currentPath: string,

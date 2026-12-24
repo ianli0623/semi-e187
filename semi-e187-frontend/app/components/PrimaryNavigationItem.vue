@@ -2,14 +2,17 @@
 import type { BakeryNavigationItem } from '#shared/types/bakery';
 import { NavigationDisclosureController } from '~/utils/navigation-disclosure';
 import {
-  getNavigationChildLinks,
+  getVisibleNavigationChildLinks,
   getNavigationLabels,
   getNavigationItemLabel,
   isNavigationChildActive,
   isNavigationItemActive,
 } from '~/utils/site-presentation';
 
-const props = defineProps<{ item: BakeryNavigationItem }>();
+const props = defineProps<{
+  item: BakeryNavigationItem;
+  hiddenPaths?: string[];
+}>();
 const emit = defineEmits<{ navigate: [] }>();
 const route = useRoute();
 const { t } = useI18n();
@@ -26,7 +29,11 @@ const label = computed(() =>
   getNavigationItemLabel(props.item, t('navigation.home')),
 );
 const children = computed(() =>
-  getNavigationChildLinks(props.item.slug, getNavigationLabels(t)),
+  getVisibleNavigationChildLinks(
+    props.item.slug,
+    getNavigationLabels(t),
+    props.hiddenPaths,
+  ),
 );
 const active = computed(
   () =>
