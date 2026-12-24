@@ -1,0 +1,866 @@
+{
+  "environment": "staging",
+  "host": "lularm.com",
+  "sourceCommit": "2498b3a84bc1d129979e7be3e7bf69cef1858f1a",
+  "sourceFiles": 567,
+  "sourcePackageSha256": "f4adec42714ab20d0cea537fd897cedae2d7822cc419eef30e4b827129bd1144",
+  "productionUpdated": false,
+  "gitHubCI": {
+    "url": "https://github.com/ianli0623/semi-e187/actions/runs/51503019575",
+    "conclusion": "success"
+  },
+  "deployment": {
+    "status": "complete",
+    "commit": "2498b3a84bc1d129979e7be3e7bf69cef1858f1a",
+    "candidate": "/srv/semi-e187/releases/20261224-034030-features-b3f371e",
+    "previous": "/srv/semi-e187/releases/20261221-080131-rename-6d04602",
+    "deployedAt": "2026-12-24T03:49:02.293444+00:00",
+    "completedAt": "2026-12-24T03:49:27.884884+00:00",
+    "backendTests": 556,
+    "backendSkipped": 0,
+    "frontendTests": 175,
+    "frontendIntegrationTests": 9,
+    "adminPagesChecked": 85,
+    "protectedTablesVerified": 70,
+    "mediaFilesPreserved": 93,
+    "newMediaFiles": 0,
+    "configurationFilesPreserved": 16,
+    "isolatedDatabaseRemoved": true,
+    "services": {
+      "nginx": "active",
+      "semi-e187-backend": "active",
+      "semi-e187-frontend": "active",
+      "semi-e187-esign-mock": "active"
+    },
+    "featuresAudit": {
+      "passed": true,
+      "database": "semi_features_audit_20261224034030_b3f371e",
+      "isolation": "temporary staging database and media copy",
+      "checks": {
+        "optionalCardDate": {
+          "passed": true,
+          "draftAndPublishValidation": true
+        },
+        "checkboxOnHomeAndStandardPages": {
+          "passed": true,
+          "pageIds": [60, 93]
+        },
+        "hideAndRestoreNavigation": {
+          "passed": true,
+          "directPageURLRemainsAvailable": true
+        },
+        "withdrawnNavigationKeepsHomeAvailable": {
+          "passed": true
+        },
+        "documentChooserAndFileServing": {
+          "passed": true,
+          "statusAndSummaryPreserved": true,
+          "multipleDestinationsRejected": true
+        }
+      }
+    },
+    "migrationsApplied": [
+      "0050_optional_card_date",
+      "0051_page_navigation_visibility",
+      "0052_document_row_file_chooser"
+    ],
+    "pages": {
+      "passed": true,
+      "isolation": "temporary database and media copy",
+      "pagesChecked": 85,
+      "categories": [
+        "account",
+        "browse-collections",
+        "browse-detail-collections",
+        "browse-detail-documents",
+        "browse-detail-groups",
+        "browse-detail-images",
+        "browse-detail-navigation",
+        "browse-detail-pages",
+        "browse-detail-site-content",
+        "browse-detail-users",
+        "browse-documents",
+        "browse-groups",
+        "browse-images",
+        "browse-navigation",
+        "browse-pages",
+        "browse-site-content",
+        "browse-users",
+        "collections",
+        "collections-add",
+        "collections-edit",
+        "content-add",
+        "content-edit",
+        "content-list",
+        "dashboard",
+        "django-admin",
+        "documents",
+        "documents-add",
+        "documents-edit",
+        "groups",
+        "groups-add",
+        "groups-edit",
+        "images",
+        "images-add",
+        "images-edit",
+        "navigation-settings",
+        "page-add",
+        "page-edit",
+        "page-history",
+        "page-tree",
+        "password-change",
+        "password-report",
+        "reports",
+        "users",
+        "users-add",
+        "users-edit",
+        "windows-hello-report"
+      ],
+      "dynamicAssets": [
+        {
+          "path": "/admin/jsi18n/",
+          "status": 200,
+          "contentType": "text/javascript; charset=\"utf-8\""
+        },
+        {
+          "path": "/admin/sprite/?h=ea186ec4",
+          "status": 200,
+          "contentType": "image/svg+xml; charset=utf-8"
+        }
+      ],
+      "optionalRoutesNotRegistered": [],
+      "failures": []
+    },
+    "readonly": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "pageFooterOnlyBack": true,
+      "imageAddLinksAbsent": true,
+      "nativeMutationRejected": true,
+      "completeNativeEditor": true,
+      "nativeImageGalleryAndList": true
+    },
+    "documents": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "nativeDocumentListAndResults": 3,
+      "nativeTitleAndFileLinks": true,
+      "noAddEntry": true,
+      "readonlyDetailsAndBack": true,
+      "nativeMutationsRejected": true
+    },
+    "reports": {
+      "passed": true,
+      "isolatedDatabase": true,
+      "individualReportAccessChecks": 16,
+      "nativeResultsAndExports": true,
+      "windowsHelloReadOnly": true,
+      "nativeMutationRejected": true,
+      "reportPermissions": 4
+    },
+    "candidateHttpChecks": [
+      {
+        "port": 18001,
+        "path": "/admin/login/",
+        "status": 200
+      },
+      {
+        "port": 18001,
+        "path": "/api/site-settings/?locale=zh-hant",
+        "status": 200
+      },
+      {
+        "port": 18001,
+        "path": "/api/v2/pages/?type=base.homepage",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/about/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/resources/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/certification/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/ecosystem/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/zh-tw/certification-scheme/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/about/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/resources/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/certification/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/ecosystem/",
+        "status": 200
+      },
+      {
+        "port": 13100,
+        "path": "/en/certification-scheme/",
+        "status": 200
+      }
+    ],
+    "publicStatic": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261224-034030-features-b3f371e",
+      "staticFiles": 1025,
+      "staticDirectories": 57,
+      "httpChecked": 266,
+      "reader": "www-data",
+      "failures": []
+    },
+    "serviceErrorCountSinceDeployment": 0
+  },
+  "publicVerification": {
+    "passed": true,
+    "commit": "2498b3a84bc1d129979e7be3e7bf69cef1858f1a",
+    "release": "/srv/semi-e187/releases/20261224-034030-features-b3f371e",
+    "frontendAssetsVerified": 22,
+    "pagesVerified": 60,
+    "adminAssetsVerified": 14,
+    "publishedLists": {
+      "zh-tw": [
+        {
+          "heading": "最新消息",
+          "items": 6
+        },
+        {
+          "heading": "公告資訊",
+          "items": 1
+        }
+      ],
+      "en": [
+        {
+          "heading": "Latest News",
+          "items": 2
+        }
+      ]
+    },
+    "assets": [
+      {
+        "path": "/_nuxt/D0W8FeuE.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/I4BgozPp.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DiU43Oh1.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BwK3PoHY.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BHtTGpIb.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/entry.BQSJIPnS.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/BxWs10dZ.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/error-500.CmR4p1fc.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/error-404.DpKY_dMl.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/_nuxt/DW8-f28w.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/D_9MUJc0.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DTqriTq0.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DcC9DmUK.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BDF1n-n3.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/DEVJsOoH.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/BDNMzG2s.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/yz4aBqJ-.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/Nejp1XoY.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/CSiVVT2Y.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/B0YJgOvr.js",
+        "passed": true,
+        "mime": "text/javascript"
+      },
+      {
+        "path": "/_nuxt/builds/latest.json",
+        "passed": true,
+        "mime": "application/json"
+      },
+      {
+        "path": "/_nuxt/builds/meta/df5a76c2-5745-4028-88df-84179f7f59a9.json",
+        "passed": true,
+        "mime": "application/json"
+      }
+    ],
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "passed": true,
+        "status": 200,
+        "rows": 4
+      },
+      {
+        "path": "/zh-tw/about/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/certification/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/sitemap/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/news/",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=20",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=100",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=200",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?page_size=10&page=999",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?title=%E3%80%8CCYBERDAY+",
+        "passed": true,
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "path": "/zh-tw/news/?content=%E3%80%8CCYBER",
+        "passed": true,
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "path": "/zh-tw/news/?date_from=2026-11-20&date_to=2026-11-20",
+        "passed": true,
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "path": "/zh-tw/news/?date_from=2026-11-20",
+        "passed": true,
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "path": "/zh-tw/news/?date_to=2026-11-20",
+        "passed": true,
+        "status": 200,
+        "rows": 6
+      },
+      {
+        "path": "/zh-tw/news/?title=%E3%80%8CCYBERDAY+&content=%E3%80%8CCYBER&date_from=2026-11-20&date_to=2026-11-20&page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "path": "/zh-tw/news/?title=__E187_NO_MATCH__&page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/news/?date_from=2026-12-31&date_to=2026-01-01",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/news/?list=2",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=20",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=100",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=200",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&page_size=10&page=999",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&title=%E5%85%AC%E5%91%8ASEMI+E18",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&content=SEMI+E",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&date_from=2026-08-30&date_to=2026-08-30",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&date_from=2026-08-30",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&date_to=2026-08-30",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&title=%E5%85%AC%E5%91%8ASEMI+E18&content=SEMI+E&date_from=2026-08-30&date_to=2026-08-30&page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/zh-tw/news/?list=2&title=__E187_NO_MATCH__&page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/zh-tw/news/?list=2&date_from=2026-12-31&date_to=2026-01-01",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/about/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/resources/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/certification/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/ecosystem/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/sitemap/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/news/",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=20",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=100",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=200",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?page_size=10&page=999",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?title=%5BOfficial+",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?content=%5BOffic",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?date_from=2026-04-15&date_to=2026-04-15",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/en/news/?date_from=2026-04-15",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/en/news/?date_to=2026-04-15",
+        "passed": true,
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "path": "/en/news/?title=%5BOfficial+&content=%5BOffic&date_from=2026-04-15&date_to=2026-04-15&page_size=50",
+        "passed": true,
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "path": "/en/news/?title=__E187_NO_MATCH__&page_size=10",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/en/news/?date_from=2026-12-31&date_to=2026-01-01",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/admin/login/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/account/security/windows-hello/enrol/",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "path": "/api/esign/certificates",
+        "passed": true,
+        "status": 200,
+        "rows": 0
+      }
+    ],
+    "adminAssets": [
+      {
+        "path": "/static/wagtailadmin/css/core.e41f0a50929d.css",
+        "passed": true,
+        "mime": "text/css"
+      },
+      {
+        "path": "/static/wagtailadmin/js/core.83202c8036ac.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/icons.1d4ddd7657c1.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/modal-workflow.c7d85612e1aa.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/privacy-switch.86a4fd1e9a6b.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/sidebar.640209f118df.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor.873a11e5d7c4.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-modal.07c3a78dcb1a.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/bootstrap-transition.80c77f2f36ae.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-3.6.0.min.b99e3172f9b5.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery-ui-1.13.2.min.c31c158b9d0c.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/jquery.datetimepicker.695e601ad562.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/vendor/tag-it.0fff4fb55e10.js",
+        "passed": true,
+        "mime": "application/javascript"
+      },
+      {
+        "path": "/static/wagtailadmin/js/wagtailadmin.7208545294ef.js",
+        "passed": true,
+        "mime": "application/javascript"
+      }
+    ],
+    "apiChecks": [
+      {
+        "path": "/api/bakery/home?locale=zh-tw",
+        "passed": true,
+        "sections": [
+          {
+            "heading": "最新消息",
+            "items": 6
+          },
+          {
+            "heading": "公告資訊",
+            "items": 1
+          }
+        ]
+      },
+      {
+        "path": "/api/bakery/home?locale=en",
+        "passed": true,
+        "sections": [
+          {
+            "heading": "Latest News",
+            "items": 2
+          }
+        ]
+      }
+    ],
+    "productionUpdated": false
+  },
+  "browserVerification": {
+    "browser": "ChatGPT in-app browser",
+    "homeNewsAtMostThree": true,
+    "separateAnnouncementWithMore": true,
+    "newsPageSize50": true,
+    "titleSearchOneResult": true,
+    "documentTableColumnsPreserved": [
+      "編號",
+      "文件名稱",
+      "規範重點",
+      "文件狀態",
+      "文件連結"
+    ],
+    "consoleErrorsOrWarningsObserved": false
+  },
+  "dataPreservationScope": "All preexisting table rows except normal session and image-rendition activity; migration records and new default-false hide_from_navigation fields normalized for comparison.",
+  "liveContentMutatedForTesting": false,
+  "backupDirectory": "/srv/semi-e187/backups/20261224-034030-features-b3f371e"
+}
