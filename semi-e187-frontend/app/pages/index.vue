@@ -9,6 +9,7 @@ import {
   getPageSeoPresentation,
 } from '#shared/utils/localized-seo';
 import { toHomeSlides } from '~/utils/home-carousel';
+import { getHomeNewsPresentation } from '~/utils/message-lists';
 
 const { locale, t } = useI18n();
 const localeQuery = computed(() => ({ locale: locale.value }));
@@ -28,6 +29,9 @@ const { data: settings } = await useFetch<BakerySiteSettings>(
 );
 
 const heroSlides = computed(() => toHomeSlides(home.value?.hero_slides));
+const homeContent = computed(() =>
+  getHomeNewsPresentation(home.value?.body ?? []),
+);
 
 const errorMessage = computed(() =>
   error.value?.statusCode === 500
@@ -106,7 +110,24 @@ useHead(() => ({
       </section>
 
       <div v-if="home.body?.length" class="home-body">
-        <StreamField :blocks="home.body" />
+        <StreamField
+          v-if="homeContent.before.length"
+          :blocks="homeContent.before"
+        />
+        <HomeNews
+          v-for="(section, index) in homeContent.sections"
+          :key="section.id"
+          :items="section.items"
+          :title="section.heading"
+          :introduction="section.introduction"
+          :list-index="index"
+          :block-ids="[section.id]"
+          preview
+        />
+        <StreamField
+          v-if="homeContent.after.length"
+          :blocks="homeContent.after"
+        />
       </div>
     </template>
   </main>

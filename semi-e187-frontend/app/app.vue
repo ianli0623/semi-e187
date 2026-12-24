@@ -11,7 +11,7 @@ import {
 const route = useRoute();
 const { locale, t } = useI18n();
 const localePath = useLocalePath();
-const switchLocalePath = useSwitchLocalePath();
+const switchLocalePath = useHydratedSwitchLocalePath();
 const localeQuery = computed(() => ({ locale: locale.value }));
 const { data: settings, error: settingsError } =
   await useFetch<BakerySiteSettings>('/api/bakery/site-settings', {

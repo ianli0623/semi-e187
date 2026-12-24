@@ -14,6 +14,25 @@ import {
   reduceFontScale,
   writeStoredFontScale,
 } from '../app/utils/accessibility.ts';
+import * as accessibility from '../app/utils/accessibility.ts';
+
+test('language links omit browser-only fragments until hydration and preserve them afterwards', () => {
+  const href = Reflect.get(accessibility, 'getHydrationSafeLanguagePath');
+  assert.equal(typeof href, 'function');
+  assert.equal(
+    href('/en/news?page=2#all-news-heading', false),
+    '/en/news?page=2',
+  );
+  assert.equal(
+    href('/en/news?page=2#all-news-heading', true),
+    '/en/news?page=2#all-news-heading',
+  );
+  assert.equal(
+    href('/zh-tw/resources?tab=faq#faq-schedule', true),
+    '/zh-tw/resources?tab=faq#faq-schedule',
+  );
+  assert.equal(href('/en/news', false), '/en/news');
+});
 
 function findElementByClass(
   node: RootNode | TemplateChildNode,

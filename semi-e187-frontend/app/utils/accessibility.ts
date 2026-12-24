@@ -32,6 +32,15 @@ export function getLanguageLinkLang(
     : localeLanguages[targetLocale];
 }
 
+export function getHydrationSafeLanguagePath(
+  path: string,
+  hydrated: boolean,
+): string {
+  // URL fragments are absent from HTTP requests; add them only after the
+  // client has matched the server-rendered language links.
+  return hydrated ? path : path.split('#')[0]!;
+}
+
 export function reduceFontScale(
   current: FontScale,
   action: FontScaleAction,

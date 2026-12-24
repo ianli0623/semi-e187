@@ -10,9 +10,15 @@ const props = defineProps<{
   news: BakeryNewsList;
   title?: string;
   introduction?: string;
+  emptyMessage?: string;
   headingId?: string;
   pageQueryKey?: string;
+  headingLevel?: 1 | 2;
+  moreTo?: string;
+  showPagination?: boolean;
+  pageSizeOptions?: readonly number[];
 }>();
+const emit = defineEmits<{ 'page-size-change': [size: number] }>();
 const { t } = useI18n();
 const route = useRoute();
 const heading = ref<HTMLHeadingElement | null>(null);
@@ -156,6 +162,15 @@ const rows = computed(() => toNewsRows(props.news.items));
 const pages = computed(() =>
   getNewsPagination(props.news.page, props.news.total_pages),
 );
+const paginationVisible = computed(() =>
+  props.showPagination === true
+    ? props.news.total_count > 0
+    : props.showPagination !== false && props.news.total_pages > 1,
+);
+function changePageSize(event: Event) {
+  const size = Number((event.target as HTMLSelectElement).value);
+  if (props.pageSizeOptions?.includes(size)) emit('page-size-change', size);
+}
 function pageLink(page: number) {
   return {
     path: route.path,
@@ -171,16 +186,30 @@ function pageLink(page: number) {
 
 <template>
   <div class="news-list">
-    <h2
-      :id="resolvedHeadingId"
-      ref="heading"
-      class="section-title"
-      tabindex="-1"
-    >
-      {{ title ?? t('news.title') }}
-    </h2>
+    <div class="news-list__header">
+      <component
+        :is="headingLevel === 1 ? 'h1' : 'h2'"
+        :id="resolvedHeadingId"
+        ref="heading"
+        class="section-title"
+        tabindex="-1"
+      >
+        {{ title ?? t('news.title') }}
+      </component>
+      <NuxtLink
+        v-if="moreTo"
+        class="news-list__more"
+        :to="moreTo"
+        :aria-label="`${t('news.viewAll')}：${title ?? t('news.title')}`"
+      >
+        {{ t('news.viewAll') }} <span aria-hidden="true">→</span>
+      </NuxtLink>
+    </div>
     <p v-if="introduction" class="section-introduction">{{ introduction }}</p>
-    <p v-if="!rows.length" class="news-list__empty">{{ t('news.empty') }}</p>
+    <slot name="filters" />
+    <p v-if="!rows.length" class="news-list__empty" role="status">
+      {{ emptyMessage || t('news.empty') }}
+    </p>
     <ul v-else class="news-list__items">
       <li
         v-for="item in rows"
@@ -188,13 +217,18 @@ function pageLink(page: number) {
         class="news-list__row"
         @focusout="leaveSummary(item.id, $event)"
       >
+        <time v-if="item.date" class="news-list__date" :datetime="item.date">{{
+          item.date
+        }}</time>
+        <span v-else class="news-list__date">{{ item.date_label || '—' }}</span>
         <div class="news-list__content">
           <div
             class="news-list__heading"
             @pointerenter="enterSummary(item, $event)"
             @pointerleave="hoveredSummary = null"
           >
-            <h3
+            <component
+              :is="headingLevel === 1 ? 'h2' : 'h3'"
               :id="titleId(item.id)"
               class="news-list__title"
               @focusin="focusSummary(item)"
@@ -237,7 +271,7 @@ function pageLink(page: number) {
                 "
                 >{{ item.title }}</span
               >
-            </h3>
+            </component>
             <button
               v-if="item.summary?.trim()"
               type="button"
@@ -255,46 +289,85 @@ function pageLink(page: number) {
             </button>
             <p
               v-if="item.summary?.trim()"
-              v-show="summaryVisible(item.id)"
+              :hidden="!summaryVisible(item.id)"
               :id="summaryId(item.id)"
               role="tooltip"
               class="news-list__tooltip"
-              :style="tooltipPosition"
+              :style="summaryVisible(item.id) ? tooltipPosition : undefined"
             >
               {{ item.summary }}
             </p>
           </div>
         </div>
-        <time v-if="item.date" class="news-list__date" :datetime="item.date">{{
-          item.date
-        }}</time>
-        <span v-else-if="item.date_label" class="news-list__date">{{
-          item.date_label
-        }}</span>
       </li>
     </ul>
-    <p v-if="news.total_pages > 1" class="news-list__summary" role="status">
-      {{
-        t('news.summary', {
-          total: news.total_count,
-          page: news.page,
-          pages: news.total_pages,
-        })
-      }}
-    </p>
+    <div
+      v-if="paginationVisible || pageSizeOptions?.length"
+      class="news-list__footer"
+    >
+      <div v-if="pageSizeOptions?.length" class="news-list__page-size">
+        <label :for="`${resolvedHeadingId}-page-size`">{{
+          t('news.pageSize')
+        }}</label>
+        <select
+          :id="`${resolvedHeadingId}-page-size`"
+          name="page_size"
+          :value="news.page_size"
+          @change="changePageSize"
+        >
+          <option
+            v-for="size in pageSizeOptions"
+            :key="size"
+            :value="size"
+            :selected="size === news.page_size"
+          >
+            {{ size }}
+          </option>
+        </select>
+      </div>
+      <p class="news-list__summary" role="status">
+        {{
+          t('news.summary', {
+            total: news.total_count,
+            page: news.page,
+            pages: news.total_pages,
+          })
+        }}
+      </p>
+    </div>
     <nav
-      v-if="news.total_pages > 1"
+      v-if="paginationVisible"
       class="news-pagination"
       :aria-label="`${title ?? t('news.title')}：${t('news.pagination')}`"
     >
-      <NuxtLink v-if="news.page > 1" :to="pageLink(news.page - 1)">{{
-        t('news.previous')
-      }}</NuxtLink>
-      <span v-else class="news-pagination__disabled" aria-disabled="true">{{
-        t('news.previous')
-      }}</span>
+      <NuxtLink
+        v-if="news.page > 1"
+        :to="pageLink(news.page - 1)"
+        :aria-label="t('news.previous')"
+        aria-current-value="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m14 5-7 7 7 7" />
+        </svg>
+      </NuxtLink>
+      <span
+        v-else
+        class="news-pagination__disabled"
+        role="link"
+        aria-disabled="true"
+        :aria-label="t('news.previous')"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m14 5-7 7 7 7" />
+        </svg>
+      </span>
       <template v-for="(page, index) in pages" :key="index">
-        <span v-if="page === null" aria-hidden="true">…</span>
+        <span
+          v-if="page === null"
+          class="news-pagination__ellipsis"
+          aria-hidden="true"
+          >…</span
+        >
         <NuxtLink
           v-else
           :to="pageLink(page)"
@@ -306,11 +379,22 @@ function pageLink(page: number) {
       <NuxtLink
         v-if="news.page < news.total_pages"
         :to="pageLink(news.page + 1)"
-        >{{ t('news.next') }}</NuxtLink
+        :aria-label="t('news.next')"
+        aria-current-value="false"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m10 5 7 7-7 7" /></svg
+      ></NuxtLink>
+      <span
+        v-else
+        class="news-pagination__disabled"
+        role="link"
+        aria-disabled="true"
+        :aria-label="t('news.next')"
       >
-      <span v-else class="news-pagination__disabled" aria-disabled="true">{{
-        t('news.next')
-      }}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m10 5 7 7-7 7" />
+        </svg>
+      </span>
     </nav>
   </div>
 </template>

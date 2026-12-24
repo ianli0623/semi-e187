@@ -18,6 +18,12 @@ export function getVisibleNewsSummary(state: {
   return id === state.dismissed ? null : id;
 }
 
+export const NEWS_PAGE_SIZE_OPTIONS = [10, 20, 50, 100, 200] as const;
+
+export function getNewsPageSize(value: unknown): number {
+  return NEWS_PAGE_SIZE_OPTIONS.find((size) => String(size) === value) ?? 20;
+}
+
 export function getNewsPage(value: unknown): number {
   return typeof value === 'string' && /^[1-9][0-9]{0,8}$/.test(value)
     ? Number(value)
@@ -28,21 +34,14 @@ export function getNewsPagination(
   current: number,
   total: number,
 ): Array<number | null> {
-  const pages = new Set([1, total]);
-  for (
-    let page = Math.max(1, current - 2);
-    page <= Math.min(total, current + 2);
-    page += 1
-  ) {
-    pages.add(page);
-  }
+  if (total < 1) return [];
+  const selected = Math.min(total, Math.max(1, Math.trunc(current) || 1));
+  const start = Math.floor((selected - 1) / 10) * 10 + 1;
+  const end = Math.min(total, start + 9);
   const result: Array<number | null> = [];
-  let previous = 0;
-  for (const page of [...pages].sort((a, b) => a - b)) {
-    if (page - previous > 1) result.push(null);
-    result.push(page);
-    previous = page;
-  }
+  if (start > 1) result.push(null);
+  for (let page = start; page <= end; page += 1) result.push(page);
+  if (end < total) result.push(null);
   return result;
 }
 

@@ -10,7 +10,7 @@ import {
 
 const { locale, t } = useI18n();
 const localePath = useLocalePath();
-const switchLocalePath = useSwitchLocalePath();
+const switchLocalePath = useHydratedSwitchLocalePath();
 const fontScale = ref<FontScale>('default');
 
 function applyFontScale(value: FontScale, persist = true) {

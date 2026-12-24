@@ -3,6 +3,7 @@ import test from 'node:test';
 import * as newsUtils from '../app/utils/news.ts';
 import {
   getNewsPage,
+  getNewsPageSize,
   getNewsPagination,
   toNewsRows,
 } from '../app/utils/news.ts';
@@ -43,20 +44,73 @@ test('news page accepts only a bounded positive integer', () => {
   }
 });
 
-test('news pagination includes first and last without listing every page', () => {
+test('news page size defaults to 20 and accepts only the supported choices', () => {
+  for (const size of [10, 20, 50, 100, 200])
+    assert.equal(getNewsPageSize(String(size)), size);
+  for (const value of [
+    undefined,
+    '',
+    '0',
+    '-10',
+    '15',
+    '201',
+    '1000',
+    '1e2',
+    '010',
+    ['10'],
+    10,
+  ])
+    assert.equal(getNewsPageSize(value), 20);
+});
+
+test('news pagination shows ten-number groups with ellipses only where pages remain', () => {
   assert.deepEqual(getNewsPagination(1, 1), [1]);
   assert.deepEqual(getNewsPagination(2, 3), [1, 2, 3]);
-  assert.deepEqual(getNewsPagination(50, 100), [
+  assert.deepEqual(getNewsPagination(1, 12), [
     1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
     null,
+  ]);
+  assert.deepEqual(getNewsPagination(11, 25), [
+    null,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    null,
+  ]);
+  assert.deepEqual(getNewsPagination(25, 25), [null, 21, 22, 23, 24, 25]);
+  assert.deepEqual(getNewsPagination(50, 100), [
+    null,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
     48,
     49,
     50,
-    51,
-    52,
     null,
-    100,
   ]);
+  assert.deepEqual(getNewsPagination(0, 3), [1, 2, 3]);
+  assert.deepEqual(getNewsPagination(999, 25), [null, 21, 22, 23, 24, 25]);
+  assert.deepEqual(getNewsPagination(1, 0), []);
 });
 
 test('news rows use one title and preserve safe localized destinations', () => {
