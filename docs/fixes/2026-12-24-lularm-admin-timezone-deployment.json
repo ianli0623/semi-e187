@@ -1,0 +1,126 @@
+{
+  "environment": "staging",
+  "host": "semi-test",
+  "url": "https://lularm.com",
+  "sourceCommit": "ee66a1434856c939cee25cd8f1e867513c360688",
+  "release": "/srv/semi-e187/releases/20261224-070229-timezone-ee66a14",
+  "previousRelease": "/srv/semi-e187/releases/20261224-062133-submenu-e9877fe",
+  "deployedAt": "2026-12-24T07:10:59.936947+00:00",
+  "completedAt": "2026-12-24T07:11:09.980023+00:00",
+  "change": {
+    "timeZone": "Asia/Taipei",
+    "useTz": true,
+    "storedTimestampsRewritten": false,
+    "personalTimeZonesRewritten": false,
+    "migrationsRequired": false
+  },
+  "localTests": {
+    "executed": 561,
+    "passed": 550,
+    "skipped": 11,
+    "skipReason": "Windows cannot run Linux Nginx integration tests"
+  },
+  "stagingTests": {
+    "executed": 561,
+    "passed": 561,
+    "skipped": 0
+  },
+  "liveNativeUserListVerification": {
+    "timeZone": "Asia/Taipei",
+    "useTz": true,
+    "nativeUserListStatus": 200,
+    "matchesTaiwanTime": true,
+    "storedInstantUnchanged": true,
+    "personalTimeZoneUnchanged": true,
+    "siteDefaultUsedInMemoryOnly": true,
+    "databaseTransactionReadOnly": true
+  },
+  "timezoneTestFixtures": [
+    "2026-12-24T06:45:00Z → 2026-12-24T14:45:00+08:00",
+    "2026-12-24T16:30:00Z → 2026-12-25T00:30:00+08:00",
+    "Explicit personal UTC preference remains honored"
+  ],
+  "publicVerification": {
+    "passed": true,
+    "pagesVerified": 60,
+    "frontendAssetsVerified": 22,
+    "adminAssetsVerified": 14,
+    "publishedLists": {
+      "zh-tw": [
+        {
+          "heading": "最新消息",
+          "items": 6
+        },
+        {
+          "heading": "公告資訊",
+          "items": 1
+        }
+      ],
+      "en": [
+        {
+          "heading": "Latest News",
+          "items": 2
+        }
+      ]
+    }
+  },
+  "publicStatic": {
+    "passed": true,
+    "release": "/srv/semi-e187/releases/20261224-070229-timezone-ee66a14",
+    "staticFiles": 1025,
+    "staticDirectories": 57,
+    "httpChecked": 266,
+    "reader": "www-data",
+    "failures": []
+  },
+  "preservation": {
+    "protectedTablesVerified": 70,
+    "mediaFilesPreserved": 93,
+    "configurationFilesPreserved": 17,
+    "frontendBuildReused": true,
+    "frontendRestartedForBackendDependency": true
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "deploymentProcedure": {
+    "frontendRequiresBackend": true,
+    "initialAttemptRolledBack": true,
+    "previousVersionAndAllServicesRestoredBeforeRetry": true,
+    "successfulRetryExplicitlyStartsBackendThenFrontend": true,
+    "configurationChanged": false
+  },
+  "ciHtmlFilenames": {
+    "existingFixCommit": "2498b3a84bc1d129979e7be3e7bf69cef1858f1a",
+    "oldCommandReproducedExitCode": 123,
+    "currentCommandExitCode": 0,
+    "htmlFilesChecked": 92,
+    "commandsUseNullDelimiters": true,
+    "additionalCodeChangeNeeded": false
+  },
+  "githubCI": {
+    "url": "https://github.com/ianli0623/semi-e187/actions/runs/51531988927",
+    "jobs": [
+      {
+        "name": "lint-server",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "lint-client",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "test-server",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "backupDirectory": "/srv/semi-e187/backups/20261224-070229-timezone-ee66a14",
+  "productionUpdated": false
+}
