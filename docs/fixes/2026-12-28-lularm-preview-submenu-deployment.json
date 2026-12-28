@@ -1,0 +1,206 @@
+{
+  "status": "complete",
+  "commit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+  "candidate": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+  "previous": "/srv/semi-e187/releases/20261228-054553-message-management-113f7e6",
+  "deployed": true,
+  "backendTests": 593,
+  "backendSkipped": 0,
+  "frontend-unit": 180,
+  "frontend-integration": 9,
+  "adminPages": 99,
+  "rehearsal": {
+    "passed": true,
+    "protectedTables": 71,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 6,
+        "announcement": 1
+      },
+      "en": {
+        "news": 2,
+        "announcement": 0
+      }
+    },
+    "existingDatabaseRowsPreserved": true,
+    "publishedContentAndOrderingPreserved": true,
+    "readOnlyAudit": true,
+    "migrationsApplied": false,
+    "contentImported": false
+  },
+  "messageAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "previewWithoutSaving": true,
+    "summaryLimit1000": true,
+    "independentPublication": true,
+    "draftDoesNotOverwriteLive": true,
+    "unpublishIsolation": true,
+    "revisionConflict": true,
+    "readonlyPreview": true,
+    "readonlyMutationsDenied": true,
+    "allAuditChangesRolledBack": true,
+    "simplifiedFields": true,
+    "sharedFrontendPreviewStyles": true,
+    "previewExplanationsRemoved": true
+  },
+  "candidateHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "liveData": {
+    "passed": true,
+    "protectedTables": 71,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 6,
+        "announcement": 1
+      },
+      "en": {
+        "news": 2,
+        "announcement": 0
+      }
+    },
+    "existingDatabaseRowsPreserved": true,
+    "publishedContentAndOrderingPreserved": true,
+    "readOnlyAudit": true,
+    "migrationsApplied": false,
+    "contentImported": false
+  },
+  "liveHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "rollbackCompatibilityChecked": true,
+  "noPrivateValuesInBuild": true,
+  "deployedAt": "2026-12-28T07:23:46.786281+00:00",
+  "completedAt": "2026-12-28T07:28:01.684115+00:00",
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "publicStatic": {
+    "passed": true,
+    "staticFiles": 1045,
+    "staticDirectories": 59,
+    "httpChecked": 271
+  },
+  "isolatedDatabaseRemoved": true,
+  "host": "semi-test",
+  "publicHost": "lularm.com",
+  "sourceFileHashesVerified": 590,
+  "originalMediaPreserved": 93,
+  "configurationFilesVerified": 23,
+  "onlyFrontendWorkingDirectoryOverrideChanged": true,
+  "serviceErrorsSinceCutover": 0,
+  "finalLiveDataPreserved": true,
+  "backupDirectory": "/srv/semi-e187/backups/20261228-071820-preview-submenu-47f44d0",
+  "backups": {
+    "before-rehearsal.dump": {
+      "bytes": 552619,
+      "sha256": "2646a385aa33623f25b7ca0e913ba96b57d4e0d90139adc4766e3588fdac654e"
+    },
+    "before-cutover.dump": {
+      "bytes": 552619,
+      "sha256": "18aec73c55c19fe00f0e040f56c4f0fd150e5fb7f7857850cd7c3c410d7266f0"
+    },
+    "media-before.tar.gz": {
+      "bytes": 16667919,
+      "sha256": "76080eff04104d9cdfb31e01ae346099cc19d07674e2c729e92cb212944e4c48"
+    }
+  },
+  "productionUpdated": false,
+  "allWorkingTreeChangesIncluded": true,
+  "databaseMigrationsApplied": false,
+  "contentImported": false,
+  "githubCi": {
+    "commit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+    "runs": [
+      {
+        "id": 52246429524,
+        "url": "https://github.com/ianli0623/semi-e187/actions/runs/52246429524",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "lint-client",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "test-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-server",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "publicVerification": {
+    "passed": true,
+    "commit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+    "release": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+    "frontendAssetsVerified": 22,
+    "pagesVerified": 79,
+    "adminAssetsVerified": 14,
+    "publishedLists": {
+      "zh-tw": [
+        {
+          "heading": "最新消息",
+          "items": 6
+        },
+        {
+          "heading": "公告資訊",
+          "items": 1
+        }
+      ],
+      "en": [
+        {
+          "heading": "Latest News",
+          "items": 2
+        },
+        {
+          "heading": "Public Information",
+          "items": 0
+        }
+      ]
+    },
+    "productionUpdated": false
+  },
+  "liveAdminVerification": {
+    "passed": true,
+    "pagesChecked": 24,
+    "staticReferences": 24,
+    "sqlMutationsBlocked": true,
+    "syntheticAccountsCreated": false,
+    "publishedTranslationCount": 9,
+    "simplifiedFields": true,
+    "sharedPreviewStyles": true,
+    "explanatoryBlocksRemoved": true
+  },
+  "browserVerification": {
+    "homeNewsItems": 3,
+    "homeAnnouncementItems": 1,
+    "announcementTitleFilter": true,
+    "pageSizeChangedFrom50To20": true,
+    "hiddenCasesAbsentFromSubmenu": true,
+    "ecosystemDefaultSolutions": true,
+    "warnings": 0,
+    "errors": 0,
+    "authenticatedStagingGui": false
+  },
+  "verificationScriptCorrection": "Excluded mobile language-switch links from the submenu assertion; all public checks passed on rerun.",
+  "workingTreeFilesIncludedInCodeCommit": 23,
+  "runtimeFilesChanged": 18
+}
