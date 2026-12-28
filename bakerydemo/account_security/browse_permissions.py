@@ -41,6 +41,11 @@ def object_browse_permissions():
         )
         | Q(
             content_type__app_label="base",
+            content_type__model="bilingualnews",
+            codename="view_bilingualnews",
+        )
+        | Q(
+            content_type__app_label="base",
             content_type__model="sitesettings",
             codename="view_sitesettings",
         )

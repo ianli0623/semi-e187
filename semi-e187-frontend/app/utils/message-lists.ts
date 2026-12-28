@@ -3,6 +3,7 @@ import type {
   BakeryCardGridBlock,
   BakeryNewsItem,
   BakeryNewsList,
+  BakeryMessageSection,
   BakeryStreamBlock,
 } from '../../shared/types/bakery.ts';
 
@@ -90,7 +91,10 @@ export interface HomeMessageSection {
   items: BakeryNewsItem[];
 }
 
-export function getHomeNewsPresentation(blocks: BakeryStreamBlock[]) {
+export function getHomeNewsPresentation(
+  blocks: BakeryStreamBlock[],
+  managedSections?: BakeryMessageSection[] | null,
+) {
   const first = blocks.findIndex(isHomeMessageBlock);
   const messageBlocks = blocks.filter(isHomeMessageBlock);
   return {
@@ -99,16 +103,18 @@ export function getHomeNewsPresentation(blocks: BakeryStreamBlock[]) {
       first < 0
         ? []
         : blocks.slice(first + 1).filter((block) => !isHomeMessageBlock(block)),
-    sections: messageBlocks.map(
-      (block): HomeMessageSection => ({
-        id: block.id,
-        heading: block.value.heading,
-        introduction: block.value.introduction,
-        items: toMessageItems(block.id, block.value.cards).sort((left, right) =>
-          right.date.localeCompare(left.date),
-        ),
-      }),
-    ),
+    sections:
+      managedSections ??
+      messageBlocks.map(
+        (block): HomeMessageSection => ({
+          id: block.id,
+          heading: block.value.heading,
+          introduction: block.value.introduction,
+          items: toMessageItems(block.id, block.value.cards).sort(
+            (left, right) => right.date.localeCompare(left.date),
+          ),
+        }),
+      ),
   };
 }
 

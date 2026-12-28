@@ -64,12 +64,19 @@ export interface BakeryNewsItem {
 }
 
 export interface BakeryNewsList {
-  source: 'local' | 'legacy' | 'unified';
+  source: 'local' | 'legacy' | 'unified' | 'managed';
   items: BakeryNewsItem[];
   total_count: number;
   page: number;
   page_size: number;
   total_pages: number;
+}
+
+export interface BakeryMessageSection {
+  id: string;
+  heading: string;
+  introduction: string;
+  items: BakeryNewsItem[];
 }
 
 export interface BakeryCardGridBlock {
@@ -231,6 +238,7 @@ export interface BakeryHeroSlideBlock {
 }
 
 export interface BakeryHomePage extends BakeryPageSummary {
+  managed_messages?: BakeryMessageSection[] | null;
   hero_slides?: BakeryHeroSlideBlock[];
   hero_badge: string;
   hero_text: string;

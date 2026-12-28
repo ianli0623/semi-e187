@@ -13,6 +13,12 @@ from .news_forms import BilingualNewsForm
 
 
 class BilingualNews(DraftStateMixin, RevisionMixin, models.Model):
+    kind = models.CharField(
+        "內容類型",
+        max_length=20,
+        default="news",
+        choices=[("news", "最新消息"), ("announcement", "公告資訊")],
+    )
     live = models.BooleanField("已發布", default=False, editable=False)
     site = models.ForeignKey(
         "wagtailcore.Site", verbose_name="所屬網站", on_delete=models.CASCADE
@@ -151,6 +157,6 @@ class BilingualNews(DraftStateMixin, RevisionMixin, models.Model):
         return super().publish(revision, **kwargs)
 
     class Meta:
-        verbose_name = "最新消息"
-        verbose_name_plural = "最新消息"
+        verbose_name = "消息與公告管理"
+        verbose_name_plural = "消息與公告管理"
         ordering = ["-date", "-pk"]

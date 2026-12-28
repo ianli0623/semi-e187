@@ -30,7 +30,7 @@ const { data: settings } = await useFetch<BakerySiteSettings>(
 
 const heroSlides = computed(() => toHomeSlides(home.value?.hero_slides));
 const homeContent = computed(() =>
-  getHomeNewsPresentation(home.value?.body ?? []),
+  getHomeNewsPresentation(home.value?.body ?? [], home.value?.managed_messages),
 );
 
 const errorMessage = computed(() =>
@@ -109,7 +109,10 @@ useHead(() => ({
         <HomeCarousel :slides="heroSlides" />
       </section>
 
-      <div v-if="home.body?.length" class="home-body">
+      <div
+        v-if="home.body?.length || homeContent.sections.length"
+        class="home-body"
+      >
         <StreamField
           v-if="homeContent.before.length"
           :blocks="homeContent.before"

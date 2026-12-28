@@ -9,6 +9,7 @@ test('home separates maintained lists and more pages keep independent data, desc
   let updateCount = 16;
   let announcementCount = 17;
   let includeAnnouncementBlock = true;
+  let managedEnabled = false;
   const cms = createServer((request, response) => {
     const url = new URL(request.url!, 'http://cms.test');
     response.setHeader('Content-Type', 'application/json');
@@ -98,6 +99,52 @@ test('home separates maintained lists and more pages keep independent data, desc
         title: 'SEMI E187',
         meta: {},
         hero_slides: [],
+        managed_messages: managedEnabled
+          ? [
+              {
+                id: 'managed-news',
+                heading: en ? 'Latest News' : '最新消息',
+                introduction: '',
+                items: en
+                  ? []
+                  : Array.from({ length: 4 }, (_, i) => ({
+                      id: i + 1,
+                      date: '2026-12-28',
+                      title: `MANAGED_ZH_${i}`,
+                      summary: '中'.repeat(1000),
+                      category: '',
+                      link: {
+                        kind: 'disabled',
+                        href: null,
+                        label: '',
+                        new_tab: false,
+                      },
+                    })),
+              },
+              {
+                id: 'managed-announcements',
+                heading: en ? 'Public Information' : '公告資訊',
+                introduction: '',
+                items: en
+                  ? []
+                  : [
+                      {
+                        id: 8,
+                        date: '',
+                        title: 'MANAGED_NOTICE',
+                        summary: '公告摘要',
+                        category: '',
+                        link: {
+                          kind: 'disabled',
+                          href: null,
+                          label: '',
+                          new_tab: false,
+                        },
+                      },
+                    ],
+              },
+            ]
+          : null,
         body: [
           block('ordinary', 'Latest News', 'cards', [
             card('ORDINARY_CARD_MUST_REMAIN'),
@@ -424,6 +471,30 @@ test('home separates maintained lists and more pages keep independent data, desc
         .filter((tag) => tag.includes('aria-current="page"'));
       assert.equal(current.length, 1);
       assert.match(current[0]!, new RegExp(`aria-label="Go to page ${page}"`));
+    }
+    managedEnabled = true;
+    for (const [path, expected, absent] of [
+      [
+        '/zh-tw/',
+        ['MANAGED_ZH_0', 'MANAGED_ZH_2', 'MANAGED_NOTICE'],
+        ['MANAGED_ZH_3', 'UPDATE_0_END'],
+      ],
+      ['/zh-tw/news', ['MANAGED_ZH_3'], ['MANAGED_NOTICE', 'UPDATE_0_END']],
+      [
+        '/zh-tw/news?list=2',
+        ['MANAGED_NOTICE'],
+        ['MANAGED_ZH_0', 'ANNOUNCEMENT_0_END'],
+      ],
+      ['/en/news', ['news-list__empty'], ['MANAGED_ZH_0', 'UPDATE_0_END']],
+    ] as const) {
+      const response = await fetch(`${origin}${path}`);
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      const visible = html.slice(html.indexOf('<body')).split('<script')[0]!;
+      for (const text of expected)
+        assert(visible.includes(text), `${path} should include ${text}`);
+      for (const text of absent)
+        assert(!visible.includes(text), `${path} should exclude ${text}`);
     }
     assert.equal(
       newsRequests,

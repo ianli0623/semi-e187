@@ -1,0 +1,61 @@
+{
+  "scope": "local-only",
+  "feature": "消息與公告管理",
+  "status": "complete",
+  "adminPath": "/admin/messages/",
+  "features": {
+    "newsAndAnnouncementTabs": true,
+    "existingContentRetained": true,
+    "createEditDraftPreviewPublish": true,
+    "independentLanguagePublication": true,
+    "chineseSummaryLimit": 1000,
+    "nativePageAndDocumentChoosers": true,
+    "readonlyGetPreviewWithoutMutation": true,
+    "readonlyWriteRequestsDenied": true,
+    "englishOnlyRowsOpenEnglishEdition": true,
+    "concurrentRevisionConflictProtection": true,
+    "unpublishedContentExcludedFromPublicApi": true
+  },
+  "tests": {
+    "backendTotal": 588,
+    "backendPassed": 577,
+    "backendSkipped": 11,
+    "backendSkipReason": "Linux/Nginx-specific checks unavailable on the Windows test host",
+    "frontendUnitPassed": 180,
+    "frontendIntegrationPassed": 9,
+    "typecheckPassed": true,
+    "productionBuildPassed": true,
+    "modelMigrationConsistencyPassed": true,
+    "formatChecksPassed": true
+  },
+  "browserVerification": {
+    "isolatedDataOnlyForWriteTests": true,
+    "summary1000Accepted1001Rejected": true,
+    "draftAbsentFromPublicHome": true,
+    "chineseOnlyPublication": true,
+    "englishIndependentPublication": true,
+    "englishUnpublishLeavesChineseLive": true,
+    "draftEditPreservesPublishedVersion": true,
+    "documentChooserPassed": true,
+    "readonlyPreviewShowsSavedDraft": true,
+    "readonlyEditorActionsAreReturnAndPreview": true,
+    "complete1000CharacterSummaryVisible": true,
+    "englishOnlyRowOpensEnglish": true,
+    "actualLocalAdminTabsAndExistingContent": true,
+    "actualChineseHomeNewsCount": 3,
+    "actualChineseHomeAnnouncementCount": 1,
+    "announcementMoreTitleQueryAndPageSize50": true,
+    "observedErrorsAndWarnings": 0
+  },
+  "preservation": {
+    "localPostgresqlBackupValidatedBeforeImport": true,
+    "sourceHomeCardsLegacyRecordsAndRevisionsRetained": true,
+    "existingAccountsAndNavigationPreserved": true,
+    "noBrowserTestRecordsAddedToActualLocalDatabase": true,
+    "isolatedUiServicesStopped": true,
+    "actualLocalServicesRunning": true,
+    "stagingUpdated": false,
+    "productionUpdated": false,
+    "gitCommitOrPushPerformed": false
+  }
+}

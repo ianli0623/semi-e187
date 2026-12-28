@@ -26,6 +26,8 @@ from wagtail.models import (
 )
 
 from .blocks import BaseStreamBlock, HeroSlideBlock, StandardPageStreamBlock
+from .message_api import ManagedHomeBodyField, ManagedMessagesField
+from .message_models import MessageTranslation  # noqa: F401
 from .news_models import BilingualNews  # noqa: F401
 from .panels import EcosystemSubmenuPanel
 
@@ -345,6 +347,7 @@ class HomePage(Page):
 
     api_fields = [
         APIField("hero_slides"),
+        APIField("managed_messages", serializer=ManagedMessagesField(source="*")),
         APIField("image"),
         APIField("hero_badge"),
         APIField("hero_text"),
@@ -353,7 +356,7 @@ class HomePage(Page):
         APIField("secondary_hero_cta"),
         APIField("secondary_hero_cta_link"),
         APIField("secondary_hero_cta_fragment"),
-        APIField("body"),
+        APIField("body", serializer=ManagedHomeBodyField()),
         APIField("lead_image"),
         APIField("lead_title"),
         APIField("lead_text"),
@@ -400,6 +403,9 @@ class GenericSettings(ClusterableModel, PreviewableMixin, BaseGenericSetting):
 
 @register_setting(icon="site")
 class SiteSettings(BaseSiteSetting):
+    message_management_enabled = models.BooleanField(
+        "使用消息與公告管理資料", default=False, editable=False
+    )
     unified_news_enabled = models.BooleanField(
         "啟用統一雙語消息",
         default=False,

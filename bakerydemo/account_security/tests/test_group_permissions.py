@@ -34,6 +34,10 @@ class GroupPermissionAdminTests(TestCase):
         ("auth", "change_user"),
         ("base", "change_localizedsitecontent"),
         ("base", "change_sitesettings"),
+        ("base", "view_bilingualnews"),
+        ("base", "add_bilingualnews"),
+        ("base", "change_bilingualnews"),
+        ("base", "publish_bilingualnews"),
     )
     hidden_permission_keys = (
         ("wagtailadmin", "access_admin"),
@@ -115,6 +119,7 @@ class GroupPermissionAdminTests(TestCase):
             [
                 "使用者",
                 "群組",
+                "消息與公告管理",
                 "多語系網站內容",
                 "SEMI E187 導覽設定",
                 "報表：密碼到期提醒",

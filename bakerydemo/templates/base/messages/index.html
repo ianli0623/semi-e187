@@ -1,0 +1,55 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static wagtailadmin_tags %}
+
+{% block titletag %}消息與公告管理{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/message-management.css' %}">{{ form.media.css }}{% endblock %}
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title="消息與公告管理" icon="doc-full" %}
+    <div class="nice-padding message-management">
+        <div class="message-heading-row">
+            <p>中文與英文可分別儲存、預覽及發布；首頁與 more 清單只顯示各語系已發布的內容。</p>
+            {% if can_add %}<a class="button" href="{{ create_url }}">新增{{ kind_label }}</a>{% endif %}
+        </div>
+        {% if not management_enabled %}<div class="help-block help-warning">本網站尚未切換消息資料來源。請由系統管理人員完成既有資料匯入；切換前的前台仍沿用原資料。</div>{% endif %}
+        <div class="message-statistics" aria-label="內容狀態摘要">
+            <div><strong>{{ published_count }}</strong><span>已發布</span></div>
+            <div><strong>{{ draft_count }}</strong><span>待發布草稿</span></div>
+            <div><strong>{{ english_missing_count }}</strong><span>英文尚未發布</span></div>
+        </div>
+        <nav class="message-tabs" aria-label="消息類型">
+            <a href="{% url 'message_management_index' %}?kind=news&amp;site={{ site.pk }}" {% if kind == 'news' %}aria-current="page"{% endif %}>最新消息</a>
+            <a href="{% url 'message_management_index' %}?kind=announcement&amp;site={{ site.pk }}" {% if kind == 'announcement' %}aria-current="page"{% endif %}>公告資訊</a>
+        </nav>
+        <form method="get" class="message-filters">
+            <input type="hidden" name="kind" value="{{ kind }}">
+            <div><label for="message-site">所屬網站</label><select id="message-site" name="site">{% for option in sites %}<option value="{{ option.pk }}" {% if option.pk == site.pk %}selected{% endif %}>{{ option.site_name|default:option.hostname }}</option>{% endfor %}</select></div>
+            {% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+            <div><label for="message-order">排列順序</label><select id="message-order" name="order"><option value="newest">日期由新到舊</option><option value="oldest" {% if request.GET.order == 'oldest' %}selected{% endif %}>日期由舊到新</option></select></div>
+            <div class="message-filter-actions"><button type="submit" class="button">查詢</button><a href="{% url 'message_management_index' %}?kind={{ kind }}&amp;site={{ site.pk }}" class="button button-secondary">清除篩選</a></div>
+        </form>
+        <div class="message-table-scroll">
+            <table class="listing message-table">
+                <caption class="w-sr-only">{{ kind_label }}管理清單</caption>
+                <thead><tr><th>日期／編號</th><th>標題／摘要</th><th>中文狀態</th><th>英文狀態</th><th>最後更新</th><th>操作</th></tr></thead>
+                <tbody>
+                    {% for row in items %}
+                        <tr>
+                            <td>{{ row.date|date:"Y-m-d"|default:"—" }}{% if row.number %}<small>{{ row.number }}</small>{% endif %}</td>
+                            <td class="title"><a href="{{ row.detail_url }}">{{ row.title }}</a><p class="message-summary-excerpt">{{ row.summary|truncatechars:100 }}</p></td>
+                            <td><a href="{{ row.zh.url }}" class="message-status {% if row.zh.live %}is-live{% endif %}">{{ row.zh.status }}</a></td>
+                            <td><a href="{{ row.en.url }}" class="message-status {% if row.en.live %}is-live{% endif %}">{{ row.en.status }}</a></td>
+                            <td>{{ row.updated|date:"Y-m-d H:i"|default:"—" }}</td>
+                            <td><a class="button button-small button-secondary" href="{{ row.detail_url }}">{% if can_edit %}編輯{% else %}查看{% endif %}</a></td>
+                        </tr>
+                    {% empty %}<tr><td colspan="6" class="message-empty">沒有符合條件的內容；可調整篩選條件{% if can_add %}或新增{{ kind_label }}{% endif %}。</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="message-pagination">
+            <form method="get"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="site" value="{{ site.pk }}">{% for key, value in request.GET.items %}{% if key != 'kind' and key != 'site' and key != 'page' and key != 'page_size' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}<label for="message-page-size">每頁筆數</label><select name="page_size" id="message-page-size"><option value="10" {% if page_size == 10 %}selected{% endif %}>10</option><option value="20" {% if page_size == 20 %}selected{% endif %}>20</option><option value="50" {% if page_size == 50 %}selected{% endif %}>50</option></select><button class="button button-small button-secondary" type="submit">套用</button></form>
+            <p>共 {{ items.paginator.count }} 筆，第 {{ items.number }}／{{ items.paginator.num_pages }} 頁</p>
+        </div>
+        {% include "wagtailadmin/shared/pagination_nav.html" with items=items %}
+    </div>
+{% endblock %}
+{% block extra_js %}{{ block.super }}{{ form.media.js }}{% endblock %}

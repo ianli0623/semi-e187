@@ -1,6 +1,8 @@
+from django.urls import path, reverse
 from django.utils.html import format_html
 from wagtail import hooks
 from wagtail.admin.filters import WagtailFilterSet
+from wagtail.admin.menu import MenuItem
 from wagtail.admin.userbar import ContentCheckerItem
 from wagtail.admin.views.account import (
     AvatarSettingsPanel,
@@ -170,14 +172,25 @@ class LocalizedSiteContentViewSet(SnippetViewSet):
 
 
 class BilingualNewsViewSet(SnippetViewSet):
+    from .message_legacy_views import (
+        LegacyMessageCreateView,
+        LegacyMessageEditView,
+        LegacyMessageIndexView,
+        LegacyMessageInspectView,
+    )
+
     model = BilingualNews
-    menu_label = "最新消息"
+    menu_label = "消息與公告管理"
     menu_name = "bilingual-news"
     icon = "doc-full"
     list_display = ("title_zh", "title_en", "date", "site", "publication_status")
     list_filter = ("site", "live")
     search_fields = ("title_zh", "title_en", "category_zh", "category_en")
     inspect_view_enabled = True
+    index_view_class = LegacyMessageIndexView
+    add_view_class = LegacyMessageCreateView
+    edit_view_class = LegacyMessageEditView
+    inspect_view_class = LegacyMessageInspectView
 
 
 class SemiSiteContentViewSetGroup(SnippetViewSetGroup):
@@ -196,3 +209,40 @@ class SemiSiteContentViewSetGroup(SnippetViewSetGroup):
 
 
 register_snippet(SemiSiteContentViewSetGroup)
+
+
+class MessageManagementMenuItem(MenuItem):
+    def is_shown(self, request):
+        from .message_views import can_manage
+
+        return can_manage(request.user)
+
+
+@hooks.register("register_admin_menu_item")
+def register_message_management_menu():
+    return MessageManagementMenuItem(
+        "消息與公告管理",
+        reverse("message_management_index"),
+        name="message-management",
+        icon_name="doc-full",
+        order=210,
+    )
+
+
+@hooks.register("register_admin_urls")
+def register_message_management_urls():
+    from .message_views import message_edit, message_index
+
+    return [
+        path("messages/", message_index, name="message_management_index"),
+        path(
+            "messages/new/<slug:kind>/<slug:language>/",
+            message_edit,
+            name="message_management_create",
+        ),
+        path(
+            "messages/<int:pk>/<slug:language>/",
+            message_edit,
+            name="message_management_edit",
+        ),
+    ]

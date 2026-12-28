@@ -30,6 +30,32 @@ def public_news(request):
         return JsonResponse({"error": str(error)}, status=400)
     except (ObjectDoesNotExist, TranslationUnavailable) as error:
         raise Http404 from error
+    if SiteSettings.objects.filter(site=site, message_management_enabled=True).exists():
+        from .message_api import published_translations, serialize_translation
+
+        kind = request.GET.get("kind", "news")
+        if kind not in {"news", "announcement"}:
+            return JsonResponse({"error": "Unsupported message kind"}, status=400)
+        try:
+            page_size = int(request.GET.get("page_size", "15"))
+        except ValueError:
+            page_size = 15
+        if page_size not in {10, 15, 20, 50, 100, 200}:
+            page_size = 15
+        paginator = Paginator(
+            published_translations(site, locale.language_code, kind), page_size
+        )
+        page = paginator.get_page(request.GET.get("page", "1"))
+        return JsonResponse(
+            {
+                "source": "managed",
+                "items": [serialize_translation(item) for item in page],
+                "total_count": paginator.count,
+                "page": page.number,
+                "page_size": page_size,
+                "total_pages": paginator.num_pages,
+            }
+        )
     unified = SiteSettings.objects.filter(site=site, unified_news_enabled=True).exists()
     if unified:
         items = BilingualNews.objects.filter(site=site, live=True).select_related(

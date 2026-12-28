@@ -1,0 +1,37 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static wagtailadmin_tags security_tags %}
+
+{% block titletag %}{{ page_title }}{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/message-management.css' %}">{{ form.media.css }}{% endblock %}
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title=page_title icon="doc-full" %}
+    <div class="nice-padding message-management message-editor">
+        <p class="message-breadcrumb"><a href="{{ back_url }}">消息與公告管理</a> ／ {{ kind_label }}</p>
+        <nav class="message-tabs" aria-label="編輯語系">{% for tab in tabs %}<a href="{{ tab.url }}" {% if language == tab.code %}aria-current="page"{% endif %}>{{ tab.label }} <small>{% if tab.live %}已發布{% else %}未發布{% endif %}</small></a>{% endfor %}</nav>
+        <p class="message-language-help">目前正在{% if editable %}編輯{% else %}查看{% endif %}{{ language_label }}版。中英文可分別發布；切換語系前請先儲存目前的草稿。</p>
+        <form method="post" data-message-editor>
+            {% csrf_token %}{{ form.revision_token }}
+            {{ form.non_field_errors }}
+            <div class="message-editor-grid">
+                {% for field in form.visible_fields %}
+                    <div class="message-field {% if field.name == 'title' or field.name == 'summary' %}message-field-wide{% endif %}" {% if field.name == 'internal_page' or field.name == 'fragment' %}data-link-kind="internal"{% elif field.name == 'external_url' %}data-link-kind="external"{% elif field.name == 'document' %}data-link-kind="document"{% endif %}>
+                        {{ field.label_tag }}{{ field }}{{ field.errors }}
+                        {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+                        {% if field.name == 'summary' %}<p class="message-counter" aria-live="polite"><span data-summary-length>{{ field.value|default:""|length }}</span>／1,000 字</p>{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="message-editor-actions">
+                <a href="{{ back_url }}" class="button button-secondary">返回</a>
+                {% if editable %}
+                    <button type="submit" name="action" value="preview" formtarget="_blank" class="button button-secondary">預覽</button>
+                    <button type="submit" name="action" value="draft" class="button">儲存{{ language_label }}草稿</button>
+                    {% if can_publish %}<button type="submit" name="action" value="publish" class="button">發布{{ language_label }}版</button>{% if is_live %}<button type="submit" name="action" value="unpublish" class="button button-secondary">取消發布{{ language_label }}版</button>{% endif %}{% endif %}
+                {% elif preview_url %}
+                    <a href="{{ preview_url }}" target="_blank" rel="noopener" class="button button-secondary">預覽</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+{% endblock %}
+{% block extra_js %}{{ block.super }}{{ form.media.js }}<script src="{% static 'js/message-management.js' %}" nonce="{% csp_nonce %}" defer></script>{% endblock %}

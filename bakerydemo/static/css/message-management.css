@@ -1,0 +1,240 @@
+.message-management {
+  padding-bottom: 3rem;
+}
+
+.message-heading-row,
+.message-pagination,
+.message-filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.message-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.message-statistics > div {
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.message-statistics strong {
+  display: block;
+  font-size: 1.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.message-tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--w-color-border-furniture);
+  margin: 1.5rem 0;
+}
+
+.message-tabs > a {
+  padding: 0.8rem 0.25rem;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+
+.message-tabs > a[aria-current='page'] {
+  border-bottom-color: var(--w-color-primary);
+  color: var(--w-color-text-context);
+}
+
+.message-tabs small {
+  margin-inline-start: 0.4rem;
+  font-weight: 400;
+}
+
+.message-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--w-color-surface-field);
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.message-filters label,
+.message-editor label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.message-filters input,
+.message-filters select,
+.message-editor input:not([type='hidden']),
+.message-editor textarea,
+.message-editor select {
+  max-width: 100%;
+}
+
+.message-table-scroll {
+  overflow-x: auto;
+}
+
+.message-table {
+  min-width: 850px;
+}
+
+.message-table td {
+  vertical-align: top;
+}
+
+.message-table td small {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.message-summary-excerpt {
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 0.6rem;
+  max-width: 34rem;
+}
+
+.message-status {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--w-color-border-furniture);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.message-status.is-live {
+  color: var(--w-color-text-link-default);
+  background: var(--w-color-surface-field);
+}
+
+.message-empty {
+  text-align: center;
+  padding: 3rem 1rem !important;
+}
+
+.message-pagination {
+  margin-top: 1.5rem;
+}
+
+.message-pagination form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.message-editor {
+  max-width: 1150px;
+}
+
+.message-language-help {
+  margin-bottom: 1.5rem;
+}
+
+.message-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.message-field-wide {
+  grid-column: 1 / -1;
+}
+
+.message-counter {
+  text-align: end;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.message-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid var(--w-color-border-furniture);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.message-frontend-preview {
+  border: 1px solid #d7e2e8;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  color: #20343f;
+  background: #fff;
+}
+
+.message-frontend-preview h1 {
+  color: #20343f;
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.message-preview-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #d7e2e8;
+}
+
+.message-preview-row p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-preview-content {
+  position: relative;
+}
+
+.message-preview-summary {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset-inline-start: 0;
+  top: 1.6rem;
+  width: min(600px, 85vw);
+  max-height: 22rem;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #d7e2e8;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #20343f;
+  box-shadow: 0 6px 25px #20343f26;
+}
+
+.message-preview-content:hover .message-preview-summary,
+.message-preview-content:focus-within .message-preview-summary {
+  display: block;
+}
+
+.message-preview-target {
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+@media (max-width: 800px) {
+  .message-filters,
+  .message-editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .message-preview-row {
+    grid-template-columns: 1fr;
+  }
+
+  .message-statistics {
+    grid-template-columns: 1fr;
+  }
+}

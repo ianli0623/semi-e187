@@ -6,6 +6,7 @@ from .browse_permissions import object_browse_permissions
 VISIBLE_GROUP_PERMISSION_MODELS = {
     ("auth", "group"),
     ("base", "localizedsitecontent"),
+    ("base", "bilingualnews"),
     ("base", "sitesettings"),
     ("account_security", "reportaccess"),
 }

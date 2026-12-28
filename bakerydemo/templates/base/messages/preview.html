@@ -1,0 +1,18 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static %}
+
+{% block titletag %}{{ language_label }}版樣式預覽{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/message-management.css' %}">{% endblock %}
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title="樣式預覽" icon="view" %}
+    <div class="nice-padding message-management">
+        <p>{{ language_label }}草稿預覽；此操作沒有儲存或發布內容。分類標示維持隱藏。</p>
+        <section class="message-frontend-preview" aria-labelledby="preview-heading">
+            <h1 id="preview-heading">{{ kind_label }}</h1>
+            <div class="message-preview-row"><time>{{ item.date|default:"—" }}</time><div class="message-preview-content"><strong tabindex="0" aria-describedby="preview-summary">{{ item.title|default:"尚未填寫標題" }}</strong><p id="preview-summary" role="tooltip" class="message-preview-summary">{{ item.summary|default:"尚未填寫摘要"|linebreaksbr }}</p></div></div>
+            <p class="help">將滑鼠移到標題，或以 Tab 聚焦標題，即可查看完整摘要。</p>
+            <p class="message-preview-target">連結目標：{% if item.link.href %}{{ item.link.href }}{% else %}暫不提供連結{% endif %}</p>
+        </section>
+        <p class="help">前台首頁每區最多 3 筆；more 開啟對應類別的完整清單，保留日期、摘要、查詢及每頁筆數設定。</p>
+    </div>
+{% endblock %}

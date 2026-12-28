@@ -19,7 +19,11 @@ const {
   query: computed(() => ({ locale: locale.value })),
 });
 const sections = computed(
-  () => getHomeNewsPresentation(home.value?.body ?? []).sections,
+  () =>
+    getHomeNewsPresentation(
+      home.value?.body ?? [],
+      home.value?.managed_messages,
+    ).sections,
 );
 const section = computed(() =>
   getHomeMessageSection(sections.value, route.query.list),
