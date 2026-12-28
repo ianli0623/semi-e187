@@ -1,0 +1,206 @@
+{
+  "status": "complete",
+  "commit": "113f7e6beb00c16b06bf729dc8c0e0abe134acd1",
+  "candidate": "/srv/semi-e187/releases/20261228-054553-message-management-113f7e6",
+  "previous": "/srv/semi-e187/releases/20261224-070229-timezone-ee66a14",
+  "deployed": true,
+  "backendTests": 588,
+  "backendSkipped": 0,
+  "frontend-unit": 178,
+  "frontend-integration": 9,
+  "adminPages": 99,
+  "rehearsal": {
+    "passed": true,
+    "protectedTables": 70,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 6,
+        "announcement": 1
+      },
+      "en": {
+        "news": 2,
+        "announcement": 0
+      }
+    },
+    "sourceCardsAndLegacyRowsPreserved": true,
+    "imported": {
+      "enabled": true,
+      "created_records": 8,
+      "imported_home_translations": 9,
+      "old_records_retained": 0,
+      "home_draft_translations_retained": 0
+    },
+    "idempotentImport": true
+  },
+  "messageAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "previewWithoutSaving": true,
+    "summaryLimit1000": true,
+    "independentPublication": true,
+    "draftDoesNotOverwriteLive": true,
+    "unpublishIsolation": true,
+    "revisionConflict": true,
+    "readonlyPreview": true,
+    "readonlyMutationsDenied": true,
+    "allAuditChangesRolledBack": true
+  },
+  "candidateHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "liveData": {
+    "passed": true,
+    "protectedTables": 70,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 6,
+        "announcement": 1
+      },
+      "en": {
+        "news": 2,
+        "announcement": 0
+      }
+    },
+    "sourceCardsAndLegacyRowsPreserved": true,
+    "imported": {
+      "enabled": true,
+      "created_records": 8,
+      "imported_home_translations": 9,
+      "old_records_retained": 0,
+      "home_draft_translations_retained": 0
+    },
+    "idempotentImport": true
+  },
+  "liveHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "rollbackRehearsed": true,
+  "noPrivateValuesInBuild": true,
+  "deployedAt": "2026-12-28T06:01:43.896303+00:00",
+  "completedAt": "2026-12-28T06:03:51.525382+00:00",
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "publicStatic": {
+    "passed": true,
+    "staticFiles": 1033,
+    "staticDirectories": 57,
+    "httpChecked": 268
+  },
+  "isolatedDatabaseRemoved": true,
+  "host": "semi-test",
+  "publicHost": "lularm.com",
+  "sourceFileHashesVerified": 588,
+  "originalMediaPreserved": 93,
+  "configurationFilesVerified": 23,
+  "onlyFrontendWorkingDirectoryOverrideChanged": true,
+  "serviceErrorsSinceCutover": 0,
+  "finalLiveDataPreserved": true,
+  "backupDirectory": "/srv/semi-e187/backups/20261228-054553-message-management-113f7e6",
+  "backups": {
+    "before-rehearsal.dump": {
+      "bytes": 541514,
+      "sha256": "d9811e3e3e6f6c4f9d5498ff176688b58cb399bea44523322652f632d97d408f"
+    },
+    "before-cutover.dump": {
+      "bytes": 541514,
+      "sha256": "6fcec9b92b5ee00d1428c8a4f87505fcbcf8050071573415d2cd134b79c28e44"
+    },
+    "media-before.tar.gz": {
+      "bytes": 16667919,
+      "sha256": "76080eff04104d9cdfb31e01ae346099cc19d07674e2c729e92cb212944e4c48"
+    }
+  },
+  "productionUpdated": false,
+  "publicVerification": {
+    "passed": true,
+    "commit": "113f7e6beb00c16b06bf729dc8c0e0abe134acd1",
+    "release": "/srv/semi-e187/releases/20261228-054553-message-management-113f7e6",
+    "frontendAssetsVerified": 22,
+    "pagesVerified": 75,
+    "adminAssetsVerified": 14,
+    "publishedLists": {
+      "zh-tw": [
+        {
+          "heading": "最新消息",
+          "items": 6
+        },
+        {
+          "heading": "公告資訊",
+          "items": 1
+        }
+      ],
+      "en": [
+        {
+          "heading": "Latest News",
+          "items": 2
+        },
+        {
+          "heading": "Public Information",
+          "items": 0
+        }
+      ]
+    },
+    "productionUpdated": false
+  },
+  "liveAdminRendering": {
+    "passed": true,
+    "pagesChecked": 24,
+    "staticReferences": 21,
+    "sqlMutationsBlocked": true,
+    "syntheticAccountsCreated": false,
+    "publishedTranslationCount": 9
+  },
+  "browserVerification": {
+    "passed": true,
+    "environment": "https://lularm.com",
+    "homeMaximumThree": true,
+    "separateAnnouncementMore": true,
+    "announcementTitleSearch": true,
+    "pageSize50": true,
+    "consoleWarnings": 0,
+    "consoleErrors": 0,
+    "adminBrowserSession": "login required; authenticated workflow audited in isolated staging database; live admin pages rendered server-side without SQL mutations"
+  },
+  "githubCI": {
+    "commit": "113f7e6beb00c16b06bf729dc8c0e0abe134acd1",
+    "runs": [
+      {
+        "id": 52233929362,
+        "url": "https://github.com/ianli0623/semi-e187/actions/runs/52233929362",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "lint-client",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "test-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-server",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "sourcePackageSha256": "5820ab6e5dd3b2daec6844e832642c70dc06f4a541e6655d7c3897ad05cfff46",
+  "unrelatedSubmenuWorkingTreeChangesExcluded": true,
+  "testingAccountsCreatedInLiveDatabase": false,
+  "privateEnvironmentOrDatabaseFilesCommitted": false
+}
