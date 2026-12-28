@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 from wagtail.models import Site
 
-from .message_api import serialize_translation
+from .message_api import published_translations, serialize_translation
 from .message_forms import MessageEditorForm, MessageFilterForm, revision_token
 from .message_models import MessageTranslation
 from .models import BilingualNews, SiteSettings
@@ -52,15 +52,35 @@ def edition(message, language, translations):
 
 
 def render_preview(request, item, language, kind):
-    return render(
+    published = published_translations(item.message.site, language, kind)
+    if item.message_id:
+        published = published.exclude(message_id=item.message_id)
+    items = [
+        {**serialize_translation(other), "is_current": False} for other in published
+    ]
+    items.append({**serialize_translation(item), "is_current": True})
+    items.sort(key=lambda row: (row["id"] is None, row["id"] or 0))
+    items.sort(key=lambda row: row["date"], reverse=True)
+    english = language == "en"
+    response = render(
         request,
         "base/messages/preview.html",
         {
-            "item": serialize_translation(item),
+            "preview_items": items,
+            "initial_view": "all" if item.pk else "home",
+            "preview_language": language,
             "language_label": LANGUAGES[language],
-            "kind_label": KINDS[kind],
+            "kind_label": ("Latest News" if kind == "news" else "Public Information")
+            if english
+            else KINDS[kind],
+            "english": english,
+            "back_url": reverse("message_management_index")
+            + f"?kind={kind}&site={item.message.site_id}",
         },
     )
+    response["Cache-Control"] = "private, no-store"
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 @require_http_methods(["GET", "HEAD"])
@@ -102,7 +122,7 @@ def message_index(request):
             item.first_published_at for item in translations.values()
         )
         searchable = " ".join(
-            f"{item['draft'].title} {item['draft'].summary} {item['draft'].reference_number}"
+            f"{item['draft'].title} {item['draft'].summary}"
             for item in (zh, en)
             if item["draft"]
         )
@@ -151,7 +171,6 @@ def message_index(request):
                 "detail_url": primary["url"],
                 "summary": main.summary,
                 "date": main.date,
-                "number": main.reference_number,
                 "updated": updated,
                 "live": live,
             }
@@ -173,7 +192,6 @@ def message_index(request):
             "kind": kind,
             "kind_label": KINDS[kind],
             "site": site,
-            "sites": Site.objects.all(),
             "items": page,
             "form": form,
             "can_add": can_manage(request.user, "add"),
@@ -206,7 +224,7 @@ def message_edit(request, pk=None, kind="news", language="zh-hant"):
             )
             kind = message.kind
         else:
-            raw_site = request.POST.get("site") or request.GET.get("site")
+            raw_site = request.GET.get("site")
             site = (
                 get_object_or_404(Site, pk=raw_site)
                 if raw_site and str(raw_site).isdigit()

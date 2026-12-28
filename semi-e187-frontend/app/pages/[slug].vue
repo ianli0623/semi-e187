@@ -68,6 +68,11 @@ const presentation = computed(() =>
 const reservedSectionAnchors = computed(
   () => presentation.value?.sections.map((section) => section.anchorId) ?? [],
 );
+const ecosystemHiddenChildIds = computed(
+  () =>
+    settings.value?.navigation.find((item) => item.slug === 'ecosystem')
+      ?.hidden_child_ids ?? [],
+);
 
 if (isMissingBakeryPageError(error.value)) {
   throw missingPageError();
@@ -201,6 +206,7 @@ useHead(() => ({
               :case-kicker="page.secondary_section_kicker"
               :case-heading="page.secondary_section_heading"
               :case-introduction="page.secondary_section_introduction"
+              :hidden-child-ids="ecosystemHiddenChildIds"
             />
             <StreamField
               v-else

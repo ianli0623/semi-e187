@@ -130,3 +130,22 @@ test('single hidden child leaves the ecosystem parent and solutions destination 
     ['/ecosystem/?tab=solutions'],
   );
 });
+
+test('the remaining solutions shortcut is active on the implicit parent landing page', () => {
+  assert.equal(
+    isNavigationChildActive('/en/ecosystem/?tab=solutions', '/en/ecosystem/', [
+      'ecosystem-cases',
+    ]),
+    true,
+  );
+  assert.equal(
+    isNavigationChildActive('/en/ecosystem/?tab=cases', '/en/ecosystem/', [
+      'ecosystem-cases',
+    ]),
+    false,
+  );
+  assert.equal(
+    isNavigationChildActive('/en/ecosystem/?tab=cases', '/en/ecosystem/', []),
+    true,
+  );
+});

@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.test import TestCase
@@ -18,7 +20,6 @@ class MessageManagementViewTests(NewsFixtureMixin, TestCase):
 
     def data(self, **values):
         return {
-            "site": str(self.site.pk),
             "title": "中文管理消息",
             "summary": "中文內容摘要",
             "link_type": "none",
@@ -57,6 +58,57 @@ class MessageManagementViewTests(NewsFixtureMixin, TestCase):
         )
         self.assertNotContains(response, "中文管理消息")
 
+    def test_new_message_uses_current_site_without_accepting_posted_site(self):
+        response = self.client.post(
+            self.create_url(), self.data(site=str(self.other_site.pk))
+        )
+        self.assertEqual(response.status_code, 302)
+        item = MessageTranslation.objects.get(title="中文管理消息")
+        self.assertEqual(item.message.site_id, self.site.pk)
+
+    def test_new_message_keeps_the_site_context_when_switching_languages(self):
+        url = self.create_url(language="en") + f"?site={self.other_site.pk}"
+        response = self.client.get(url)
+        self.assertContains(
+            response,
+            self.create_url() + f"?site={self.other_site.pk}",
+        )
+        response = self.client.post(url, self.data())
+        self.assertEqual(response.status_code, 302)
+        item = MessageTranslation.objects.get(title="中文管理消息")
+        self.assertEqual(item.message.site_id, self.other_site.pk)
+
+    def test_editing_preserves_legacy_number_and_site(self):
+        self.client.post(self.create_url(), self.data())
+        item = MessageTranslation.objects.get(title="中文管理消息")
+        item.reference_number = "LEGACY-ARCHIVE-7391"
+        item.save_revision().publish()
+        item.refresh_from_db()
+        response = self.client.post(
+            reverse("message_management_edit", args=[item.message_id, "zh-hant"]),
+            self.data(
+                title="調整後的標題",
+                site=str(self.other_site.pk),
+                reference_number="UNWANTED-REPLACEMENT",
+                revision_token=f"{item.latest_revision_id}:{item.live_revision_id}:1",
+                action="publish",
+            ),
+        )
+        self.assertEqual(response.status_code, 302)
+        item.refresh_from_db()
+        self.assertEqual(item.title, "調整後的標題")
+        self.assertEqual(item.reference_number, "LEGACY-ARCHIVE-7391")
+        self.assertEqual(item.message.site_id, self.site.pk)
+        response = self.client.get(
+            reverse("message_management_index"), {"q": "LEGACY-ARCHIVE-7391"}
+        )
+        self.assertNotContains(response, "調整後的標題")
+        response = self.client.get(
+            reverse("message_management_index"), {"q": "中文內容摘要"}
+        )
+        self.assertContains(response, "調整後的標題")
+        self.assertNotContains(response, "LEGACY-ARCHIVE-7391")
+
     def test_english_only_title_opens_the_english_editor(self):
         self.client.post(
             self.create_url(language="en"),
@@ -90,6 +142,79 @@ class MessageManagementViewTests(NewsFixtureMixin, TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(BilingualNews.objects.count(), before)
         self.assertContains(response, "1000")
+
+    def preview_item(self, title, *, kind="news", language="zh-hant", site=None):
+        item = MessageTranslation(
+            message=self.make_news(kind=kind, site=site or self.site),
+            language=language,
+            title=title,
+            summary="預覽測試摘要",
+            date=date(2026, 12, 1),
+        )
+        item.save()
+        item.save_revision().publish()
+        item.refresh_from_db()
+        return item
+
+    def test_preview_replaces_current_publication_and_excludes_other_drafts(self):
+        current = self.preview_item("原本發布標題")
+        current.title = "這筆正在預覽的草稿"
+        current.save_revision()
+        another = self.preview_item("同類別已發布內容")
+        another.title = "其他消息未發布修改"
+        another.save_revision()
+        self.preview_item("其他類別", kind="announcement")
+        self.preview_item("其他語系", language="en")
+        self.preview_item("其他網站", site=self.other_site)
+        revisions = current.revisions.count()
+        response = self.client.get(
+            reverse("message_management_edit", args=[current.message_id, "zh-hant"]),
+            {"preview": "1"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "這筆正在預覽的草稿")
+        self.assertContains(response, "同類別已發布內容")
+        for title in (
+            "原本發布標題",
+            "其他消息未發布修改",
+            "其他類別",
+            "其他語系",
+            "其他網站",
+        ):
+            self.assertNotContains(response, title)
+        self.assertEqual(len(response.context["preview_items"]), 2)
+        self.assertEqual(
+            sum(item["is_current"] for item in response.context["preview_items"]), 1
+        )
+        current.refresh_from_db()
+        self.assertEqual(current.title, "原本發布標題")
+        self.assertEqual(current.revisions.count(), revisions)
+        self.assertIn("private", response.headers["Cache-Control"])
+        self.assertIn("no-store", response.headers["Cache-Control"])
+
+    def test_new_english_preview_keeps_full_summary_and_frontend_order(self):
+        self.preview_item("Later published English item", language="en")
+        summary = "<script>alert(1)</script>\n" + "中" * 950
+        count = MessageTranslation.objects.count()
+        response = self.client.post(
+            self.create_url(language="en"),
+            self.data(
+                action="preview",
+                title="English draft",
+                summary=summary,
+                date="2026-01-01",
+            ),
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Latest News")
+        self.assertContains(response, "&lt;script&gt;alert(1)&lt;/script&gt;")
+        self.assertNotContains(response, "<script>alert(1)</script>")
+        self.assertEqual(
+            [item["title"] for item in response.context["preview_items"]],
+            ["Later published English item", "English draft"],
+        )
+        self.assertEqual(response.context["preview_items"][-1]["summary"], summary)
+        self.assertEqual(MessageTranslation.objects.count(), count)
 
     def test_view_only_user_sees_data_but_cannot_mutate(self):
         self.client.post(self.create_url(), self.data())

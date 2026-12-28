@@ -22,7 +22,7 @@
         </nav>
         <form method="get" class="message-filters">
             <input type="hidden" name="kind" value="{{ kind }}">
-            <div><label for="message-site">所屬網站</label><select id="message-site" name="site">{% for option in sites %}<option value="{{ option.pk }}" {% if option.pk == site.pk %}selected{% endif %}>{{ option.site_name|default:option.hostname }}</option>{% endfor %}</select></div>
+            <input type="hidden" name="site" value="{{ site.pk }}">
             {% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
             <div><label for="message-order">排列順序</label><select id="message-order" name="order"><option value="newest">日期由新到舊</option><option value="oldest" {% if request.GET.order == 'oldest' %}selected{% endif %}>日期由舊到新</option></select></div>
             <div class="message-filter-actions"><button type="submit" class="button">查詢</button><a href="{% url 'message_management_index' %}?kind={{ kind }}&amp;site={{ site.pk }}" class="button button-secondary">清除篩選</a></div>
@@ -30,11 +30,11 @@
         <div class="message-table-scroll">
             <table class="listing message-table">
                 <caption class="w-sr-only">{{ kind_label }}管理清單</caption>
-                <thead><tr><th>日期／編號</th><th>標題／摘要</th><th>中文狀態</th><th>英文狀態</th><th>最後更新</th><th>操作</th></tr></thead>
+                <thead><tr><th>日期</th><th>標題／摘要</th><th>中文狀態</th><th>英文狀態</th><th>最後更新</th><th>操作</th></tr></thead>
                 <tbody>
                     {% for row in items %}
                         <tr>
-                            <td>{{ row.date|date:"Y-m-d"|default:"—" }}{% if row.number %}<small>{{ row.number }}</small>{% endif %}</td>
+                            <td>{{ row.date|date:"Y-m-d"|default:"—" }}</td>
                             <td class="title"><a href="{{ row.detail_url }}">{{ row.title }}</a><p class="message-summary-excerpt">{{ row.summary|truncatechars:100 }}</p></td>
                             <td><a href="{{ row.zh.url }}" class="message-status {% if row.zh.live %}is-live{% endif %}">{{ row.zh.status }}</a></td>
                             <td><a href="{{ row.en.url }}" class="message-status {% if row.en.live %}is-live{% endif %}">{{ row.en.status }}</a></td>

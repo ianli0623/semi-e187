@@ -7,7 +7,10 @@ import type {
 } from '../../shared/types/bakery.ts';
 import { getResourceTabKey } from './resource-tabs.ts';
 import { getCertificationTabKey } from './certification-tabs.ts';
-import { getEcosystemTabKey } from './ecosystem-tabs.ts';
+import {
+  getEcosystemTabKey,
+  getEcosystemDefaultTab,
+} from './ecosystem-tabs.ts';
 
 export interface FooterLogoPresentation {
   src: string;
@@ -298,6 +301,7 @@ export function getVisibleNavigationChildLinks(
 export function isNavigationChildActive(
   path: string,
   currentPath: string,
+  hiddenChildIds: string[] = [],
 ): boolean {
   const expected = new URL(path, 'https://navigation.invalid');
   const current = new URL(currentPath, 'https://navigation.invalid');
@@ -309,7 +313,11 @@ export function isNavigationChildActive(
     const selected = /\/resources\/?$/.test(current.pathname)
       ? getResourceTabKey(query, current.hash, [])
       : /\/ecosystem\/?$/.test(current.pathname)
-        ? getEcosystemTabKey(query, current.hash)
+        ? getEcosystemTabKey(
+            query,
+            current.hash,
+            getEcosystemDefaultTab(hiddenChildIds),
+          )
         : getCertificationTabKey(query, current.hash, []);
     return selected === expectedTab;
   }

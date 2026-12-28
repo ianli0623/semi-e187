@@ -1,19 +1,15 @@
 from django import forms
 from wagtail.admin.widgets import AdminPageChooser
 from wagtail.documents.widgets import AdminDocumentChooser
-from wagtail.models import Site
 
 from .message_models import MessageTranslation
 
 
 class MessageEditorForm(forms.ModelForm):
-    site = forms.ModelChoiceField(label="所屬網站", queryset=Site.objects.all())
     revision_token = forms.CharField(widget=forms.HiddenInput)
 
     def __init__(self, *args, readonly=False, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["site"].initial = self.instance.message.site_id
-        self.fields["site"].disabled = bool(self.instance.message_id) or readonly
         for field in self.fields.values():
             field.disabled = field.disabled or readonly
         self.fields["revision_token"].initial = revision_token(self.instance)
@@ -33,16 +29,12 @@ class MessageEditorForm(forms.ModelForm):
         ):
             if selected != kind:
                 data[field] = None if field in {"internal_page", "document"} else ""
-        if data.get("site") and not self.instance.message_id:
-            self.instance.message.site = data["site"]
         return data
 
     class Meta:
         model = MessageTranslation
         fields = [
-            "site",
             "date",
-            "reference_number",
             "title",
             "summary",
             "link_type",
@@ -68,7 +60,7 @@ def revision_token(item):
 
 
 class MessageFilterForm(forms.Form):
-    q = forms.CharField(label="搜尋標題、摘要或編號", required=False)
+    q = forms.CharField(label="搜尋標題或摘要", required=False)
     status = forms.ChoiceField(
         label="發布狀態",
         required=False,

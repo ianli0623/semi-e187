@@ -41,6 +41,7 @@ const active = computed(
       isNavigationChildActive(
         localePath(child.path),
         currentNavigationPath.value,
+        props.item.hidden_child_ids,
       ),
     ),
 );
@@ -161,6 +162,7 @@ onBeforeUnmount(() => {
             isNavigationChildActive(
               localePath(child.path),
               currentNavigationPath,
+              item.hidden_child_ids,
             )
               ? 'page'
               : undefined

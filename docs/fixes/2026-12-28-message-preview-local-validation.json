@@ -1,0 +1,41 @@
+{
+  "baseCommit": "fe3208eed2a3a377e2188cb923aa593de81a82c4",
+  "environment": "local only",
+  "previewUsesActualFrontendStylesheet": true,
+  "previewIncludesOnlyCurrentDraftAndSameSiteKindLanguagePublishedItems": true,
+  "currentPublishedVersionReplacedWithoutDuplicate": true,
+  "unsavedPreviewDoesNotPersistOrPublish": true,
+  "previewLinksDoNotNavigateOrDownload": true,
+  "browserVerified": {
+    "actualLocalAdmin": true,
+    "desktopWidth": 1280,
+    "mobileWidth": 390,
+    "summaryLength": 1000,
+    "longTitlesDoNotOverflow": true,
+    "summaryFitsViewportAndScrolls": true,
+    "keyboardSummaryAndEscape": true,
+    "dismissSummaryOutside": true,
+    "homeMaximumThree": true,
+    "moreAndPagination": true,
+    "pageSizes10And50": true,
+    "warnings": 0,
+    "errors": 0,
+    "isolatedTestDataUsedForLargeLists": true
+  },
+  "tests": {
+    "backendExecuted": 593,
+    "backendPassed": 582,
+    "backendSkipped": 11,
+    "skipReason": "Linux/Nginx tests unavailable on Windows",
+    "focusedMessageTests": 32,
+    "formatChecksPassed": true,
+    "manifestStaticCollectionPassed": true,
+    "dockerSharedCssExportPassed": true
+  },
+  "publicContentUnchanged": true,
+  "isolatedServerStopped": true,
+  "actualFrontendAndBackendRunning": true,
+  "committed": false,
+  "stagingUpdated": false,
+  "productionUpdated": false
+}

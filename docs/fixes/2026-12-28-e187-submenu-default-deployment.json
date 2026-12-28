@@ -1,0 +1,58 @@
+{
+  "environment": "production",
+  "url": "https://e187.tw",
+  "deploymentDate": "2026-12-28",
+  "baseCommit": "1e8909b3af2e30790a9f64f1f958a3a55594821f",
+  "patchId": "ecosystem-default-20261228",
+  "uploadSha256": "a7eeb979635bf7cfe1ff5084ce9882bfbc9da116729c622f576a71e2583292a6",
+  "status": "complete",
+  "frontendOnly": true,
+  "sourceFilesChanged": 5,
+  "testFilesChanged": 3,
+  "messageManagementExcluded": true,
+  "gitCommitOrPushPerformed": false,
+  "validation": {
+    "localCandidateUnitTestsPassed": 177,
+    "productionCandidateUnitTestsPassed": 177,
+    "localIntegrationTestsPassed": 9,
+    "productionIntegrationTestsPassed": 9,
+    "typecheckPassed": true,
+    "buildPassed": true,
+    "candidateHttpPagesPassed": 12,
+    "candidateAssetsPassed": 17,
+    "liveInternalHttpPagesPassed": 12,
+    "liveInternalAssetsPassed": 17,
+    "certificateApiPassed": true,
+    "staticPermissionsPassed": true,
+    "publicVerificationMethod": "authorized-source in-app browser; existing source IP allowlist preserved"
+  },
+  "browserVerification": {
+    "hiddenChineseCasesSubmenuAbsent": true,
+    "chineseDefaultShowsSolutions": true,
+    "remainingSubmenuCurrentStateCorrect": true,
+    "directCasesUrlPreserved": true,
+    "mainNavigationSwitchPassed": true,
+    "englishUncheckedDefaultPreserved": true,
+    "existingHomepageNewsAndAnnouncementsUnchanged": true,
+    "existingHomepageNewsCount": 3,
+    "existingHomepageAnnouncementCount": 2,
+    "observedErrorsAndWarnings": 0
+  },
+  "preservation": {
+    "backendProcessUnchanged": true,
+    "backendSourceUnchanged": true,
+    "configurationUnchanged": true,
+    "noDatabaseMigrationsOrImports": true,
+    "noContentPublished": true,
+    "noCheckboxStateChanged": true,
+    "previousReleaseRetained": true,
+    "sudoCacheCleared": true
+  },
+  "deploymentChecks": {
+    "toolRunuserPathCorrectedBeforeValidation": true,
+    "initialPublicProbeTriggeredAutomaticRollback": true,
+    "publicProbe503AlsoPresentOnPreviousRelease": true,
+    "existingAllowlistPreserved": true,
+    "finalDeploymentVerified": true
+  }
+}

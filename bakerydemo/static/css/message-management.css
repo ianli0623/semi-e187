@@ -166,71 +166,9 @@
   padding-top: 1.5rem;
 }
 
-.message-frontend-preview {
-  border: 1px solid #d7e2e8;
-  border-radius: 1.5rem;
-  padding: 2rem;
-  color: #20343f;
-  background: #fff;
-}
-
-.message-frontend-preview h1 {
-  color: #20343f;
-  font-size: 1.6rem;
-  margin-bottom: 1.5rem;
-}
-
-.message-preview-row {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid #d7e2e8;
-}
-
-.message-preview-row p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.message-preview-content {
-  position: relative;
-}
-
-.message-preview-summary {
-  display: none;
-  position: absolute;
-  z-index: 10;
-  inset-inline-start: 0;
-  top: 1.6rem;
-  width: min(600px, 85vw);
-  max-height: 22rem;
-  overflow: auto;
-  padding: 1rem;
-  border: 1px solid #d7e2e8;
-  border-radius: 0.75rem;
-  background: #fff;
-  color: #20343f;
-  box-shadow: 0 6px 25px #20343f26;
-}
-
-.message-preview-content:hover .message-preview-summary,
-.message-preview-content:focus-within .message-preview-summary {
-  display: block;
-}
-
-.message-preview-target {
-  overflow-wrap: anywhere;
-  font-size: 0.85rem;
-  margin-top: 1rem;
-}
 @media (max-width: 800px) {
   .message-filters,
   .message-editor-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .message-preview-row {
     grid-template-columns: 1fr;
   }
 

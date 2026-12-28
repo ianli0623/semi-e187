@@ -247,6 +247,7 @@ STATICFILES_FINDERS = [
 
 STATICFILES_DIRS = [
     os.path.join(PROJECT_DIR, "static"),
+    ("frontend", os.path.join(BASE_DIR, "semi-e187-frontend", "app", "assets")),
 ]
 
 STATIC_ROOT = os.path.join(PROJECT_DIR, "collect_static")

@@ -194,6 +194,7 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
     }
     hideCases = true;
     for (const path of [
+      '/en/ecosystem',
       '/en/ecosystem?tab=cases',
       '/en/ecosystem?tab=solutions',
       '/en/sitemap',
@@ -224,10 +225,22 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
         assert.match(html, /Equipment cases summary/);
       if (path.includes('tab=solutions'))
         assert.match(html, /Solution providers summary/);
+      if (path === '/en/ecosystem') {
+        const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+        assert(main);
+        assert.match(main, /Solution providers summary/);
+        assert.doesNotMatch(main, /Equipment cases summary|id="case-studies"/);
+        assert.match(
+          menu,
+          /<a\b(?=[^>]*href="\/en\/ecosystem\/?\?tab=solutions")(?=[^>]*aria-current="page")[^>]*>/,
+        );
+      }
     }
     hideCases = false;
     const restored = await fetch(origin + '/en/ecosystem?tab=cases');
     assert.match(await restored.text(), /href="\/en\/ecosystem\/?\?tab=cases"/);
+    const restoredParent = await fetch(origin + '/en/ecosystem');
+    assert.match(await restoredParent.text(), /Equipment cases summary/);
     fallback = true;
     const response = await fetch(`${origin}/en/ecosystem`, {
       signal: AbortSignal.timeout(5_000),

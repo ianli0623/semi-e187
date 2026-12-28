@@ -40,6 +40,7 @@ export function getEcosystemPresentation(blocks: BakeryStreamBlock[]) {
 export function getEcosystemTabKey(
   query: unknown,
   hash: string,
+  defaultKey: EcosystemTabKey = 'cases',
 ): EcosystemTabKey {
   let anchor = hash;
   try {
@@ -50,5 +51,11 @@ export function getEcosystemTabKey(
   if (anchor === '#case-studies' || anchor === '#ecosystem-panel-cases')
     return 'cases';
   if (anchor === '#ecosystem-panel-solutions') return 'solutions';
-  return query === 'solutions' ? 'solutions' : 'cases';
+  return query === 'solutions' || query === 'cases' ? query : defaultKey;
+}
+
+export function getEcosystemDefaultTab(
+  hiddenChildIds: string[] = [],
+): EcosystemTabKey {
+  return hiddenChildIds.includes('ecosystem-cases') ? 'solutions' : 'cases';
 }

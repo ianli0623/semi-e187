@@ -101,3 +101,20 @@ test('two-card ecosystem pages keep case blocks in one section for tab presentat
   );
   assert.equal(JSON.stringify(page.body), JSON.stringify([grid, caseStudy]));
 });
+
+test('a hidden cases shortcut defaults the parent page to solutions without disabling direct case URLs', () => {
+  assert.equal(
+    ecosystem.getEcosystemTabKey(undefined, '', 'solutions'),
+    'solutions',
+  );
+  assert.equal(
+    ecosystem.getEcosystemTabKey('invalid', '', 'solutions'),
+    'solutions',
+  );
+  assert.equal(ecosystem.getEcosystemTabKey('cases', '', 'solutions'), 'cases');
+  assert.equal(
+    ecosystem.getEcosystemTabKey(undefined, '#case-studies', 'solutions'),
+    'cases',
+  );
+  assert.equal(ecosystem.getEcosystemTabKey(undefined, '', 'cases'), 'cases');
+});

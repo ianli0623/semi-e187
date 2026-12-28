@@ -4,6 +4,7 @@ import ContentLink from '~/components/blocks/ContentLink.vue';
 import {
   getEcosystemPresentation,
   getEcosystemTabKey,
+  getEcosystemDefaultTab,
 } from '~/utils/ecosystem-tabs';
 
 const props = defineProps<{
@@ -12,19 +13,27 @@ const props = defineProps<{
   caseKicker?: string;
   caseHeading?: string;
   caseIntroduction?: string;
+  hiddenChildIds?: string[];
 }>();
 const route = useRoute();
 const view = computed(() => getEcosystemPresentation(props.blocks));
 // The browser hash is applied after hydration because it is not sent to SSR.
-const activeKey = ref(getEcosystemTabKey(route.query.tab, ''));
+const defaultKey = computed(() => getEcosystemDefaultTab(props.hiddenChildIds));
+const activeKey = ref(
+  getEcosystemTabKey(route.query.tab, '', defaultKey.value),
+);
 const selected = computed(() =>
   view.value?.tabs.find((item) => item.key === activeKey.value),
 );
 const reserved = computed(() => [...props.reservedAnchors, 'case-studies']);
 function syncSelection() {
-  activeKey.value = getEcosystemTabKey(route.query.tab, route.hash);
+  activeKey.value = getEcosystemTabKey(
+    route.query.tab,
+    route.hash,
+    defaultKey.value,
+  );
 }
-watch([() => route.query.tab, () => route.hash], syncSelection, {
+watch([() => route.query.tab, () => route.hash, defaultKey], syncSelection, {
   flush: 'post',
 });
 onMounted(syncSelection);

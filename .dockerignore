@@ -30,4 +30,5 @@ bakerydemo/settings/local.py
 bakerydemo/media
 bakerydemo/collect_static
 semi-e187-frontend
+!semi-e187-frontend/app/assets/css/main.css
 tmp

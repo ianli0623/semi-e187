@@ -1,18 +1,58 @@
-{% extends "wagtailadmin/base.html" %}
-{% load static %}
-
-{% block titletag %}{{ language_label }}版樣式預覽{% endblock %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/message-management.css' %}">{% endblock %}
-{% block content %}
-    {% include "wagtailadmin/shared/header.html" with title="樣式預覽" icon="view" %}
-    <div class="nice-padding message-management">
-        <p>{{ language_label }}草稿預覽；此操作沒有儲存或發布內容。分類標示維持隱藏。</p>
-        <section class="message-frontend-preview" aria-labelledby="preview-heading">
-            <h1 id="preview-heading">{{ kind_label }}</h1>
-            <div class="message-preview-row"><time>{{ item.date|default:"—" }}</time><div class="message-preview-content"><strong tabindex="0" aria-describedby="preview-summary">{{ item.title|default:"尚未填寫標題" }}</strong><p id="preview-summary" role="tooltip" class="message-preview-summary">{{ item.summary|default:"尚未填寫摘要"|linebreaksbr }}</p></div></div>
-            <p class="help">將滑鼠移到標題，或以 Tab 聚焦標題，即可查看完整摘要。</p>
-            <p class="message-preview-target">連結目標：{% if item.link.href %}{{ item.link.href }}{% else %}暫不提供連結{% endif %}</p>
-        </section>
-        <p class="help">前台首頁每區最多 3 筆；more 開啟對應類別的完整清單，保留日期、摘要、查詢及每頁筆數設定。</p>
-    </div>
-{% endblock %}
+{% load static security_tags %}
+<!doctype html>
+<html lang="{% if english %}en{% else %}zh-Hant{% endif %}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex, nofollow">
+        <title>{{ language_label }}版樣式預覽 | SEMI E187</title>
+        <link rel="stylesheet" href="{% static 'frontend/css/main.css' %}">
+        <link rel="stylesheet" href="{% static 'css/message-preview.css' %}">
+        <script src="{% static 'js/message-preview.js' %}" nonce="{% csp_nonce %}" defer></script>
+    </head>
+    <body data-message-preview data-language="{{ preview_language }}" data-initial-view="{{ initial_view }}">
+        <header class="message-preview-toolbar">
+            <div><h1>前台樣式預覽</h1><p>預覽語系：{{ language_label }}版</p></div>
+            <div class="message-preview-views" role="group" aria-label="前台顯示位置">
+                <button type="button" data-preview-view="home" aria-pressed="{% if initial_view == 'home' %}true{% else %}false{% endif %}">首頁區塊</button>
+                <button type="button" data-preview-view="all" aria-pressed="{% if initial_view == 'all' %}true{% else %}false{% endif %}">全部{% if kind_label == '公告資訊' or kind_label == 'Public Information' %}公告{% else %}消息{% endif %}</button>
+            </div>
+            <a class="button button-secondary" href="{{ back_url }}">返回管理清單</a>
+        </header>
+        <main class="message-preview-shell">
+            <p data-preview-outside-home hidden>目前草稿依日期排序不在首頁最新 3 筆內，請切換「全部消息」查看。</p>
+            <section class="content-section home-news home-news-below" aria-labelledby="preview-heading">
+                <div class="news-list">
+                    <div class="news-list__header">
+                        <h2 id="preview-heading" class="section-title" tabindex="-1">{{ kind_label }}</h2>
+                        <a class="news-list__more" href="#preview-heading" data-preview-more aria-label="more：{{ kind_label }}">more <span aria-hidden="true">→</span></a>
+                    </div>
+                    <ul class="news-list__items">
+                        {% for item in preview_items %}
+                            <li class="news-list__row{% if item.is_current %} message-preview-current{% endif %}" data-preview-row data-current="{{ item.is_current|yesno:'true,false' }}">
+                                {% if item.date %}<time class="news-list__date" datetime="{{ item.date }}">{{ item.date }}</time>{% else %}<span class="news-list__date">—</span>{% endif %}
+                                <div class="news-list__content">
+                                    <div class="news-list__heading" data-summary-heading>
+                                        <h3 class="news-list__title" id="preview-title-{{ forloop.counter }}">
+                                            {% if item.link.href %}<a href="{{ item.link.href }}" data-preview-target>{{ item.title|default:'尚未填寫標題' }}</a>{% else %}<span tabindex="0">{{ item.title|default:'尚未填寫標題' }}</span>{% endif %}
+                                        </h3>
+                                        {% if item.summary %}
+                                            <button type="button" class="news-list__summary-toggle" aria-expanded="false" aria-controls="preview-summary-{{ forloop.counter }}" aria-describedby="preview-title-{{ forloop.counter }}">{% if english %}Show summary{% else %}顯示摘要{% endif %}</button>
+                                            <p id="preview-summary-{{ forloop.counter }}" role="tooltip" class="news-list__tooltip" hidden>{{ item.summary }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="news-list__footer" data-preview-footer>
+                        <div class="news-list__page-size"><label for="preview-page-size">{% if english %}Items per page{% else %}每頁筆數{% endif %}</label><select id="preview-page-size" data-preview-page-size><option>10</option><option selected>20</option><option>50</option><option>100</option><option>200</option></select></div>
+                        <p class="news-list__summary" role="status" data-preview-count></p>
+                    </div>
+                    <nav class="news-pagination" data-preview-pagination aria-label="{{ kind_label }}：{% if english %}Pagination{% else %}分頁{% endif %}"></nav>
+                </div>
+            </section>
+            <p class="message-preview-target" role="status" data-preview-link-status hidden></p>
+        </main>
+    </body>
+</html>
