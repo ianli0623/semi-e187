@@ -1,0 +1,109 @@
+{
+  "status": "complete",
+  "environment": "staging",
+  "site": "https://lularm.com",
+  "frontendCommit": "64518cdfd48e5b0c48115817d947d9fa1afe3720",
+  "frontendRelease": "/srv/semi-e187/releases/20261229-011445-navigation-64518cd/semi-e187-frontend",
+  "previousFrontendRelease": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0/semi-e187-frontend",
+  "backendCommit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+  "backendRelease": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+  "backendUpdated": false,
+  "completedAt": "2026-12-29T01:27:06.253187+00:00",
+  "scope": [
+    "主選單預設開啟第一個未隱藏的子項目",
+    "認識標準新增「標準與背景介紹」入口，與四大面向及驗證制度說明分開",
+    "主選單、頁尾與網站導覽使用一致目的地",
+    "標示目前選取的分類與子項目，保留既有子選單隱藏設定"
+  ],
+  "validation": {
+    "githubCi": {
+      "id": 52423265043,
+      "url": "https://github.com/ianli0623/semi-e187/actions/runs/52423265043",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "lint-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "test-server",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "lint-server",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "frontendUnitTests": 185,
+    "frontendIntegrationTests": 9,
+    "typecheckPassed": true,
+    "productionBuildPassed": true,
+    "candidatePages": 28,
+    "publicPages": 32,
+    "frontendAssetsWithVerifiedHashesAndMime": 20,
+    "backendPublicPages": 2,
+    "backendAssetsWithVerifiedMime": 15,
+    "publishedApiResponsesUnchanged": 4,
+    "liveAdminReadOnlyAudit": {
+      "passed": true,
+      "pagesChecked": 24,
+      "staticReferences": 24,
+      "sqlMutationsBlocked": true,
+      "syntheticAccountsCreated": false,
+      "publishedTranslationCount": 9,
+      "simplifiedFields": true,
+      "sharedPreviewStyles": true,
+      "explanatoryBlocksRemoved": true
+    },
+    "browser": {
+      "passed": true,
+      "desktopLanguages": ["zh-tw", "en"],
+      "backgroundShortcutPresent": true,
+      "backgroundAndDomainsSeparate": true,
+      "mainMenuReturnsToFirstVisibleChild": true,
+      "selectedSubmenuHighlighted": true,
+      "hiddenChineseCaseShortcutOmitted": true,
+      "chineseEcosystemDefaultsToSolutions": true,
+      "englishExistingVisibleChildrenPreserved": true,
+      "mobileViewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobileNavigationDestinationAndCollapseVerified": true,
+      "viewportResetAfterTest": true,
+      "frontendConsoleErrorsOrWarnings": 0,
+      "backendLoginRenderedWithStyles": true,
+      "backendLoginConsoleErrorsOrWarnings": 0
+    }
+  },
+  "preservation": {
+    "backendProcessUnchanged": true,
+    "existingConfigurationPreservedExceptFrontendReleasePath": true,
+    "dependencyLockUnchanged": true,
+    "databaseMigrationsApplied": false,
+    "dataImported": false,
+    "mediaChanged": false,
+    "productionUpdated": false
+  },
+  "deployment": {
+    "mode": "frontend-only",
+    "nodeVersion": "v24.22.2",
+    "healthCheck": "Loopback frontend check with staging Host header, followed by external public HTTPS verification.",
+    "rollbackOverride": "/srv/semi-e187/backups/20261229-011445-navigation-64518cd/frontend-override.conf",
+    "oldFrontendPreserved": true,
+    "initialExternalHealthProbeRestoredPreviousVersion": true,
+    "finalLoopbackAndPublicHttpsChecksPassed": true,
+    "services": {
+      "nginx": "active",
+      "semi-e187-backend": "active",
+      "semi-e187-frontend": "active",
+      "semi-e187-esign-mock": "active"
+    }
+  },
+  "productionUpdated": false
+}
