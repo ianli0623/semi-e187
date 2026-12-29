@@ -418,10 +418,16 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-.nav-submenu a:hover,
-.nav-submenu a[aria-current='page'] {
+.nav-submenu a:hover {
   color: var(--color-navy);
   background: var(--color-sky);
+}
+
+.nav-submenu a[aria-current='page'] {
+  color: var(--color-navy);
+  background: var(--color-mint);
+  box-shadow: inset 3px 0 0 var(--color-lime);
+  font-weight: 800;
 }
 
 .nav-item--active .nav-link::after {
@@ -483,12 +489,14 @@ h3 {
 }
 
 .nav-link:hover,
-.nav-link[aria-current='page'] {
+.nav-link[aria-current='page'],
+.nav-link[aria-current='location'] {
   color: var(--color-blue);
 }
 
 .nav-link:hover::after,
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current='page']::after,
+.nav-link[aria-current='location']::after {
   transform: scaleX(1);
 }
 
@@ -2801,7 +2809,8 @@ a.content-link:hover {
 }
 
 .footer-bottom nav a:hover,
-.footer-bottom nav a[aria-current='page'] {
+.footer-bottom nav a[aria-current='page'],
+.footer-bottom nav a[aria-current='location'] {
   color: var(--color-lime);
 }
 
@@ -2992,7 +3001,8 @@ a.content-link:hover {
     display: none;
   }
 
-  .nav-link[aria-current='page'] {
+  .nav-link[aria-current='page'],
+  .nav-link[aria-current='location'] {
     color: var(--color-navy);
     background: var(--color-mint);
   }

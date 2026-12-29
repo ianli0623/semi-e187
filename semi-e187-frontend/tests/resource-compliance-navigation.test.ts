@@ -7,6 +7,7 @@ import {
 } from '../app/utils/site-presentation.ts';
 
 const labels = {
+  background: '標準與背景介紹',
   domains: 'SEMI E187 四大面向',
   scheme: '驗證制度說明',
   resources: {

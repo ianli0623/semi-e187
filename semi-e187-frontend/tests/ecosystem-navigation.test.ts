@@ -9,6 +9,7 @@ import {
 } from '../app/utils/site-presentation.ts';
 
 const labels = {
+  background: '標準與背景介紹',
   domains: 'SEMI E187 四大面向',
   scheme: '驗證制度說明',
   ecosystem: {
@@ -124,7 +125,7 @@ test('single hidden child leaves the ecosystem parent and solutions destination 
     [],
     { ecosystem: remaining },
   );
-  assert.equal(items[0].path, '/ecosystem/');
+  assert.equal(items[0].path, '/ecosystem/?tab=solutions');
   assert.deepEqual(
     items[0].children?.map(({ path }) => path),
     ['/ecosystem/?tab=solutions'],

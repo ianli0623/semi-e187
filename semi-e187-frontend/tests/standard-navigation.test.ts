@@ -59,18 +59,73 @@ const page: BakeryStandardPage = {
   ],
 };
 
-test('about submenu contains only the domains and scheme destinations', () => {
+test('about submenu separates background, domains and scheme destinations', () => {
   const getLinks = Reflect.get(presentation, 'getNavigationChildLinks');
   assert.equal(typeof getLinks, 'function');
   const labels = {
+    background: '標準與背景介紹',
     domains: 'SEMI E187 四大面向',
     scheme: '驗證制度說明',
   };
   assert.deepEqual(
-    getLinks('about', labels).map(({ path }: { path: string }) => path),
-    ['/about/?section=domains', '/certification-scheme/'],
+    getLinks('about', labels).map(
+      ({ label, path }: { label: string; path: string }) => ({ label, path }),
+    ),
+    [
+      { label: labels.background, path: '/about/' },
+      { label: labels.domains, path: '/about/?section=domains' },
+      { label: labels.scheme, path: '/certification-scheme/' },
+    ],
   );
   assert.deepEqual(getLinks('resources', labels), []);
+});
+
+test('about navigation highlights only the displayed background or domains page in either language', () => {
+  for (const locale of ['zh-tw', 'en']) {
+    for (const [query, selected] of [
+      ['', 'background'],
+      ['?section=background', 'background'],
+      ['?section=domains', 'domains'],
+      ['?section=unknown', 'background'],
+      ['?section=domains&section=background', 'background'],
+    ]) {
+      for (const view of ['background', 'domains']) {
+        const destination = `/${locale}/about/${view === 'domains' ? '?section=domains' : ''}`;
+        assert.equal(
+          presentation.isNavigationChildActive(
+            destination,
+            `/${locale}/about${query}`,
+          ),
+          view === selected,
+        );
+      }
+    }
+  }
+  assert.equal(
+    presentation.getNavigationLabels((key) => `translated:${key}`).background,
+    'translated:navigation.standardBackground',
+  );
+});
+
+test('site map exposes the background page separately from the domains section', () => {
+  const links = presentation.getNavigationChildLinks('about', {
+    background: '標準與背景介紹',
+    domains: 'SEMI E187 四大面向',
+    scheme: '驗證制度說明',
+  });
+  const items = presentation.getSiteMapItems(
+    [{ id: 1, title: '認識標準', slug: 'about', path: '/about/' }],
+    '首頁',
+    '聯絡我們',
+    '',
+    null,
+    (label, destination) => `${destination}:${label}`,
+    links,
+  );
+  assert.deepEqual(
+    items[0]?.children?.map(({ description }) => description),
+    ['page:標準與背景介紹', 'section:SEMI E187 四大面向', 'page:驗證制度說明'],
+  );
 });
 
 test('background view contains only its introduction and preserves the CMS body', () => {

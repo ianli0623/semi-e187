@@ -217,6 +217,7 @@ export interface NavigationChildLink {
 }
 
 export interface NavigationChildLabels {
+  background: string;
   domains: string;
   scheme: string;
   resources?: Record<'documents' | 'technical' | 'faq', string>;
@@ -228,6 +229,7 @@ export function getNavigationLabels(
   t: (key: string) => string,
 ): NavigationChildLabels {
   return {
+    background: t('navigation.standardBackground'),
     domains: t('navigation.standardDomains'),
     scheme: t('navigation.certificationScheme'),
     resources: {
@@ -275,6 +277,11 @@ export function getNavigationChildLinks(
   if (slug !== 'about') return [];
   return [
     {
+      id: 'standard-background',
+      label: labels.background,
+      path: '/about/',
+    },
+    {
       id: 'standard-domains',
       label: labels.domains,
       path: '/about/?section=domains',
@@ -295,6 +302,19 @@ export function getVisibleNavigationChildLinks(
   const hiddenChildren = new Set(hiddenChildIds);
   return getNavigationChildLinks(slug, labels).filter(
     (child) => !hiddenChildren.has(child.id),
+  );
+}
+
+export function getNavigationItemPath(
+  item: Pick<
+    BakerySiteSettings['navigation'][number],
+    'slug' | 'hidden_child_ids'
+  >,
+  children: NavigationChildLink[] = [],
+): string {
+  return (
+    children.find((child) => !item.hidden_child_ids?.includes(child.id))
+      ?.path || (item.slug ? `/${item.slug}/` : '/')
   );
 }
 
@@ -320,6 +340,15 @@ export function isNavigationChildActive(
           )
         : getCertificationTabKey(query, current.hash, []);
     return selected === expectedTab;
+  }
+  if (/\/about\/?$/.test(expected.pathname)) {
+    const section = (url: URL) => {
+      const values = url.searchParams.getAll('section');
+      return values.length === 1 && values[0] === 'domains'
+        ? 'domains'
+        : 'background';
+    };
+    return section(expected) === section(current);
   }
   return (
     isNavigationItemActive(expected.pathname, current.pathname) &&
@@ -383,48 +412,46 @@ export function getSiteMapItems(
   sectionChildren: Record<string, NavigationChildLink[]> = {},
 ): SiteMapItem[] {
   return [
-    ...navigation.map((item) => ({
-      id: `page-${item.id}`,
-      label: getNavigationItemLabel(item, homeLabel),
-      path: item.slug ? `/${item.slug}/` : '/',
-      description: describeLink(
-        getNavigationItemLabel(item, homeLabel),
-        'page',
-      ),
-      ...(item.slug === 'about' && aboutChildren.length
-        ? {
-            children: aboutChildren.map((child) => ({
-              ...child,
-              description: describeLink(
-                child.label,
-                child.path.startsWith('/about/') ? 'section' : 'page',
-              ),
-            })),
-          }
-        : {}),
-      ...(item.slug === 'certification' && certificationTabLabels
-        ? {
-            children: (['bodies', 'labs', 'vendors'] as const).map((key) => ({
-              id: `certification-${key}`,
-              label: certificationTabLabels[key],
-              path: `/certification/?tab=${key}#${
-                key === 'vendors'
-                  ? 'certified-list'
-                  : `certification-panel-${key}`
-              }`,
-              description: describeLink(certificationTabLabels[key], 'section'),
-            })),
-          }
-        : {}),
-      ...(sectionChildren[item.slug]?.length
-        ? {
-            children: sectionChildren[item.slug]!.map((child) => ({
-              ...child,
-              description: describeLink(child.label, 'section'),
-            })),
-          }
-        : {}),
-    })),
+    ...navigation.map((item) => {
+      const children = (
+        item.slug === 'about'
+          ? aboutChildren
+          : (sectionChildren[item.slug] ??
+            (item.slug === 'certification' && certificationTabLabels
+              ? (['bodies', 'labs', 'vendors'] as const).map((key) => ({
+                  id: `certification-${key}`,
+                  label: certificationTabLabels[key],
+                  path: `/certification/?tab=${key}#${
+                    key === 'vendors'
+                      ? 'certified-list'
+                      : `certification-panel-${key}`
+                  }`,
+                }))
+              : []))
+      ).filter((child) => !item.hidden_child_ids?.includes(child.id));
+      return {
+        id: `page-${item.id}`,
+        label: getNavigationItemLabel(item, homeLabel),
+        path: getNavigationItemPath(item, children),
+        description: describeLink(
+          getNavigationItemLabel(item, homeLabel),
+          'page',
+        ),
+        ...(children.length
+          ? {
+              children: children.map((child) => ({
+                ...child,
+                description: describeLink(
+                  child.label,
+                  item.slug === 'about' && !child.path.includes('?section=')
+                    ? 'page'
+                    : 'section',
+                ),
+              })),
+            }
+          : {}),
+      };
+    }),
     ...(siteMapLabel
       ? [
           {

@@ -102,7 +102,7 @@ test('site map exposes the configured hierarchy and accessibility destinations',
       {
         id: 'page-3',
         label: '驗證與合規',
-        path: '/certification/',
+        path: '/certification/?tab=bodies#certification-panel-bodies',
         description: '前往「驗證與合規」頁面',
         children: [
           {

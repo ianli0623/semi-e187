@@ -141,6 +141,14 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
         /<ul\b[^>]*id="navigation-submenu-5"[^>]*>[\s\S]*?<\/ul>/,
       )?.[0];
       assert(submenu, 'Ecosystem submenu should be rendered');
+      const navigation = html.match(
+        /<nav\b[^>]*id="primary-navigation"[^>]*>[\s\S]*?<\/nav>/,
+      )?.[0];
+      assert(navigation);
+      assert.match(
+        navigation,
+        /<a\b(?=[^>]*class="[^"]*\bnav-link\b)(?=[^>]*href="\/en\/ecosystem\/?\?tab=cases")(?=[^>]*aria-current="location")[^>]*>/,
+      );
       const currentSubmenuLinks = (submenu.match(/<a\b[^>]*>/g) || []).filter(
         (link) =>
           /href="\/en\/ecosystem\/?\?tab=/.test(link) &&
@@ -208,7 +216,19 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
         '',
       );
       assert.match(html, /nav-item--ecosystem/);
-      assert.match(html, /href="\/en\/ecosystem\/?"/);
+      const navigation = html.match(
+        /<nav\b[^>]*id="primary-navigation"[^>]*>[\s\S]*?<\/nav>/,
+      )?.[0];
+      assert(navigation);
+      assert.match(
+        navigation,
+        /<a\b(?=[^>]*class="[^"]*\bnav-link\b)(?=[^>]*href="\/en\/ecosystem\/?\?tab=solutions")[^>]*>/,
+      );
+      const footer = html.match(
+        /<nav\b[^>]*aria-label="Footer navigation"[^>]*>[\s\S]*?<\/nav>/,
+      )?.[0];
+      assert(footer);
+      assert.match(footer, /href="\/en\/ecosystem\/?\?tab=solutions"/);
       const menu = html.match(
         /<ul\b[^>]*id="navigation-submenu-5"[^>]*>[\s\S]*?<\/ul>/,
       )?.[0];

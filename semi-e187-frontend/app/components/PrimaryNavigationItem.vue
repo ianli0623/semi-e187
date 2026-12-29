@@ -5,6 +5,7 @@ import {
   getVisibleNavigationChildLinks,
   getNavigationLabels,
   getNavigationItemLabel,
+  getNavigationItemPath,
   isNavigationChildActive,
   isNavigationItemActive,
 } from '~/utils/site-presentation';
@@ -33,6 +34,9 @@ const children = computed(() =>
     getNavigationLabels(t),
     props.item.hidden_child_ids,
   ),
+);
+const destination = computed(() =>
+  getNavigationItemPath(props.item, children.value),
 );
 const active = computed(
   () =>
@@ -129,9 +133,9 @@ onBeforeUnmount(() => {
     <div class="nav-item__row">
       <NuxtLink
         class="nav-link"
-        :to="localePath(item.slug ? `/${item.slug}/` : '/')"
+        :to="localePath(destination)"
         :aria-current="
-          isNavigationItemActive(item.path, route.path) ? 'page' : undefined
+          active ? (children.length ? 'location' : 'page') : undefined
         "
         @click="navigate"
         >{{ label }}</NuxtLink

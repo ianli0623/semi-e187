@@ -4,6 +4,11 @@ import { getLanguageLinkLang } from '~/utils/accessibility';
 import {
   getContactLinks,
   getFooterLogoPresentation,
+  getNavigationItemLabel,
+  getNavigationItemPath,
+  getNavigationLabels,
+  getVisibleNavigationChildLinks,
+  isNavigationChildActive,
   isNavigationItemActive,
   reduceNavigationOpen,
 } from '~/utils/site-presentation';
@@ -49,6 +54,34 @@ const contactLinks = computed(() =>
 );
 const footerLogo = computed(() =>
   getFooterLogoPresentation(settings.value?.footer_logo ?? null),
+);
+const footerNavigation = computed(() =>
+  (settings.value?.navigation ?? []).map((item) => {
+    const children = getVisibleNavigationChildLinks(
+      item.slug,
+      getNavigationLabels(t),
+      item.hidden_child_ids,
+    );
+    const active =
+      isNavigationItemActive(item.path, route.path) ||
+      children.some((child) =>
+        isNavigationChildActive(
+          localePath(child.path),
+          route.path,
+          item.hidden_child_ids,
+        ),
+      );
+    return {
+      id: item.id,
+      label: getNavigationItemLabel(item, t('navigation.home')),
+      path: getNavigationItemPath(item, children),
+      current: active
+        ? children.length
+          ? ('location' as const)
+          : ('page' as const)
+        : undefined,
+    };
+  }),
 );
 </script>
 
@@ -244,16 +277,12 @@ const footerLogo = computed(() =>
           </p>
           <nav :aria-label="t('navigation.footer')">
             <NuxtLink
-              v-for="item in settings?.navigation || []"
+              v-for="item in footerNavigation"
               :key="item.id"
-              :to="localePath(item.slug ? `/${item.slug}/` : '/')"
-              :aria-current="
-                isNavigationItemActive(item.path, route.path)
-                  ? 'page'
-                  : undefined
-              "
+              :to="localePath(item.path)"
+              :aria-current="item.current"
             >
-              {{ getNavigationItemLabel(item, t('navigation.home')) }}
+              {{ item.label }}
             </NuxtLink>
             <NuxtLink :to="localePath('/sitemap/')">
               {{ t('navigation.siteMap') }}
