@@ -1,0 +1,115 @@
+{
+  "status": "complete",
+  "deployed": true,
+  "frontendOnly": true,
+  "messageManagementExcluded": true,
+  "frontend-unit": 182,
+  "frontend-integration": 9,
+  "candidateHttp": {
+    "pages": 30,
+    "assets": 19,
+    "locales": {
+      "zh-tw": {
+        "casesSubmenuHidden": true,
+        "defaultTab": "solutions",
+        "directCasesPreserved": true,
+        "backgroundShortcutVerified": true
+      },
+      "en": {
+        "casesSubmenuHidden": true,
+        "defaultTab": "solutions",
+        "directCasesPreserved": true,
+        "backgroundShortcutVerified": true
+      }
+    },
+    "navigationParentsMatchFirstVisibleChildren": true,
+    "publishedApiResponsesUnchanged": true,
+    "certificateApi": true,
+    "backendLoginPassed": true,
+    "backendAssets": 14
+  },
+  "backendUnchanged": true,
+  "configUnchanged": true,
+  "adminReadOnlyVerification": {
+    "passed": true,
+    "pagesChecked": 12,
+    "staticReferences": 24,
+    "sqlMutationsBlocked": true,
+    "databaseTransactionReadOnly": true,
+    "syntheticAccountsCreated": false,
+    "scope": "lists, reports, navigation settings; edit GET excluded to prevent maintenance writes"
+  },
+  "updatedAt": "2026-12-29T01:56:35.563228+00:00",
+  "environment": "production",
+  "url": "https://e187.tw",
+  "featureCommit": "64518cdfd48e5b0c48115817d947d9fa1afe3720",
+  "baseCommit": "1e8909b3af2e30790a9f64f1f958a3a55594821f",
+  "patchId": "navigation-background-20261229",
+  "sourceFilesChanged": 4,
+  "testFilesChanged": 6,
+  "previousRelease": "/srv/semi-e187/releases/20261228-submenu-default",
+  "release": "/srv/semi-e187/releases/20261229-navigation-background",
+  "databaseMigrationsApplied": false,
+  "dataImported": false,
+  "recordedAt": "2026-12-29T01:57:16.078496+00:00",
+  "browser": {
+    "languages": ["zh-tw", "en"],
+    "mainMenuDestinationsVerified": true,
+    "backgroundShortcutVerified": true,
+    "selectedSubmenuVerified": true,
+    "mobileNavigationVerified": true,
+    "homepageDataUnchanged": true,
+    "newsRows": 3,
+    "announcementRows": 2,
+    "frontendErrorsAndWarnings": 0,
+    "backendLoginErrorsAndWarnings": 0
+  },
+  "postSwitchInternalHttpVerification": {
+    "pages": 30,
+    "assets": 19,
+    "locales": {
+      "zh-tw": {
+        "casesSubmenuHidden": true,
+        "defaultTab": "solutions",
+        "directCasesPreserved": true,
+        "backgroundShortcutVerified": true
+      },
+      "en": {
+        "casesSubmenuHidden": true,
+        "defaultTab": "solutions",
+        "directCasesPreserved": true,
+        "backgroundShortcutVerified": true
+      }
+    },
+    "navigationParentsMatchFirstVisibleChildren": true,
+    "publishedApiResponsesUnchanged": true,
+    "certificateApi": true,
+    "backendLoginPassed": true,
+    "backendAssets": 14
+  },
+  "publicVerificationMethod": "In-app browser from authorized source; existing public source-IP allowlist unchanged. The candidate and post-switch HTTP checks ran against loopback services with the e187.tw Host header.",
+  "validation": {
+    "localUnitTestsPassed": 182,
+    "productionCandidateUnitTestsPassed": 182,
+    "localIntegrationTestsPassed": 9,
+    "productionIntegrationTestsPassed": 9,
+    "typecheckPassed": true,
+    "buildPassed": true,
+    "staticPermissionsPassed": true
+  },
+  "preservation": {
+    "backendProcessUnchanged": true,
+    "backendSourceUnchanged": true,
+    "configurationUnchanged": true,
+    "publishedDataUnchanged": true,
+    "noDatabaseMigrationsOrImports": true,
+    "previousReleaseRetained": true,
+    "sudoCacheCleared": true,
+    "stagingUpdated": false
+  },
+  "auditNotes": [
+    "The read-only audit tool added the release directory to its Python import path and normalized parenthesized SELECT statements. These tool changes did not change application code.",
+    "Page-edit GET views can perform Wagtail maintenance DELETE operations. The live audit blocked them and verified 12 dashboard, list, report and navigation-setting pages under PostgreSQL read-only transaction protection. It did not perform edit saves or destructive tests on production."
+  ],
+  "uploadSha256": "ee7565830d31d29a694be02a0210d7038b89d1f33837a115e5e0d25f511b4a6c"
+}
