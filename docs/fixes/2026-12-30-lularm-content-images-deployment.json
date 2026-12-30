@@ -1,0 +1,135 @@
+{
+  "environment": "staging",
+  "site": "https://lularm.com",
+  "featureCommit": "fdead9658609c281c91c58a8df20ad3b436401a4",
+  "verifiedAt": "2026-12-30T05:16:54.056715+00:00",
+  "backendRelease": "/srv/semi-e187/releases/20261230-035019-images-fdead96",
+  "backendBaseCommit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+  "previousBackendRelease": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+  "frontendRelease": "/srv/semi-e187/releases/20261230-013351-certificates-6ff3b66/semi-e187-frontend",
+  "frontendVersionUnchanged": true,
+  "scope": {
+    "captionedImageApi": "max-1920x1920, proportionate downscaling without cropping or enlarging small originals",
+    "djangoPicture": "max-800x800 and max-1920x1920 variants, preserving original aspect ratio",
+    "runtimeFiles": [
+      "bakerydemo/base/blocks.py",
+      "bakerydemo/templates/blocks/captioned_image_block.html"
+    ],
+    "regressionTest": "bakerydemo/base/tests/test_content_images.py",
+    "otherBackendCode": "Retained staging backend base commit; only the image fix and its tests were overlaid."
+  },
+  "contentUpdate": {
+    "userAuthorized": true,
+    "pageId": 102,
+    "language": "zh-hant",
+    "path": "/zh-tw/certification-scheme",
+    "imageId": 62,
+    "newLiveRevisionId": 446,
+    "originalDimensions": [1752, 897],
+    "existingBodyBlocksRetained": 1,
+    "existingBodyUnchangedExceptAddedImage": true,
+    "otherPagesIncludingEnglishUnchanged": true,
+    "preExistingUnpublishedDraft": false
+  },
+  "validation": {
+    "githubActions": [
+      {
+        "id": 52673341197,
+        "url": "https://github.com/ianli0623/semi-e187/actions/runs/52673341197",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "test-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-client",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "stagingImageRegressionTestsPassed": 3,
+    "stagingActualImageTestPassed": true,
+    "publicImage": {
+      "status": 200,
+      "mime": "image/png",
+      "dimensions": [1752, 897],
+      "allSourcePixelsPreserved": true
+    },
+    "djangoSystemCheckPassed": true,
+    "sourceFileHashesVerified": 485,
+    "loopbackFrontendAndBackendPagesPassed": 19,
+    "staticAssets": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261230-035019-images-fdead96",
+      "staticFiles": 1045,
+      "staticDirectories": 59,
+      "httpChecked": 271,
+      "reader": "www-data",
+      "failures": []
+    },
+    "browser": {
+      "site": "https://lularm.com",
+      "path": "/zh-tw/certification-scheme",
+      "passed": true,
+      "imageLoaded": true,
+      "naturalWidth": 1752,
+      "naturalHeight": 897,
+      "renderedWidth": 958.6666870117188,
+      "renderedHeight": 490.8229370117187,
+      "aspectRatioError": 5.071011510260348e-6,
+      "imageWithinContainer": true,
+      "leftRightAndBottomContentVisuallyConfirmed": true,
+      "originalParagraphsPresent": true,
+      "consoleErrorsOrWarnings": 0,
+      "backendLoginStyled": true,
+      "backendLoginConsoleErrorsOrWarnings": 0,
+      "productionUpdated": false
+    }
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "backup": {
+    "directory": "/srv/semi-e187/backups/20261230-035019-images-fdead96",
+    "directoryMode": "0700",
+    "databaseFile": "before.dump",
+    "databaseMode": "0600",
+    "databaseBytes": 552766,
+    "databaseSha256": "59ad0618145264b266c4da52bc4ad15dfa4eb22e4eb96db8bf76af45bdb50b3e",
+    "pgRestoreListVerified": true,
+    "pageBeforeImage": "page-before-image.json",
+    "oldReleaseRetained": true
+  },
+  "deploymentNotes": [
+    "The static-resource startup guard rejected a symlinked static directory and the deployment restored the prior backend.",
+    "Copied the existing 1045 static files into the candidate as a real directory, preserved their hashes, and passed the existing startup guard and www-data access checks.",
+    "Backend restart also stops its dependent frontend. The deployment now starts the existing frontend version after backend health checks, including after rollback."
+  ],
+  "rollback": {
+    "backendTarget": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+    "steps": [
+      "Point /srv/semi-e187/app back to previousBackendRelease, then restart semi-e187-backend.",
+      "Start semi-e187-frontend after the backend is healthy; its existing service configuration and release remain unchanged.",
+      "If the separately authorized image addition must also be reverted, restore the prior published page revision identified in page-before-image.json through Wagtail history.",
+      "Verify front and backend health and static resources. No database schema rollback is required."
+    ]
+  },
+  "configurationHashesUnchanged": true,
+  "dependenciesChanged": false,
+  "databaseMigrationsRun": false,
+  "originalMediaPreserved": true,
+  "productionUpdated": false
+}
