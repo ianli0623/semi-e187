@@ -7,6 +7,7 @@ from django.http import Http404, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
+from wagtail.log_actions import log
 from wagtail.models import Site
 
 from .message_api import published_translations, serialize_translation
@@ -19,7 +20,7 @@ LANGUAGES = {"zh-hant": "中文", "en": "英文"}
 
 
 def can_manage(user, action=None):
-    actions = [action] if action else ["view", "add", "change", "publish"]
+    actions = [action] if action else ["view", "add", "change", "delete", "publish"]
     return (
         user.is_authenticated
         and user.is_active
@@ -49,6 +50,66 @@ def edition(message, language, translations):
         "live": bool(item and item.live),
         "url": reverse("message_management_edit", args=[message.pk, language]),
     }
+
+
+def message_deletion_token(message, translations):
+    return "|".join(
+        [f"{message.pk}:{message.site_id}:{message.kind}:{revision_token(message)}"]
+        + [
+            f"{item.pk}:{item.language}:{revision_token(item)}"
+            for item in sorted(translations, key=lambda item: item.language)
+        ]
+    )
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def message_delete(request, pk):
+    if not can_manage(request.user, "delete"):
+        return HttpResponseForbidden("您沒有刪除消息或公告的權限。")
+    with transaction.atomic():
+        message = get_object_or_404(BilingualNews.objects.select_for_update(), pk=pk)
+        translations = list(message.translations.select_for_update())
+        token = message_deletion_token(message, translations)
+        error, status = "", 200
+        if request.method == "POST":
+            if request.POST.get("confirm") != "yes":
+                error, status = "請先確認要刪除的內容，再重新提交。", 400
+            elif request.POST.get("deletion_token") != token:
+                error = "這筆內容已被其他操作更新，請返回清單後重新確認。"
+                status = 409
+            else:
+                kind, site_id = message.kind, message.site_id
+                for item in translations or [message]:
+                    log(
+                        instance=item.get_latest_revision_as_object(),
+                        action="wagtail.delete",
+                        user=request.user,
+                        data={"message_id": message.pk, "kind": kind},
+                    )
+                message.delete()
+                messages.success(request, f"已刪除這筆{KINDS[kind]}及其各語系內容。")
+                return redirect(
+                    reverse("message_management_index") + f"?kind={kind}&site={site_id}"
+                )
+        editions = {item.language: item for item in translations}
+        response = render(
+            request,
+            "base/messages/confirm_delete.html",
+            {
+                "page_title": f"確認刪除{KINDS[message.kind]}",
+                "kind_label": KINDS[message.kind],
+                "editions": [edition(message, code, editions) for code in LANGUAGES],
+                "has_published_content": message.live
+                or any(item.live for item in translations),
+                "deletion_token": token,
+                "error": error,
+                "back_url": reverse("message_management_index")
+                + f"?kind={message.kind}&site={message.site_id}",
+            },
+            status=status,
+        )
+        response["Cache-Control"] = "private, no-store"
+        return response
 
 
 def render_preview(request, item, language, kind):
@@ -169,6 +230,7 @@ def message_index(request):
                 "en": en,
                 "title": main.title or "未命名草稿",
                 "detail_url": primary["url"],
+                "delete_url": reverse("message_management_delete", args=[message.pk]),
                 "summary": main.summary,
                 "date": main.date,
                 "updated": updated,
@@ -196,6 +258,7 @@ def message_index(request):
             "form": form,
             "can_add": can_manage(request.user, "add"),
             "can_edit": can_manage(request.user, "change"),
+            "can_delete": can_manage(request.user, "delete"),
             "page_size": size,
             "management_enabled": SiteSettings.objects.filter(
                 site=site, message_management_enabled=True

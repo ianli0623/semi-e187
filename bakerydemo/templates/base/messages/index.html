@@ -39,7 +39,7 @@
                             <td><a href="{{ row.zh.url }}" class="message-status {% if row.zh.live %}is-live{% endif %}">{{ row.zh.status }}</a></td>
                             <td><a href="{{ row.en.url }}" class="message-status {% if row.en.live %}is-live{% endif %}">{{ row.en.status }}</a></td>
                             <td>{{ row.updated|date:"Y-m-d H:i"|default:"—" }}</td>
-                            <td><a class="button button-small button-secondary" href="{{ row.detail_url }}">{% if can_edit %}編輯{% else %}查看{% endif %}</a></td>
+                            <td><div class="message-row-actions w-inline-flex w-items-center w-gap-2 w-whitespace-nowrap"><span><a class="button button-small button-secondary" href="{{ row.detail_url }}">{% if can_edit %}編輯{% else %}查看{% endif %}</a></span>{% if can_delete %}<span><a class="button button-small serious" href="{{ row.delete_url }}">刪除</a></span>{% endif %}</div></td>
                         </tr>
                     {% empty %}<tr><td colspan="6" class="message-empty">沒有符合條件的內容；可調整篩選條件{% if can_add %}或新增{{ kind_label }}{% endif %}。</td></tr>{% endfor %}
                 </tbody>

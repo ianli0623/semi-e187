@@ -1,0 +1,33 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static wagtailadmin_tags %}
+
+{% block titletag %}{{ page_title }}{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/message-management.css' %}">{% endblock %}
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title=page_title icon="doc-full" %}
+    <div class="nice-padding message-management message-editor">
+        <p>請確認要刪除的{{ kind_label }}：</p>
+        <div class="message-table-scroll">
+            <table class="listing">
+                <thead><tr><th scope="col">語系</th><th scope="col">標題</th><th scope="col">發布狀態</th></tr></thead>
+                <tbody>
+                    {% for entry in editions %}
+                        <tr><td>{{ entry.label }}</td><td>{% if entry.item %}{{ entry.draft.title|default:"未命名草稿" }}{% else %}—{% endif %}</td><td>{{ entry.status }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="help-block help-critical">
+            <p>這會刪除整筆{{ kind_label }}，包含已建立的中英文內容、草稿與歷史版本，刪除後無法復原。</p>
+            {% if has_published_content %}<p>這筆{{ kind_label }}目前有已發布的內容，刪除後也會從前台移除。</p>{% endif %}
+            <p>其他消息、公告與已上傳的文件不受影響。</p>
+        </div>
+        {% if error %}<div class="help-block help-critical" role="alert">{{ error }}</div>{% endif %}
+        <form method="post" class="message-editor-actions">
+            {% csrf_token %}
+            <input type="hidden" name="deletion_token" value="{{ deletion_token }}">
+            <a href="{{ back_url }}" class="button button-secondary">取消</a>
+            {% if not error %}<button type="submit" name="confirm" value="yes" class="button serious">確認刪除{{ kind_label }}</button>{% endif %}
+        </form>
+    </div>
+{% endblock %}

@@ -231,7 +231,7 @@ def register_message_management_menu():
 
 @hooks.register("register_admin_urls")
 def register_message_management_urls():
-    from .message_views import message_edit, message_index
+    from .message_views import message_delete, message_edit, message_index
 
     return [
         path("messages/", message_index, name="message_management_index"),
@@ -239,6 +239,11 @@ def register_message_management_urls():
             "messages/new/<slug:kind>/<slug:language>/",
             message_edit,
             name="message_management_create",
+        ),
+        path(
+            "messages/<int:pk>/delete/",
+            message_delete,
+            name="message_management_delete",
         ),
         path(
             "messages/<int:pk>/<slug:language>/",
