@@ -1,0 +1,146 @@
+{
+  "environment": "staging",
+  "site": "https://lularm.com",
+  "deploymentCompletedAt": "2026-12-30T01:45:06.897690+00:00",
+  "verificationCompletedAt": "2026-12-30T01:51:32.804212+00:00",
+  "featureCommit": "6ff3b66e0eff6da456e3b0de223442b38a7f9988",
+  "release": "/srv/semi-e187/releases/20261230-013351-certificates-6ff3b66/semi-e187-frontend",
+  "previousFrontendRelease": "/srv/semi-e187/releases/20261229-011445-navigation-64518cd/semi-e187-frontend",
+  "scope": {
+    "apiSpecification": "semi-esign external API 1.1.0",
+    "filters": [
+      "certificate number",
+      "vendor name",
+      "equipment name or model",
+      "laboratory institution or name",
+      "certificate status",
+      "expiry date from",
+      "expiry date to"
+    ],
+    "matching": "AND across filters; either language and main or series equipment are searchable; expiry boundaries inclusive",
+    "tableColumns": [
+      "certificate number",
+      "vendor name",
+      "equipment",
+      "testing laboratory",
+      "current version",
+      "expiry date",
+      "certificate status",
+      "actions"
+    ],
+    "workflowFilterAndColumnRemoved": true,
+    "mainAndSeriesEquipmentDetails": true,
+    "upstreamStatusPreservedWithoutRecalculatingExpiry": true,
+    "legacyPendingStatusSupportedWhenPresent": true
+  },
+  "stagingData": {
+    "provider": "existing loopback mock service, updated to return API v1.1 fields",
+    "realCustomerCertificateApiContacted": false,
+    "recordCount": 5,
+    "originalIdentifiersVersionsDatesStatusesPreserved": true,
+    "bilingualExampleAndSeriesEquipmentAdded": true,
+    "providerAndKeysPreserved": true
+  },
+  "validation": {
+    "unitTestsPassed": 196,
+    "integrationTestsPassed": 9,
+    "typecheckPassed": true,
+    "productionBuildPassed": true,
+    "candidatePagesPassed": 30,
+    "publicPagesPassed": 34,
+    "frontendAssetsMimeAndHashPassed": 20,
+    "backendPublicPagesPassed": 2,
+    "backendAssetsMimePassed": 15,
+    "publishedSettingsAndHomeApisUnchanged": 4,
+    "authenticatedReadOnlyBackendPagesPassed": 24,
+    "backendAuditSqlWritesBlocked": true,
+    "browser": {
+      "passed": true,
+      "host": "lularm.com",
+      "paths": [
+        "/zh-tw/certification?tab=vendors",
+        "/en/certification?tab=vendors"
+      ],
+      "initialAndResetRecordCount": 5,
+      "combinedSevenFiltersReturnedOneRecord": true,
+      "seriesEquipmentModelSearch": "abc-08d",
+      "inclusiveEqualExpiryDateBoundary": "2027-02-28",
+      "englishTermsSearchChinesePage": true,
+      "chineseTermsSearchEnglishPage": true,
+      "mainAndSeriesEquipmentDetailsBothLanguages": true,
+      "invalidDateRangeErrorPreservesLastValidResult": true,
+      "noMatchesShowsZeroAndEmptyState": true,
+      "resetClearsAllConditionsAndError": true,
+      "refreshRestoresFiveRecords": true,
+      "missingOptionalDataRendersDash": true,
+      "workflowFieldsAbsent": true,
+      "englishTableColumnCount": 8,
+      "viewportWidth": 1265,
+      "documentWidth": 1265,
+      "tableWidth": 974.67,
+      "tableWrapperWidth": 976,
+      "consoleWarnings": 0,
+      "consoleErrors": 0,
+      "cmsDataChanged": false,
+      "checkedAt": "2026-12-30T01:51:32.804212+00:00"
+    },
+    "githubActions": [
+      {
+        "id": 52655360818,
+        "url": "https://github.com/ianli0623/semi-e187/actions/runs/52655360818",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "lint-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "test-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-client",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "backend": {
+    "release": "/srv/semi-e187/releases/20261228-071820-preview-submenu-47f44d0",
+    "commit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+    "processUnchanged": true
+  },
+  "deploymentNotes": [
+    "The first service switch detected an existing later systemd override replacing the mock WorkingDirectory and automatically restored the prior configuration.",
+    "Changed the new mock override filename to load last, revalidated the candidate, and successfully switched both frontend and mock to the same release.",
+    "Frontend and mock service release paths changed; existing private environment, API provider, keys, backend and nginx configuration were preserved."
+  ],
+  "backupDirectory": "/srv/semi-e187/backups/20261230-013351-certificates-6ff3b66",
+  "rollback": {
+    "frontendOverrideBackup": "/srv/semi-e187/backups/20261230-013351-certificates-6ff3b66/frontend-override.conf",
+    "newMockOverride": "/etc/systemd/system/semi-e187-esign-mock.service.d/99-zz-certificates-api-v1-20261230.conf",
+    "steps": [
+      "Restore frontend-override.conf from the backup directory to the existing frontend override path.",
+      "Remove only the new mock override listed above, retaining all pre-existing mock overrides.",
+      "Run systemctl daemon-reload, then restart semi-e187-esign-mock and semi-e187-frontend.",
+      "Confirm both service working directories, all five original certificate records, and public frontend assets."
+    ],
+    "oldReleasesRetained": true
+  },
+  "databaseMigrationsRun": false,
+  "dataImported": false,
+  "mediaChanged": false,
+  "dependenciesChanged": false,
+  "productionUpdated": false
+}
