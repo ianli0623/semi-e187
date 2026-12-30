@@ -596,7 +596,7 @@ class CaptionedImageBlock(BlockStylePreviewMixin, StructBlock):
 
     def get_api_representation(self, value, context=None):
         data = super().get_api_representation(value, context)
-        data["image"] = get_image_api_representation(value["image"], "fill-600x338")
+        data["image"] = get_image_api_representation(value["image"], "max-1920x1920")
         return data
 
     class Meta:
