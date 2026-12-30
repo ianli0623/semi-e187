@@ -1,0 +1,192 @@
+{
+  "status": "complete",
+  "deployed": true,
+  "backendTests": 593,
+  "backendSkipped": 5,
+  "frontend-unit": 185,
+  "frontend-integration": 9,
+  "adminPages": 114,
+  "rehearsal": {
+    "passed": true,
+    "protectedTables": 70,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 3,
+        "announcement": 2
+      },
+      "en": {
+        "news": 1,
+        "announcement": 1
+      }
+    },
+    "sourceCardsAndLegacyRowsPreserved": true,
+    "imported": {
+      "enabled": true,
+      "created_records": 7,
+      "imported_home_translations": 7,
+      "old_records_retained": 0,
+      "home_draft_translations_retained": 5
+    },
+    "idempotentImport": true
+  },
+  "messageAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "previewWithoutSaving": true,
+    "summaryLimit1000": true,
+    "independentPublication": true,
+    "draftDoesNotOverwriteLive": true,
+    "unpublishIsolation": true,
+    "revisionConflict": true,
+    "readonlyPreview": true,
+    "readonlyMutationsDenied": true,
+    "allAuditChangesRolledBack": true,
+    "simplifiedFields": true,
+    "sharedFrontendPreviewStyles": true,
+    "previewExplanationsRemoved": true
+  },
+  "candidateHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "liveData": {
+    "passed": true,
+    "protectedTables": 70,
+    "siteId": 2,
+    "publishedCounts": {
+      "zh-hant": {
+        "news": 3,
+        "announcement": 2
+      },
+      "en": {
+        "news": 1,
+        "announcement": 1
+      }
+    },
+    "sourceCardsAndLegacyRowsPreserved": true,
+    "imported": {
+      "enabled": true,
+      "created_records": 7,
+      "imported_home_translations": 7,
+      "old_records_retained": 0,
+      "home_draft_translations_retained": 5
+    },
+    "idempotentImport": true
+  },
+  "liveHttp": {
+    "passed": true,
+    "pages": 14,
+    "certificateApi": true
+  },
+  "rollbackRehearsed": true,
+  "noPrivateValuesInBuild": true,
+  "deployedAt": "2026-12-30T02:38:10.517051+00:00",
+  "completedAt": "2026-12-30T02:43:58.362246+00:00",
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active"
+  },
+  "publicStatic": {
+    "passed": true,
+    "staticFiles": 1045,
+    "staticDirectories": 59,
+    "httpChecked": 271
+  },
+  "isolatedDatabaseRemoved": true,
+  "liveAdminVerification": {
+    "passed": true,
+    "pagesChecked": 20,
+    "staticReferences": 24,
+    "sqlMutationsBlocked": true,
+    "databaseTransactionReadOnly": true,
+    "rowLocksOmittedOnlyInAudit": true,
+    "syntheticAccountsCreated": false,
+    "publishedTranslationCount": 7,
+    "simplifiedFields": true,
+    "sharedPreviewStyles": true,
+    "explanatoryBlocksRemoved": true
+  },
+  "browserVerification": {
+    "passed": true,
+    "chineseHomepageUnchanged": true,
+    "englishHomepageUnchanged": true,
+    "chineseHomepageRows": [3, 2],
+    "englishHomepageRows": [1, 1],
+    "chineseNewsMore": true,
+    "chineseAnnouncementMore": true,
+    "englishAnnouncementMore": true,
+    "dateAndTitleCombinedSearch": true,
+    "contentKeywordCombinedSearch": true,
+    "pageSize50PreservesFilters": true,
+    "clearRestoresTwoAnnouncements": true,
+    "floatingSummary": true,
+    "frontendWarningsAndErrors": 0,
+    "backendLoginWarningsAndErrors": 0,
+    "backendLoginStylesVerified": true,
+    "liveAdminGuiAuthenticated": false
+  },
+  "productionUpdated": true,
+  "stagingUpdated": false,
+  "environment": "production",
+  "url": "https://e187.tw",
+  "sourceCommit": "92fcb5072a774de23b13057ab3e2285ff8074e7b",
+  "previousRelease": "/srv/semi-e187/releases/20261229-navigation-background",
+  "release": "/srv/semi-e187/releases/20261230-message-management",
+  "sourceFilesUpdated": 32,
+  "certificateApiV11Excluded": true,
+  "configurationUnchanged": true,
+  "mediaPreserved": true,
+  "liveTestAccountsCreated": false,
+  "backupDirectory": "/srv/semi-e187/backups/20261230-message-management",
+  "initialDatabaseBackup": {
+    "database": "semie187",
+    "backup": "/srv/semi-e187/backups/20261230-message-management/production-before-message-management.dump",
+    "bytes": 927250,
+    "sha256": "0995f91fa5265bec813ccc4251ecb50874caebdb119e1b76d842dd9c343149cd",
+    "archiveListVerified": true,
+    "permissions": "0o600"
+  },
+  "recordedAt": "2026-12-30T02:47:47.288102+00:00",
+  "backups": {
+    "production-before-message-management.dump": {
+      "bytes": 927250,
+      "sha256": "0995f91fa5265bec813ccc4251ecb50874caebdb119e1b76d842dd9c343149cd",
+      "permissions": "0o600"
+    },
+    "before-rehearsal.dump": {
+      "bytes": 927250,
+      "sha256": "1e2ff5591edd01987f2c0ff3ca6b5174b47f6e0bd6b8afbb2ccdfbf9d2860101",
+      "permissions": "0o600"
+    },
+    "before-cutover.dump": {
+      "bytes": 927250,
+      "sha256": "1c3558507a841d416ae041d80bc9cb3bc35fbe688d76db8858aa9baf37026ed0",
+      "permissions": "0o600"
+    },
+    "media-before.tar.gz": {
+      "bytes": 28780508,
+      "sha256": "0d630a020a054d8c122b313511e80110253db431fe41b05c1dbbb2d7623c2738",
+      "permissions": "0o600"
+    }
+  },
+  "auditNotes": [
+    "Deployment tooling was adapted to the production database name, existing process working directories and new-file baseline before live migration.",
+    "The production host has no optional headers-more Nginx test module; 5 optional response-header tests were skipped. Existing production Nginx configuration passed nginx -t and was preserved.",
+    "Authenticated live edit and preview GETs were rendered in a PostgreSQL read-only transaction with SQL mutations denied. FOR UPDATE row locks were omitted only inside this read-only audit process; application code was unchanged.",
+    "All modifying functional tests used the restored isolated database, never live test accounts or live test publications."
+  ],
+  "backendTestsPassed": 588,
+  "optionalNginxHeaderTestsSkipped": 5,
+  "typecheckPassed": true,
+  "productionBuildPassed": true,
+  "databaseMigration": "base.0055_message_management",
+  "databaseBackupRestoredInIsolatedDatabase": true,
+  "sourceUploadArchivedAndTemporaryUploadRemoved": true,
+  "sudoCacheCleared": true,
+  "productionBrowserAuthentication": "Login page visually verified; authenticated message lists, edit and preview pages rendered server-side with SQL writes blocked.",
+  "rollbackValidation": "The previous application created model rows against the migrated isolated database in a rollback-only transaction. Previous release and all database backups retained; no live rollback was needed.",
+  "completedAtTaipei": "2026-12-30T10:43:58.362246+08:00"
+}
