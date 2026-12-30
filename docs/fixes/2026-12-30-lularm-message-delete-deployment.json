@@ -1,0 +1,257 @@
+{
+  "environment": "staging",
+  "site": "https://lularm.com",
+  "featureCommit": "87dde8cd6e2985d089b007a302349a0365c5e341",
+  "verifiedAt": "2026-12-30T07:53:34.713017+00:00",
+  "backendRelease": "/srv/semi-e187/releases/20261230-075014-message-delete-87dde8c",
+  "previousBackendRelease": "/srv/semi-e187/releases/20261230-035019-images-fdead96",
+  "backendBaseCommit": "47f44d04b3aaa12ff591fd7456acbbce2d6cd536",
+  "frontendRelease": "/srv/semi-e187/releases/20261230-013351-certificates-6ff3b66/semi-e187-frontend",
+  "frontendVersionUnchanged": true,
+  "scope": {
+    "feature": "Delete a whole message or announcement with confirmation and permission checks. Edit and Delete remain side by side with a fixed gap.",
+    "permission": "base.delete_bilingualnews",
+    "deletionScope": "The selected record and all its existing language editions, drafts and revisions.",
+    "protections": [
+      "GET and HEAD only show confirmation",
+      "POST requires CSRF, explicit confirmation and a matching revision token",
+      "Deletion is refused when either language changed after confirmation",
+      "Other rows and uploaded documents remain unchanged"
+    ],
+    "changedFiles": [
+      "bakerydemo/base/message_views.py",
+      "bakerydemo/base/wagtail_hooks.py",
+      "bakerydemo/templates/base/messages/index.html",
+      "bakerydemo/base/tests/test_message_delete.py",
+      "bakerydemo/templates/base/messages/confirm_delete.html"
+    ],
+    "preservedOtherSourceFiles": 438
+  },
+  "validation": {
+    "localDjangoTests": {
+      "total": 612,
+      "passed": 601,
+      "skipped": 11,
+      "failures": 0
+    },
+    "githubActions": [
+      {
+        "id": 52705990231,
+        "url": "https://github.com/ianli0623/semi-e187/actions/runs/52705990231",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "test-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-server",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "lint-client",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "stagingIsolatedTests": {
+      "total": 43,
+      "passed": 43,
+      "failures": 0,
+      "database": "Temporary in-memory SQLite; existing staging database not used for deletion tests"
+    },
+    "djangoSystemCheckPassed": true,
+    "migrationCheckPassed": true,
+    "authenticatedReadOnlyLiveChecks": {
+      "passed": true,
+      "authenticatedLists": {
+        "news": {
+          "listStatus": 200,
+          "actionPairs": 7,
+          "alignedUtilityClasses": true,
+          "confirmationStatus": 200,
+          "deletePostSent": false
+        },
+        "announcement": {
+          "listStatus": 200,
+          "actionPairs": 1,
+          "alignedUtilityClasses": true,
+          "confirmationStatus": 200,
+          "deletePostSent": false
+        }
+      },
+      "publicApis": {
+        "zh-hant:news": {
+          "status": 200,
+          "totalCount": 6
+        },
+        "zh-hant:announcement": {
+          "status": 200,
+          "totalCount": 1
+        },
+        "en:news": {
+          "status": 200,
+          "totalCount": 2
+        },
+        "en:announcement": {
+          "status": 200,
+          "totalCount": 0
+        }
+      },
+      "existingRecordsUnchanged": true,
+      "existingUserLastLoginUnchanged": true,
+      "temporarySessionRemoved": true,
+      "actualContentDeleted": false,
+      "verifiedAt": "2026-12-30T07:53:34.713017+00:00",
+      "productionUpdated": false
+    },
+    "frontendAndBackendHttpChecks": [
+      {
+        "path": "/zh-tw/",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/certification-scheme",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/about",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/resources",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/certification",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/ecosystem",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/news",
+        "status": 200
+      },
+      {
+        "path": "/zh-tw/sitemap",
+        "status": 200
+      },
+      {
+        "path": "/en/",
+        "status": 200
+      },
+      {
+        "path": "/en/certification-scheme",
+        "status": 200
+      },
+      {
+        "path": "/en/about",
+        "status": 200
+      },
+      {
+        "path": "/en/resources",
+        "status": 200
+      },
+      {
+        "path": "/en/certification",
+        "status": 200
+      },
+      {
+        "path": "/en/ecosystem",
+        "status": 200
+      },
+      {
+        "path": "/en/news",
+        "status": 200
+      },
+      {
+        "path": "/en/sitemap",
+        "status": 200
+      },
+      {
+        "path": "/admin/login/",
+        "status": 200
+      },
+      {
+        "path": "/api/site-settings/?locale=zh-hant",
+        "status": 200
+      },
+      {
+        "path": "/api/site-settings/?locale=en",
+        "status": 200
+      }
+    ],
+    "staticAssets": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261230-075014-message-delete-87dde8c",
+      "staticFiles": 1045,
+      "staticDirectories": 59,
+      "httpChecked": 271,
+      "reader": "www-data",
+      "failures": []
+    },
+    "browser": {
+      "site": "https://lularm.com",
+      "homeNewsAndAnnouncementSectionsPresent": true,
+      "newsMoreListRendered": true,
+      "announcementMoreListRendered": true,
+      "backendLoginStyled": true,
+      "consoleErrorsOrWarnings": 0,
+      "authenticatedAdminListsCheckedBy": "Server-side Django test client using a temporary session for an existing authorized account; no deletion POST sent",
+      "buttonAlignment": "Local browser verified same top position and 8px gap for both tabs; deployed templates and core CSS verified unchanged by hash and live HTML checks"
+    }
+  },
+  "existingData": {
+    "before": {
+      "contentSha256": "5405c27fdd8cf40281f891bdfca376157a72135c8457201c9118e4fc2f80618a",
+      "originalMediaSha256": "16bf0800ab7604e10f2d66fa4702d271e69d18475743b0f6e5ce65fa844a6b98",
+      "messages": 8,
+      "translations": 9,
+      "originalMediaFiles": 6
+    },
+    "after": {
+      "contentSha256": "5405c27fdd8cf40281f891bdfca376157a72135c8457201c9118e4fc2f80618a",
+      "originalMediaSha256": "16bf0800ab7604e10f2d66fa4702d271e69d18475743b0f6e5ce65fa844a6b98",
+      "messages": 8,
+      "translations": 9,
+      "originalMediaFiles": 6
+    },
+    "contentAndOriginalMediaUnchanged": true,
+    "actualContentDeletedDuringVerification": false
+  },
+  "backup": {
+    "directory": "/srv/semi-e187/backups/20261230-075014-message-delete-87dde8c",
+    "directoryMode": "0700",
+    "databaseFile": "before.dump",
+    "databaseMode": "0600",
+    "databaseBytes": 554074,
+    "databaseSha256": "3063a7481727711671833760ddee35568c482d3a1b4d6ae148a9675430071308",
+    "pgRestoreListVerified": true,
+    "oldReleaseRetained": true
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "configurationHashesUnchanged": true,
+  "dependenciesChanged": false,
+  "databaseMigrationsRun": false,
+  "productionUpdated": false,
+  "rollback": {
+    "backendTarget": "/srv/semi-e187/releases/20261230-035019-images-fdead96",
+    "steps": [
+      "Point /srv/semi-e187/app back to previousBackendRelease and restart semi-e187-backend.",
+      "After backend health succeeds, start semi-e187-frontend; its release and service configuration are unchanged.",
+      "Verify both language sites, admin login, public message APIs and static assets. No database schema rollback is required."
+    ]
+  }
+}
