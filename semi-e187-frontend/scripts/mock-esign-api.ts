@@ -59,7 +59,38 @@ const successData = [
     status: 'REVOKED',
     expiresAt: '2027-04-30',
   },
-];
+].map((record) => ({
+  ...record,
+  vendorName: null,
+  laboratory: null,
+  mainEquipment: null,
+  seriesEquipments: [],
+  ...(record.status === 'VALID'
+    ? {
+        vendorName: {
+          zh: '範例工業股份有限公司',
+          en: 'Example Industrial Co., Ltd.',
+        },
+        laboratory: {
+          institution: {
+            zh: '範例檢測機構',
+            en: 'Example Testing Institution',
+          },
+          name: { zh: '資訊安全實驗室', en: 'Cybersecurity Laboratory' },
+        },
+        mainEquipment: {
+          name: { zh: '12吋晶圓壓模機', en: '12-inch Wafer Laminator' },
+          model: { zh: 'ABC-12D', en: 'ABC-12D' },
+        },
+        seriesEquipments: [
+          {
+            name: { zh: '8吋晶圓壓模機', en: '8-inch Wafer Laminator' },
+            model: { zh: 'ABC-08D', en: 'ABC-08D' },
+          },
+        ],
+      }
+    : {}),
+}));
 
 const scenarios = new Set<MockScenario>([
   'success',

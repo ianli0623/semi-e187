@@ -30,43 +30,63 @@ test('success response matches the external certificate contract and all statuse
 
   assert.equal(response.statusCode, 200);
   assert.equal(response.delayMs, 0);
-  assert.deepEqual(response.body, {
-    success: true,
-    code: 200,
-    message: 'OK',
-    data: [
-      {
-        certificateNo: 'LOCAL-PENDING-001',
-        currentVersionNo: 'V1',
-        status: 'PENDING',
-        expiresAt: '2027-01-31',
-      },
-      {
-        certificateNo: 'LOCAL-VALID-001',
-        currentVersionNo: 'V2',
-        status: 'VALID',
-        expiresAt: '2027-02-28',
-      },
-      {
-        certificateNo: 'LOCAL-EXPIRED-001',
-        currentVersionNo: 'V5',
-        status: 'EXPIRED',
-        expiresAt: '2026-01-31',
-      },
-      {
-        certificateNo: 'LOCAL-SUSPENDED-001',
-        currentVersionNo: 'V3',
-        status: 'SUSPENDED',
-        expiresAt: '2027-03-31',
-      },
-      {
-        certificateNo: 'LOCAL-REVOKED-001',
-        currentVersionNo: 'V4',
-        status: 'REVOKED',
-        expiresAt: '2027-04-30',
-      },
-    ],
+  const body = response.body as { data: Array<Record<string, unknown>> };
+  assert.deepEqual(
+    {
+      ...body,
+      data: body.data.map(
+        ({ certificateNo, currentVersionNo, status, expiresAt }) => ({
+          certificateNo,
+          currentVersionNo,
+          status,
+          expiresAt,
+        }),
+      ),
+    },
+    {
+      success: true,
+      code: 200,
+      message: 'OK',
+      data: [
+        {
+          certificateNo: 'LOCAL-PENDING-001',
+          currentVersionNo: 'V1',
+          status: 'PENDING',
+          expiresAt: '2027-01-31',
+        },
+        {
+          certificateNo: 'LOCAL-VALID-001',
+          currentVersionNo: 'V2',
+          status: 'VALID',
+          expiresAt: '2027-02-28',
+        },
+        {
+          certificateNo: 'LOCAL-EXPIRED-001',
+          currentVersionNo: 'V5',
+          status: 'EXPIRED',
+          expiresAt: '2026-01-31',
+        },
+        {
+          certificateNo: 'LOCAL-SUSPENDED-001',
+          currentVersionNo: 'V3',
+          status: 'SUSPENDED',
+          expiresAt: '2027-03-31',
+        },
+        {
+          certificateNo: 'LOCAL-REVOKED-001',
+          currentVersionNo: 'V4',
+          status: 'REVOKED',
+          expiresAt: '2027-04-30',
+        },
+      ],
+    },
+  );
+  assert.deepEqual(body.data[1]?.vendorName, {
+    zh: '範例工業股份有限公司',
+    en: 'Example Industrial Co., Ltd.',
   });
+  assert.deepEqual(body.data[0]?.seriesEquipments, []);
+  assert.equal(body.data[0]?.mainEquipment, null);
 });
 
 test('missing or incorrect API keys return 401 without echoing credentials', () => {

@@ -723,9 +723,7 @@ h3 {
   display: grid;
   margin-top: clamp(2rem, 5vw, 3.5rem);
   padding: 1.25rem;
-  grid-template-columns:
-    minmax(15rem, 1.35fr) repeat(2, minmax(12rem, 0.8fr))
-    auto;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
   gap: 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
@@ -738,14 +736,16 @@ h3 {
   gap: 0.45rem;
 }
 
-.registry-filter label {
+.registry-filter label,
+.registry-date-range legend {
   color: var(--color-navy);
   font-size: 0.78rem;
   font-weight: 850;
 }
 
 .registry-filter input,
-.registry-filter select {
+.registry-filter select,
+.registry-date-fields input {
   width: 100%;
   min-height: 3rem;
   padding: 0.7rem 0.85rem;
@@ -756,10 +756,51 @@ h3 {
   font: inherit;
 }
 
+.registry-date-range {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-column: span 2;
+  border: 0;
+}
+
+.registry-date-range legend {
+  margin-bottom: 0.45rem;
+}
+
+.registry-date-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.registry-date-fields input {
+  min-width: 0;
+}
+
+.registry-filter-error {
+  margin: 0;
+  grid-column: 1 / -1;
+  color: #a52c27;
+}
+
 .registry-filter-actions {
   display: flex;
   align-items: flex-end;
   gap: 0.65rem;
+  grid-column: span 3;
+}
+
+.registry-refresh {
+  margin-left: auto;
+}
+
+.registry-secondary {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 400;
 }
 
 .registry-filter-actions .button {
@@ -802,7 +843,7 @@ h3 {
 
 .registry-table th,
 .registry-table td {
-  padding: 1rem 1.15rem;
+  padding: 1rem 0.85rem;
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
   font-size: 0.88rem;
@@ -852,9 +893,7 @@ h3 {
   background: currentcolor;
 }
 
-.registry-status--certificate,
-.registry-status--processing,
-.registry-status--pendingAssignment {
+.registry-status--certificate {
   color: #4851a8;
   background: #eef0ff;
 }
@@ -863,10 +902,24 @@ h3 {
   white-space: normal;
 }
 
-.registry-status--failed,
-.registry-status--none {
+.registry-status--expired {
   color: #56616a;
   background: #f1f3f4;
+}
+
+.registry-status--valid {
+  color: #2f7048;
+  background: #edf6ec;
+}
+
+.registry-status--suspended {
+  color: #805100;
+  background: #fff3d7;
+}
+
+.registry-status--revoked {
+  color: #a52c27;
+  background: #fff0ee;
 }
 
 .registry-view-button {
@@ -921,7 +974,7 @@ h3 {
 .registry-detail__grid {
   display: grid;
   margin: 1.5rem 0 0;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
 }
@@ -930,6 +983,20 @@ h3 {
   min-width: 0;
   padding: 1rem;
   border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.registry-detail__series {
+  grid-column: 1 / -1;
+}
+
+.registry-device-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.registry-device-list li + li {
+  margin-top: 0.75rem;
 }
 
 .registry-detail__grid > div:last-child {
@@ -2915,6 +2982,7 @@ a.content-link:hover {
   }
 
   .registry-filter--search,
+  .registry-date-range,
   .registry-filter-actions {
     grid-column: 1 / -1;
   }
@@ -3153,6 +3221,7 @@ a.content-link:hover {
   }
 
   .registry-filter--search,
+  .registry-date-range,
   .registry-filter-actions {
     grid-column: auto;
   }
@@ -3160,6 +3229,10 @@ a.content-link:hover {
   .registry-filter-actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .registry-refresh {
+    margin-left: 0;
   }
 
   .registry-detail__grid {

@@ -1,7 +1,11 @@
 import type {
+  CertificateEquipment,
+  CertificateLaboratory,
+  CertificateLocalizedText,
   CertificateRegistryRecord,
   CertificateStatus,
 } from '../../shared/types/esign.ts';
+import { isCertificateDate } from '../../app/utils/certificate-date.ts';
 
 const statusMap: Record<string, CertificateStatus> = {
   PENDING: 'pending',
@@ -19,12 +23,32 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function isDateString(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
-}
-
 function invalidPayload(): Error {
   return new Error('電子證書 API 回傳格式不正確。');
+}
+
+function localizedText(value: unknown): CertificateLocalizedText {
+  if (
+    !isRecord(value) ||
+    typeof value.zh !== 'string' ||
+    typeof value.en !== 'string'
+  ) {
+    throw invalidPayload();
+  }
+  return { zh: value.zh, en: value.en };
+}
+
+function equipment(value: unknown): CertificateEquipment {
+  if (!isRecord(value)) throw invalidPayload();
+  return { name: localizedText(value.name), model: localizedText(value.model) };
+}
+
+function laboratory(value: unknown): CertificateLaboratory {
+  if (!isRecord(value)) throw invalidPayload();
+  return {
+    institution: localizedText(value.institution),
+    name: localizedText(value.name),
+  };
 }
 
 export function normalizeESignBaseUrl(value: string): string {
@@ -66,7 +90,15 @@ export function toCertificateRegistryRecords(
       !isNonEmptyString(item.certificateNo) ||
       !isNonEmptyString(item.currentVersionNo) ||
       !status ||
-      !isDateString(item.expiresAt)
+      !isCertificateDate(item.expiresAt)
+    ) {
+      throw invalidPayload();
+    }
+
+    // Missing v1.1 fields are tolerated for servers still returning v1.0.
+    if (
+      item.seriesEquipments !== undefined &&
+      !Array.isArray(item.seriesEquipments)
     ) {
       throw invalidPayload();
     }
@@ -74,10 +106,14 @@ export function toCertificateRegistryRecords(
     return {
       certificateNumber: item.certificateNo,
       currentVersion: item.currentVersionNo,
-      issuedOn: '-',
       expiresOn: item.expiresAt,
       certificateStatus: status,
-      workflowStatus: 'none',
+      vendorName:
+        item.vendorName == null ? null : localizedText(item.vendorName),
+      laboratory: item.laboratory == null ? null : laboratory(item.laboratory),
+      mainEquipment:
+        item.mainEquipment == null ? null : equipment(item.mainEquipment),
+      seriesEquipments: (item.seriesEquipments ?? []).map(equipment),
     };
   });
 }

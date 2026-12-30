@@ -6,10 +6,40 @@ import test from 'node:test';
 
 test('certification embeds registry controls without blocking any tab on the certificate API', async () => {
   let registryRequests = 0;
+  let registryResponds = false;
   const cms = createServer((request, response) => {
     const url = new URL(request.url!, 'http://cms.test');
     if (url.pathname === '/api/v1/external/certificates') {
       registryRequests += 1;
+      if (registryResponds) {
+        assert.equal(request.headers['x-api-key'], 'local-integration-test');
+        response.setHeader('Content-Type', 'application/json');
+        response.end(
+          JSON.stringify({
+            success: true,
+            code: 200,
+            message: 'OK',
+            data: [
+              {
+                certificateNo: 'INTEGRATION-001',
+                currentVersionNo: 'V2',
+                status: 'VALID',
+                expiresAt: '2029-12-31',
+                vendorName: { zh: '範例廠商', en: 'Example Vendor' },
+                laboratory: {
+                  institution: { zh: '範例機構', en: 'Example Institution' },
+                  name: { zh: '檢測實驗室', en: 'Testing Laboratory' },
+                },
+                mainEquipment: {
+                  name: { zh: '晶圓設備', en: 'Wafer Equipment' },
+                  model: { zh: 'WF-100', en: 'WF-100' },
+                },
+                seriesEquipments: [],
+              },
+            ],
+          }),
+        );
+      }
       return; // An unresponsive certificate service must not hold up SSR.
     }
     response.setHeader('Content-Type', 'application/json');
@@ -185,6 +215,19 @@ test('certification embeds registry controls without blocking any tab on the cer
           html.includes('id="registry-query"'),
           'Vendor tab must embed registry search controls',
         );
+        for (const field of [
+          'vendor-query',
+          'equipment-query',
+          'laboratory-query',
+          'expires-from',
+          'expires-to',
+        ]) {
+          assert.match(markup, new RegExp(`id="registry-${field}"`));
+        }
+        assert.doesNotMatch(
+          markup,
+          /Workflow status|registry-workflow-status|Issue date/,
+        );
         assert(
           html.includes('Loading certificate records…'),
           'Deferred registry must render its loading state',
@@ -204,6 +247,48 @@ test('certification embeds registry controls without blocking any tab on the cer
       registryRequests,
       0,
       'SSR must not request the deferred certificate service',
+    );
+    registryResponds = true;
+    const certificateResponse = await fetch(
+      `${origin}/api/esign/certificates`,
+      { signal: AbortSignal.timeout(5_000) },
+    );
+    assert.equal(certificateResponse.status, 200);
+    const certificateBody = await certificateResponse.text();
+    assert.doesNotMatch(
+      certificateBody,
+      /local-integration-test|workflowStatus|issuedOn/,
+    );
+    const certificates = JSON.parse(certificateBody);
+    assert.deepEqual(certificates.data[0].vendorName, {
+      zh: '範例廠商',
+      en: 'Example Vendor',
+    });
+    assert.equal(certificates.data[0].mainEquipment.model.en, 'WF-100');
+    const fullPage = await fetch(`${origin}/en/compliance-registry`, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    assert.equal(fullPage.status, 200);
+    const registryHtml = await fullPage.text();
+    const registryMarkup = registryHtml
+      .slice(registryHtml.indexOf('<body'))
+      .split('<script')[0];
+    for (const value of [
+      'INTEGRATION-001',
+      'Example Vendor',
+      'Wafer Equipment',
+      'WF-100',
+      'Example Institution',
+      'Testing Laboratory',
+      '2029-12-31',
+    ])
+      assert.ok(
+        registryMarkup.includes(value),
+        `Missing certificate data: ${value}`,
+      );
+    assert.doesNotMatch(
+      registryMarkup,
+      /Workflow status|Issue date|registry-workflow-status/,
     );
   } finally {
     server.kill();

@@ -114,11 +114,25 @@
   "complianceRegistry": {
     "eyebrow": "SEMI E187 COMPLIANCE",
     "title": "證書管理",
-    "introduction": "查詢及管理 E187 電子證書、版本與處理狀態。",
+    "introduction": "查詢 E187 電子證書、廠商、設備及證書狀態。",
     "searchLabel": "證書號碼",
     "searchPlaceholder": "搜尋證書號碼",
     "certificateStatusLabel": "證書狀態",
-    "workflowStatusLabel": "作業進度",
+    "vendorPlaceholder": "中文或英文",
+    "equipmentPlaceholder": "名稱或型號／類別",
+    "laboratoryPlaceholder": "機構或實驗室名稱",
+    "expiryRange": "到期日期",
+    "expiresFrom": "到期日起日",
+    "expiresTo": "到期日迄日",
+    "rangeTo": "至",
+    "refresh": "重新整理",
+    "mainEquipment": "主要設備",
+    "seriesEquipments": "系列設備",
+    "seriesEquipmentCount": "另有 {count} 台系列設備",
+    "filterErrors": {
+      "invalidDate": "請輸入有效的到期日期。",
+      "invalidRange": "到期日起日不可晚於迄日。"
+    },
     "allStatuses": "全部狀態",
     "query": "查詢",
     "reset": "重設",
@@ -135,24 +149,26 @@
     "columns": {
       "number": "證書號碼",
       "version": "目前版本",
-      "issuedOn": "發證日",
+      "vendor": "廠商名稱",
+      "equipment": "設備",
+      "laboratory": "檢測實驗室",
       "expiresOn": "到期日",
       "certificateStatus": "證書狀態",
-      "workflowStatus": "作業進度",
       "actions": "操作"
     },
     "certificateStatuses": {
       "pending": "待處理",
+      "valid": "有效",
+      "expired": "已到期",
+      "suspended": "已暫停",
+      "revoked": "已撤銷"
+    },
+    "certificateStatusDescriptions": {
+      "pending": "待處理",
       "valid": "證書有效，且尚未到期",
       "expired": "證書已超過有效期限",
       "suspended": "證書已暫停使用",
-      "revoked": "證書已作廢，無法再使用"
-    },
-    "workflowStatuses": {
-      "processing": "文件處理中",
-      "failed": "處理失敗",
-      "none": "-",
-      "pendingAssignment": "待身分確認"
+      "revoked": "證書已撤銷，無法再使用"
     }
   },
   "contact": {

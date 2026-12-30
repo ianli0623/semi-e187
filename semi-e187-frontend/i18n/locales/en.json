@@ -114,11 +114,25 @@
   "complianceRegistry": {
     "eyebrow": "SEMI E187 COMPLIANCE",
     "title": "Certificate Management",
-    "introduction": "Search and manage E187 electronic certificates, versions, and processing status.",
+    "introduction": "Search E187 electronic certificates, vendors, equipment, and certificate status.",
     "searchLabel": "Certificate number",
     "searchPlaceholder": "Search certificate number",
     "certificateStatusLabel": "Certificate status",
-    "workflowStatusLabel": "Workflow status",
+    "vendorPlaceholder": "Chinese or English name",
+    "equipmentPlaceholder": "Name or model / category",
+    "laboratoryPlaceholder": "Institution or laboratory name",
+    "expiryRange": "Expiry date range",
+    "expiresFrom": "Expiry date from",
+    "expiresTo": "Expiry date to",
+    "rangeTo": "to",
+    "refresh": "Refresh",
+    "mainEquipment": "Main equipment",
+    "seriesEquipments": "Series equipment",
+    "seriesEquipmentCount": "Series equipment: {count}",
+    "filterErrors": {
+      "invalidDate": "Enter a valid expiry date.",
+      "invalidRange": "The expiry start date must not be after the end date."
+    },
     "allStatuses": "All statuses",
     "query": "Search",
     "reset": "Reset",
@@ -135,24 +149,26 @@
     "columns": {
       "number": "Certificate number",
       "version": "Current version",
-      "issuedOn": "Issue date",
+      "vendor": "Vendor name",
+      "equipment": "Equipment",
+      "laboratory": "Testing laboratory",
       "expiresOn": "Expiry date",
       "certificateStatus": "Certificate status",
-      "workflowStatus": "Workflow status",
       "actions": "Actions"
     },
     "certificateStatuses": {
+      "pending": "Pending",
+      "valid": "Valid",
+      "expired": "Expired",
+      "suspended": "Suspended",
+      "revoked": "Revoked"
+    },
+    "certificateStatusDescriptions": {
       "pending": "Pending",
       "valid": "Certificate is valid and has not expired",
       "expired": "Certificate has passed its expiry date",
       "suspended": "Certificate use is suspended",
       "revoked": "Certificate has been revoked and can no longer be used"
-    },
-    "workflowStatuses": {
-      "processing": "Document processing",
-      "failed": "Processing failed",
-      "none": "-",
-      "pendingAssignment": "Identity confirmation pending"
     }
   },
   "contact": {

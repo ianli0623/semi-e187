@@ -5,19 +5,28 @@ import type {
   CertificateStatus,
 } from '#shared/types/esign';
 import type { ComplianceRegistryFilters } from '~/utils/compliance-registry';
-import { filterComplianceRegistryRecords } from '~/utils/compliance-registry';
+import {
+  filterComplianceRegistryRecords,
+  getCertificateFilterError,
+  getCertificateText,
+} from '~/utils/compliance-registry';
 
 const props = withDefaults(defineProps<{ deferred?: boolean }>(), {
   deferred: false,
 });
-const { t } = useI18n();
-
-const queryInput = ref('');
-const certificateStatusInput = ref<CertificateStatus | ''>('');
-const filters = ref<ComplianceRegistryFilters>({
+const { t, locale } = useI18n();
+const blankFilters: ComplianceRegistryFilters = {
   query: '',
+  vendorQuery: '',
+  equipmentQuery: '',
+  laboratoryQuery: '',
   certificateStatus: '',
-});
+  expiresFrom: '',
+  expiresTo: '',
+};
+const form = reactive({ ...blankFilters });
+const filters = ref({ ...blankFilters });
+const filterError = ref<ReturnType<typeof getCertificateFilterError>>(null);
 const selectedRecord = ref<CertificateRegistryRecord | null>(null);
 const detailPanel = ref<HTMLElement | null>(null);
 const {
@@ -36,15 +45,23 @@ const isLoading = computed(
     certificateLoadStatus.value === 'idle' ||
     certificateLoadStatus.value === 'pending',
 );
-
 const certificateRecords = computed(
   () => certificateResponse.value?.data ?? [],
 );
-
+const statusOptions = computed<CertificateStatus[]>(() => [
+  ...(certificateRecords.value.some(
+    (record) => record.certificateStatus === 'pending',
+  )
+    ? ['pending' as const]
+    : []),
+  'valid',
+  'expired',
+  'suspended',
+  'revoked',
+]);
 const filteredRecords = computed(() =>
   filterComplianceRegistryRecords(certificateRecords.value, filters.value),
 );
-
 const loadErrorMessage = computed(() =>
   certificateLoadError.value?.statusCode === 500
     ? t('complianceRegistry.configurationError')
@@ -52,28 +69,21 @@ const loadErrorMessage = computed(() =>
 );
 
 function applyFilters() {
-  filters.value = {
-    query: queryInput.value,
-    certificateStatus: certificateStatusInput.value,
-  };
+  filterError.value = getCertificateFilterError(form);
+  if (filterError.value) return;
+  filters.value = { ...form };
   selectedRecord.value = null;
 }
-
 function resetFilters() {
-  queryInput.value = '';
-  certificateStatusInput.value = '';
-  filters.value = {
-    query: '',
-    certificateStatus: '',
-  };
+  Object.assign(form, blankFilters);
+  filters.value = { ...blankFilters };
+  filterError.value = null;
   selectedRecord.value = null;
 }
-
 async function retryLoad() {
   selectedRecord.value = null;
   await refreshCertificates();
 }
-
 async function showDetails(record: CertificateRegistryRecord) {
   selectedRecord.value = record;
   await nextTick();
@@ -85,54 +95,93 @@ async function showDetails(record: CertificateRegistryRecord) {
   <div class="registry-content">
     <form class="registry-filters" @submit.prevent="applyFilters">
       <div class="registry-filter registry-filter--search">
-        <label for="registry-query">
-          {{ t('complianceRegistry.searchLabel') }}
-        </label>
+        <label for="registry-query">{{
+          t('complianceRegistry.searchLabel')
+        }}</label>
         <input
           id="registry-query"
-          v-model="queryInput"
+          v-model="form.query"
           type="search"
           :placeholder="t('complianceRegistry.searchPlaceholder')"
           autocomplete="off"
         />
       </div>
-
       <div class="registry-filter">
-        <label for="registry-certificate-status">
-          {{ t('complianceRegistry.certificateStatusLabel') }}
-        </label>
+        <label for="registry-vendor-query">{{
+          t('complianceRegistry.columns.vendor')
+        }}</label>
+        <input
+          id="registry-vendor-query"
+          v-model="form.vendorQuery"
+          type="search"
+          :placeholder="t('complianceRegistry.vendorPlaceholder')"
+          autocomplete="off"
+        />
+      </div>
+      <div class="registry-filter">
+        <label for="registry-equipment-query">{{
+          t('complianceRegistry.columns.equipment')
+        }}</label>
+        <input
+          id="registry-equipment-query"
+          v-model="form.equipmentQuery"
+          type="search"
+          :placeholder="t('complianceRegistry.equipmentPlaceholder')"
+          autocomplete="off"
+        />
+      </div>
+      <div class="registry-filter">
+        <label for="registry-laboratory-query">{{
+          t('complianceRegistry.columns.laboratory')
+        }}</label>
+        <input
+          id="registry-laboratory-query"
+          v-model="form.laboratoryQuery"
+          type="search"
+          :placeholder="t('complianceRegistry.laboratoryPlaceholder')"
+          autocomplete="off"
+        />
+      </div>
+      <div class="registry-filter">
+        <label for="registry-certificate-status">{{
+          t('complianceRegistry.certificateStatusLabel')
+        }}</label>
         <select
           id="registry-certificate-status"
-          v-model="certificateStatusInput"
+          v-model="form.certificateStatus"
         >
           <option value="">{{ t('complianceRegistry.allStatuses') }}</option>
-          <option value="pending">
-            {{ t('complianceRegistry.certificateStatuses.pending') }}
-          </option>
-          <option value="valid">
-            {{ t('complianceRegistry.certificateStatuses.valid') }}
-          </option>
-          <option value="expired">
-            {{ t('complianceRegistry.certificateStatuses.expired') }}
-          </option>
-          <option value="suspended">
-            {{ t('complianceRegistry.certificateStatuses.suspended') }}
-          </option>
-          <option value="revoked">
-            {{ t('complianceRegistry.certificateStatuses.revoked') }}
+          <option v-for="status in statusOptions" :key="status" :value="status">
+            {{ t(`complianceRegistry.certificateStatuses.${status}`) }}
           </option>
         </select>
       </div>
-
-      <div class="registry-filter">
-        <label for="registry-workflow-status">
-          {{ t('complianceRegistry.workflowStatusLabel') }}
-        </label>
-        <select id="registry-workflow-status" disabled>
-          <option value="">{{ t('complianceRegistry.allStatuses') }}</option>
-        </select>
-      </div>
-
+      <fieldset class="registry-date-range">
+        <legend>{{ t('complianceRegistry.expiryRange') }}</legend>
+        <div class="registry-date-fields">
+          <label class="visually-hidden" for="registry-expires-from">{{
+            t('complianceRegistry.expiresFrom')
+          }}</label>
+          <input
+            id="registry-expires-from"
+            v-model="form.expiresFrom"
+            type="date"
+            :aria-invalid="filterError ? true : undefined"
+            :aria-describedby="filterError ? 'registry-date-error' : undefined"
+          />
+          <span aria-hidden="true">{{ t('complianceRegistry.rangeTo') }}</span>
+          <label class="visually-hidden" for="registry-expires-to">{{
+            t('complianceRegistry.expiresTo')
+          }}</label>
+          <input
+            id="registry-expires-to"
+            v-model="form.expiresTo"
+            type="date"
+            :aria-invalid="filterError ? true : undefined"
+            :aria-describedby="filterError ? 'registry-date-error' : undefined"
+          />
+        </div>
+      </fieldset>
       <div class="registry-filter-actions">
         <button class="button button-dark" type="submit">
           {{ t('complianceRegistry.query') }}
@@ -144,15 +193,28 @@ async function showDetails(record: CertificateRegistryRecord) {
         >
           {{ t('complianceRegistry.reset') }}
         </button>
+        <button
+          class="button button-secondary registry-refresh"
+          type="button"
+          :disabled="isLoading"
+          @click="retryLoad"
+        >
+          {{ t('complianceRegistry.refresh') }}
+        </button>
       </div>
+      <p
+        v-if="filterError"
+        id="registry-date-error"
+        class="registry-filter-error"
+        role="alert"
+      >
+        {{ t(`complianceRegistry.filterErrors.${filterError}`) }}
+      </p>
     </form>
 
     <div v-if="isLoading" class="state-panel" role="status" aria-live="polite">
-      <div>
-        <strong>{{ t('complianceRegistry.loading') }}</strong>
-      </div>
+      <strong>{{ t('complianceRegistry.loading') }}</strong>
     </div>
-
     <div
       v-else-if="certificateLoadError"
       class="state-panel state-error"
@@ -166,13 +228,8 @@ async function showDetails(record: CertificateRegistryRecord) {
         {{ t('status.retry') }}
       </button>
     </div>
-
     <p v-else class="registry-result-count" role="status" aria-live="polite">
-      {{
-        t('complianceRegistry.results', {
-          count: filteredRecords.length,
-        })
-      }}
+      {{ t('complianceRegistry.results', { count: filteredRecords.length }) }}
     </p>
 
     <div
@@ -188,14 +245,15 @@ async function showDetails(record: CertificateRegistryRecord) {
         <thead>
           <tr>
             <th scope="col">{{ t('complianceRegistry.columns.number') }}</th>
+            <th scope="col">{{ t('complianceRegistry.columns.vendor') }}</th>
+            <th scope="col">{{ t('complianceRegistry.columns.equipment') }}</th>
+            <th scope="col">
+              {{ t('complianceRegistry.columns.laboratory') }}
+            </th>
             <th scope="col">{{ t('complianceRegistry.columns.version') }}</th>
-            <th scope="col">{{ t('complianceRegistry.columns.issuedOn') }}</th>
             <th scope="col">{{ t('complianceRegistry.columns.expiresOn') }}</th>
             <th scope="col">
               {{ t('complianceRegistry.columns.certificateStatus') }}
-            </th>
-            <th scope="col">
-              {{ t('complianceRegistry.columns.workflowStatus') }}
             </th>
             <th scope="col">{{ t('complianceRegistry.columns.actions') }}</th>
           </tr>
@@ -208,11 +266,45 @@ async function showDetails(record: CertificateRegistryRecord) {
             >
               {{ record.certificateNumber }}
             </th>
+            <td :data-label="t('complianceRegistry.columns.vendor')">
+              {{ getCertificateText(record.vendorName, locale) }}
+            </td>
+            <td :data-label="t('complianceRegistry.columns.equipment')">
+              {{ getCertificateText(record.mainEquipment?.name, locale) }}
+              <small
+                v-if="
+                  getCertificateText(record.mainEquipment?.model, locale) !==
+                  '-'
+                "
+                class="registry-secondary"
+                >{{
+                  getCertificateText(record.mainEquipment?.model, locale)
+                }}</small
+              >
+              <small
+                v-if="record.seriesEquipments.length"
+                class="registry-secondary"
+                >{{
+                  t('complianceRegistry.seriesEquipmentCount', {
+                    count: record.seriesEquipments.length,
+                  })
+                }}</small
+              >
+            </td>
+            <td :data-label="t('complianceRegistry.columns.laboratory')">
+              {{ getCertificateText(record.laboratory?.institution, locale) }}
+              <small
+                v-if="
+                  getCertificateText(record.laboratory?.name, locale) !== '-'
+                "
+                class="registry-secondary"
+                >{{
+                  getCertificateText(record.laboratory?.name, locale)
+                }}</small
+              >
+            </td>
             <td :data-label="t('complianceRegistry.columns.version')">
               {{ record.currentVersion }}
-            </td>
-            <td :data-label="t('complianceRegistry.columns.issuedOn')">
-              {{ record.issuedOn }}
             </td>
             <td :data-label="t('complianceRegistry.columns.expiresOn')">
               {{ record.expiresOn }}
@@ -221,25 +313,17 @@ async function showDetails(record: CertificateRegistryRecord) {
               <span
                 class="registry-status registry-status--certificate"
                 :class="`registry-status--${record.certificateStatus}`"
-              >
-                {{
+                :title="
+                  t(
+                    `complianceRegistry.certificateStatusDescriptions.${record.certificateStatus}`,
+                  )
+                "
+                >{{
                   t(
                     `complianceRegistry.certificateStatuses.${record.certificateStatus}`,
                   )
-                }}
-              </span>
-            </td>
-            <td :data-label="t('complianceRegistry.columns.workflowStatus')">
-              <span
-                class="registry-status"
-                :class="`registry-status--${record.workflowStatus}`"
+                }}</span
               >
-                {{
-                  t(
-                    `complianceRegistry.workflowStatuses.${record.workflowStatus}`,
-                  )
-                }}
-              </span>
             </td>
             <td :data-label="t('complianceRegistry.columns.actions')">
               <button
@@ -258,7 +342,6 @@ async function showDetails(record: CertificateRegistryRecord) {
         </tbody>
       </table>
     </div>
-
     <p
       v-else-if="!isLoading && !certificateLoadError"
       class="registry-empty"
@@ -273,14 +356,14 @@ async function showDetails(record: CertificateRegistryRecord) {
       ref="detailPanel"
       class="registry-detail"
       tabindex="-1"
-      :aria-labelledby="`registry-detail-${selectedRecord.certificateNumber}`"
+      aria-labelledby="registry-record-detail-heading"
     >
       <div class="registry-detail__header">
         <div>
           <p class="section-kicker">
             {{ t('complianceRegistry.detailEyebrow') }}
           </p>
-          <h2 :id="`registry-detail-${selectedRecord.certificateNumber}`">
+          <h2 id="registry-record-detail-heading">
             {{ selectedRecord.certificateNumber }}
           </h2>
         </div>
@@ -294,12 +377,12 @@ async function showDetails(record: CertificateRegistryRecord) {
       </div>
       <dl class="registry-detail__grid">
         <div>
-          <dt>{{ t('complianceRegistry.columns.version') }}</dt>
-          <dd>{{ selectedRecord.currentVersion }}</dd>
+          <dt>{{ t('complianceRegistry.columns.vendor') }}</dt>
+          <dd>{{ getCertificateText(selectedRecord.vendorName, locale) }}</dd>
         </div>
         <div>
-          <dt>{{ t('complianceRegistry.columns.issuedOn') }}</dt>
-          <dd>{{ selectedRecord.issuedOn }}</dd>
+          <dt>{{ t('complianceRegistry.columns.version') }}</dt>
+          <dd>{{ selectedRecord.currentVersion }}</dd>
         </div>
         <div>
           <dt>{{ t('complianceRegistry.columns.expiresOn') }}</dt>
@@ -310,19 +393,67 @@ async function showDetails(record: CertificateRegistryRecord) {
           <dd>
             {{
               t(
-                `complianceRegistry.certificateStatuses.${selectedRecord.certificateStatus}`,
+                `complianceRegistry.certificateStatusDescriptions.${selectedRecord.certificateStatus}`,
               )
             }}
           </dd>
         </div>
         <div>
-          <dt>{{ t('complianceRegistry.columns.workflowStatus') }}</dt>
+          <dt>{{ t('complianceRegistry.columns.laboratory') }}</dt>
           <dd>
             {{
-              t(
-                `complianceRegistry.workflowStatuses.${selectedRecord.workflowStatus}`,
+              getCertificateText(
+                selectedRecord.laboratory?.institution,
+                locale,
               )
-            }}
+            }}<span
+              v-if="
+                getCertificateText(selectedRecord.laboratory?.name, locale) !==
+                '-'
+              "
+              class="registry-secondary"
+              >{{
+                getCertificateText(selectedRecord.laboratory?.name, locale)
+              }}</span
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t('complianceRegistry.mainEquipment') }}</dt>
+          <dd>
+            {{ getCertificateText(selectedRecord.mainEquipment?.name, locale)
+            }}<span
+              v-if="
+                getCertificateText(
+                  selectedRecord.mainEquipment?.model,
+                  locale,
+                ) !== '-'
+              "
+              class="registry-secondary"
+              >{{
+                getCertificateText(selectedRecord.mainEquipment?.model, locale)
+              }}</span
+            >
+          </dd>
+        </div>
+        <div class="registry-detail__series">
+          <dt>{{ t('complianceRegistry.seriesEquipments') }}</dt>
+          <dd>
+            <ul
+              v-if="selectedRecord.seriesEquipments.length"
+              class="registry-device-list"
+            >
+              <li
+                v-for="(device, index) in selectedRecord.seriesEquipments"
+                :key="index"
+              >
+                {{ getCertificateText(device.name, locale)
+                }}<span class="registry-secondary">{{
+                  getCertificateText(device.model, locale)
+                }}</span>
+              </li>
+            </ul>
+            <span v-else>-</span>
           </dd>
         </div>
       </dl>
