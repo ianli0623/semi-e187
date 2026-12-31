@@ -1,0 +1,346 @@
+{
+  "site": "https://e187.tw",
+  "jobDirectory": "/srv/semi-e187/backups/20261230-all-updates-a3b2ac9",
+  "oldRelease": "/srv/semi-e187/releases/20261230-message-management",
+  "newRelease": "/srv/semi-e187/releases/20261230-all-updates-a3b2ac9",
+  "deployment": {
+    "status": "complete",
+    "commit": "a3b2ac995d893034002a007bf3bf0028faf88269",
+    "deployed": true,
+    "productionUpdated": true,
+    "initialDatabaseBackup": {
+      "bytes": 959224,
+      "sha256": "f35f77bc00a958b3efec5cd4e7570eaf3b20656ce15540b038e2a82a9f3832f7",
+      "permissions": "0o600",
+      "archiveListVerified": true
+    },
+    "mediaBackup": {
+      "bytes": 31171724,
+      "sha256": "428a8cddcd776324a0c226e8912746e75b223da2bb701e87ce51a59d2dfa1afe",
+      "permissions": "0o600"
+    },
+    "mainRuntimeFilesVerified": 550,
+    "sourceLineEndingsNormalizedForComparison": true,
+    "backupRestoredIntoIsolatedDatabase": true,
+    "backendTests": {
+      "total": 612,
+      "skipped": 5,
+      "failures": 0
+    },
+    "frontend-unit": 196,
+    "frontend-integration": 9,
+    "guardSecurityTestsPassed": true,
+    "securityRepairVerified": true,
+    "noPrivateValuesInBuild": true,
+    "candidateHttp": {
+      "passed": true,
+      "pages": [
+        {
+          "path": "/zh-tw/",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/news",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/news?list=2",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/about",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/certification-scheme",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/resources",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/certification",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/ecosystem",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/sitemap",
+          "status": 200
+        },
+        {
+          "path": "/en/",
+          "status": 200
+        },
+        {
+          "path": "/en/news",
+          "status": 200
+        },
+        {
+          "path": "/en/news?list=2",
+          "status": 200
+        },
+        {
+          "path": "/en/about",
+          "status": 200
+        },
+        {
+          "path": "/en/certification-scheme",
+          "status": 200
+        },
+        {
+          "path": "/en/resources",
+          "status": 200
+        },
+        {
+          "path": "/en/certification",
+          "status": 200
+        },
+        {
+          "path": "/en/ecosystem",
+          "status": 200
+        },
+        {
+          "path": "/en/sitemap",
+          "status": 200
+        }
+      ],
+      "certificateApi": {
+        "status": 200,
+        "count": 1,
+        "identitySha256": "6377da1accfdc75631827965cfec6430129da6d59b91ab0bb9a08c103db588ba"
+      }
+    },
+    "candidateAdmin": {
+      "passed": true,
+      "pagesChecked": 30,
+      "alignedActionPairs": 8,
+      "confirmationPages": 8,
+      "databaseTransactionReadOnly": true,
+      "sqlMutationsBlocked": true,
+      "rowLocksOmittedOnlyInAudit": true,
+      "deletePostSent": false,
+      "syntheticAccountsCreated": false
+    },
+    "previousCertificates": {
+      "status": 200,
+      "count": 1,
+      "identitySha256": "6377da1accfdc75631827965cfec6430129da6d59b91ab0bb9a08c103db588ba"
+    },
+    "cutoverDatabaseBackup": {
+      "file": "production-before-cutover.dump",
+      "bytes": 959224,
+      "sha256": "988ed6e0b1c6d38ebe50730c82957fae9c5b2b8c2663bcd8621b843740497a95",
+      "permissions": "0o600",
+      "archiveListVerified": true
+    },
+    "beforeLive": {
+      "contentSha256": "4fa5709bb558679d3924900b8b5a298f1bfe3cc2c9181045137a1769b1a28912",
+      "originalMediaSha256": "e832f2c1031eb12eb5a0578a2fbb2c42cf7ddc24b5b6d05387e324cf6aae4a74",
+      "messages": 8,
+      "translations": 8,
+      "originalMediaFiles": 19
+    },
+    "afterLive": {
+      "contentSha256": "4fa5709bb558679d3924900b8b5a298f1bfe3cc2c9181045137a1769b1a28912",
+      "originalMediaSha256": "e832f2c1031eb12eb5a0578a2fbb2c42cf7ddc24b5b6d05387e324cf6aae4a74",
+      "messages": 8,
+      "translations": 8,
+      "originalMediaFiles": 19
+    },
+    "liveHttp": {
+      "passed": true,
+      "pages": [
+        {
+          "path": "/zh-tw/",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/news",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/news?list=2",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/about",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/certification-scheme",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/resources",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/certification",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/ecosystem",
+          "status": 200
+        },
+        {
+          "path": "/zh-tw/sitemap",
+          "status": 200
+        },
+        {
+          "path": "/en/",
+          "status": 200
+        },
+        {
+          "path": "/en/news",
+          "status": 200
+        },
+        {
+          "path": "/en/news?list=2",
+          "status": 200
+        },
+        {
+          "path": "/en/about",
+          "status": 200
+        },
+        {
+          "path": "/en/certification-scheme",
+          "status": 200
+        },
+        {
+          "path": "/en/resources",
+          "status": 200
+        },
+        {
+          "path": "/en/certification",
+          "status": 200
+        },
+        {
+          "path": "/en/ecosystem",
+          "status": 200
+        },
+        {
+          "path": "/en/sitemap",
+          "status": 200
+        }
+      ],
+      "certificateApi": {
+        "status": 200,
+        "count": 1,
+        "identitySha256": "6377da1accfdc75631827965cfec6430129da6d59b91ab0bb9a08c103db588ba"
+      }
+    },
+    "liveAdmin": {
+      "passed": true,
+      "pagesChecked": 30,
+      "alignedActionPairs": 8,
+      "confirmationPages": 8,
+      "databaseTransactionReadOnly": true,
+      "sqlMutationsBlocked": true,
+      "rowLocksOmittedOnlyInAudit": true,
+      "deletePostSent": false,
+      "syntheticAccountsCreated": false
+    },
+    "static": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261230-all-updates-a3b2ac9",
+      "staticFiles": 1047,
+      "staticDirectories": 59,
+      "httpChecked": 271,
+      "reader": "www-data",
+      "effectiveUid": 0,
+      "failures": []
+    },
+    "services": {
+      "nginx": "active",
+      "semi-e187-backend": "active",
+      "semi-e187-frontend": "active"
+    },
+    "isolatedDatabaseRemoved": true,
+    "backedUpAt": "2026-12-31T05:28:27.075555+00:00",
+    "deployedAt": "2026-12-31T06:13:45.171866+00:00",
+    "completedAt": "2026-12-31T06:20:09.634458+00:00"
+  },
+  "startupGuardRepair": {
+    "status": "complete",
+    "productionRelease": "/srv/semi-e187/releases/20261230-message-management",
+    "fixedCheckRunsAs": "deploy",
+    "checkedAt": "2026-12-31T06:09:00.550075+00:00",
+    "isolatedPythonPaths": [
+      "/usr/lib/python314.zip",
+      "/usr/lib/python3.14",
+      "/usr/lib/python3.14/lib-dynload"
+    ],
+    "guardBeforeRestart": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261230-message-management",
+      "staticFiles": 1045,
+      "staticDirectories": 59,
+      "httpChecked": 0,
+      "reader": "public mode bits",
+      "effectiveUid": 999,
+      "failures": []
+    },
+    "unitSha256": "3d8ea53375bbfdb570bb8e4a90acdc3eedc1187494392888d153baaad42b86f8",
+    "effectiveExecStartPre": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -S /usr/local/libexec/semi-e187/verify_static_assets.py --release /srv/semi-e187/app ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "actualStartupEffectiveUid": 999,
+    "static": {
+      "passed": true,
+      "release": "/srv/semi-e187/releases/20261230-message-management",
+      "staticFiles": 1045,
+      "staticDirectories": 59,
+      "httpChecked": 271,
+      "reader": "www-data",
+      "effectiveUid": 0,
+      "failures": []
+    },
+    "services": {
+      "nginx": "active",
+      "semi-e187-backend": "active",
+      "semi-e187-frontend": "active"
+    },
+    "passed": true,
+    "guardOwner": "root",
+    "guardMode": "0644",
+    "guardAndParentsDeployWritable": false,
+    "applicationRollbackTargetVerified": "/srv/semi-e187/releases/20261230-message-management",
+    "unsafeUnitNotRestored": true,
+    "applicationUpdateDeployed": false,
+    "completedAt": "2026-12-31T06:09:09.472171+00:00"
+  },
+  "browserVerification": {
+    "imageNaturalSize": [1752, 897],
+    "imageRatioPreserved": true,
+    "certificateCombinedSearchPassed": true,
+    "certificateEmptyResultPassed": true,
+    "certificateResetPassed": true,
+    "adminLoginStylesLoaded": true,
+    "consoleErrorsOrWarnings": []
+  },
+  "releaseDescription": "Deployed from main a3b2ac9 plus the reviewed startup-guard security files before those security source changes were committed.",
+  "updateScope": [
+    "消息與公告的刪除功能、刪除確認與權限檢查及操作按鈕對齊",
+    "內容圖片保留原始比例，避免左右裁切",
+    "證書 API v1.1 與查詢條件；移除作業進度顯示",
+    "啟動檢查取消權限提升並隔離 Python 匯入路徑"
+  ],
+  "auditNotes": {
+    "rollbackVerificationScope": "重新指向已驗證的舊版本並確認前後台可啟動；屬於切換前的回復目標與啟動路徑演練，並未在新版本上線後強制切回舊版。",
+    "rootProbeExplanation": "static.effectiveUid=0 是維運時單次執行固定、root 擁有的隔離工具，用來切換為 www-data 驗證讀取權限；systemd 啟動前檢查實際 UID 為 999（deploy），沒有 + 權限提升前綴。",
+    "productionAdminVerification": "正式機以唯讀交易檢查 30 個管理頁與 8 個刪除確認頁，未送出刪除 POST、未建立測試帳號。實際新增、編輯及刪除行為在隔離資料庫的測試套件驗證。",
+    "configurationRetries": "處理過工具目錄權限不足、loopback 靜態檢查缺少正式站 Host，以及服務設定啟用別名雜湊基準問題；修正後重新驗證通過。",
+    "normalization": "主程式 550 個檔案以正規化換行符號後的雜湊比對，另帶入已驗證的啟動檢查安全修正。",
+    "backupsRetained": [
+      "production-before-all-updates.dump",
+      "production-before-cutover.dump",
+      "media-before.tar.gz",
+      "configuration-before/"
+    ],
+    "productionContentPreserved": true,
+    "stagingModified": false,
+    "temporaryAuditDatabaseRemoved": true
+  }
+}

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -38,17 +39,17 @@ def _mime_matches(path, content_type):
     return content_type != "text/html" or Path(path).suffix.lower() in {".html", ".htm"}
 
 
-def _probe_asset(base_url, root, relative, url_prefix="/static/"):
+def _probe_asset(base_url, root, relative, url_prefix="/static/", proxy_host=None):
     path = root / relative
     url = base_url.rstrip("/") + url_prefix + quote(relative, safe="/")
-    request = Request(
-        url,
-        headers={
-            "Accept-Encoding": "identity",
-            "Cache-Control": "no-cache",
-            "User-Agent": "E187-Deployment-Asset-Check/1.0",
-        },
-    )
+    headers = {
+        "Accept-Encoding": "identity",
+        "Cache-Control": "no-cache",
+        "User-Agent": "E187-Deployment-Asset-Check/1.0",
+    }
+    if proxy_host:
+        headers.update({"Host": proxy_host, "X-Forwarded-Proto": "https"})
+    request = Request(url, headers=headers)
     try:
         with build_opener(NoRedirects()).open(request, timeout=20) as response:
             code = response.status
@@ -103,7 +104,17 @@ def audit_tree(root, *, reader=None):
             "if not os.access(p,os.R_OK | (os.X_OK if d else 0))]))"
         )
         response = subprocess.run(
-            ["runuser", "-u", reader, "--", "/usr/bin/python3", "-c", helper],
+            [
+                "/usr/sbin/runuser",
+                "-u",
+                reader,
+                "--",
+                "/usr/bin/python3",
+                "-I",
+                "-S",
+                "-c",
+                helper,
+            ],
             input=json.dumps([(str(path), directory) for path, directory in entries]),
             capture_output=True,
             text=True,
@@ -123,7 +134,9 @@ def audit_tree(root, *, reader=None):
     return sorted(files), failures, sum(directory for _, directory in entries)
 
 
-def audit_http(root, files, base_url, *, jobs=4, url_prefix="/static/"):
+def audit_http(
+    root, files, base_url, *, jobs=4, url_prefix="/static/", proxy_host=None
+):
     parsed = urlsplit(base_url)
     if (
         parsed.scheme not in {"http", "https"}
@@ -139,15 +152,24 @@ def audit_http(root, files, base_url, *, jobs=4, url_prefix="/static/"):
         )
     ):
         raise ValueError("Use a canonical HTTPS origin, or HTTP on localhost")
+    if proxy_host and (
+        parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
+        or not re.fullmatch(r"[A-Za-z0-9.-]+", proxy_host)
+    ):
+        raise ValueError("Proxy host headers are only supported on loopback checks")
     with ThreadPoolExecutor(max_workers=max(1, min(jobs, 8))) as executor:
         results = executor.map(
-            lambda relative: _probe_asset(base_url, Path(root), relative, url_prefix),
+            lambda relative: _probe_asset(
+                base_url, Path(root), relative, url_prefix, proxy_host
+            ),
             files,
         )
         return [failure for failure in results if failure is not None]
 
 
-def audit_release(release, *, reader=None, base_url=None, all_files=False, jobs=4):
+def audit_release(
+    release, *, reader=None, base_url=None, all_files=False, jobs=4, proxy_host=None
+):
     release = Path(release).resolve()
     root = release / "bakerydemo/collect_static"
     files, failures, directories = audit_tree(root, reader=reader)
@@ -174,7 +196,9 @@ def audit_release(release, *, reader=None, base_url=None, all_files=False, jobs=
     checked = 0
     if base_url and not failures:
         selected = files if all_files else sorted(set(selected))
-        failures.extend(audit_http(root, selected, base_url, jobs=jobs))
+        failures.extend(
+            audit_http(root, selected, base_url, jobs=jobs, proxy_host=proxy_host)
+        )
         checked = len(selected)
     return {
         "passed": not failures,
@@ -183,6 +207,7 @@ def audit_release(release, *, reader=None, base_url=None, all_files=False, jobs=
         "staticDirectories": directories,
         "httpChecked": checked,
         "reader": reader or "public mode bits",
+        "effectiveUid": os.geteuid() if hasattr(os, "geteuid") else None,
         "failures": failures,
     }
 
@@ -194,6 +219,7 @@ def main(argv=None):
         "--reader", help="Actual Nginx user; requires runuser privileges"
     )
     parser.add_argument("--base-url", help="Check public HTTP responses after cutover")
+    parser.add_argument("--proxy-host", help="Expected HTTPS host for loopback checks")
     parser.add_argument("--all-files", action="store_true")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--report", type=Path)
@@ -205,6 +231,7 @@ def main(argv=None):
             base_url=args.base_url,
             all_files=args.all_files,
             jobs=args.jobs,
+            proxy_host=args.proxy_host,
         )
     except (OSError, ValueError) as error:
         result = {
